@@ -5,6 +5,17 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.4] - 2026-12-03
+
+### Fixed
+
+- Meals no longer get stuck with "On-device model not downloaded yet": when the
+  active provider is on-device and its model is missing, Kacl starts the
+  download itself (honouring the Wi-Fi-only setting) and re-runs queued meals
+  as soon as it finishes.
+- Every on-device path in setup (including "skip AI setup") now picks Gemma E4B
+  on phones with enough RAM.
+
 ## [v0.1.3] - 2026-12-03
 
 ### Fixed

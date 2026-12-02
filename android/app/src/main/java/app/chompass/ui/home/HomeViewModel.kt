@@ -13,6 +13,10 @@ import app.chompass.data.loadLastGoalChangeSheet
 import app.chompass.models.ActiveBurnShade
 import app.chompass.models.GaugeBudget
 import app.chompass.models.AiProfile
+import app.chompass.models.AIProvider
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import app.chompass.models.analysisSelectedModel
 import app.chompass.models.resolveModelForRequest
 import app.chompass.models.ActiveCalorieSource
@@ -1423,6 +1427,32 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
             container.analysisQueue.entries.collect { entries ->
                 _ui.update { it.copy(queueEntries = entries) }
             }
+        }
+        // Kacl offline-first: when the active provider is on-device and its model file is
+        // missing, start the download (Wi-Fi rule from Settings) instead of failing every meal
+        // with "model not downloaded". When the download completes, re-run queued meals.
+        viewModelScope.launch {
+            container.prefs.activeAiProfile
+                .map { p ->
+                    p?.takeIf { it.provider == AIProvider.ON_DEVICE }
+                        ?.let { app.chompass.services.ondevice.ModelCatalog.forModelId(it.model) }
+                }
+                .distinctUntilChanged()
+                .collectLatest { entry ->
+                    if (entry == null) return@collectLatest
+                    val mgr = container.onDeviceModelDownloadManager
+                    if (!mgr.isDownloaded(entry) &&
+                        mgr.state(entry.modelId).first() is app.chompass.services.ondevice.OnDeviceDownloadState.NotDownloaded
+                    ) {
+                        mgr.startDownload(entry, container.prefs.onDeviceDownloadOverWifiOnly.first())
+                    }
+                    var wasDownloaded = mgr.isDownloaded(entry)
+                    mgr.state(entry.modelId).collect { s ->
+                        val now = s is app.chompass.services.ondevice.OnDeviceDownloadState.Downloaded
+                        if (now && !wasDownloaded) runAllQueued()
+                        wasDownloaded = now
+                    }
+                }
         }
         // Fill-missing banner: at most once per day. The shown-today pref is
         // followed reactively (a debug seed can reset it mid-launch), but the

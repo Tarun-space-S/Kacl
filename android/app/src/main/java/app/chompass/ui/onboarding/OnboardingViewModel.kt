@@ -236,15 +236,6 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
                 app.chompass.services.ondevice.OnDeviceCapability.isSupported(container.appContext)
             ) {
                 setAiProvider(AIProvider.ON_DEVICE)
-                // Phones with the RAM for it get the larger, more accurate E4B model.
-                val e4b = app.chompass.services.ondevice.ModelCatalog.E4B
-                if (app.chompass.services.ondevice.OnDeviceCapability.isModelSupported(container.appContext, e4b)) {
-                    _ui.value = _ui.value.copy(aiModel = e4b.modelId)
-                    // setAiProvider switches the stored profile asynchronously; wait for it
-                    // so the default model it writes doesn't overwrite E4B.
-                    container.prefs.activeAiProfile.first { it?.provider == AIProvider.ON_DEVICE }
-                    container.prefs.editActiveProfile { it.copy(model = e4b.modelId) }
-                }
             }
         }
         // Persist the in-progress draft so onboarding can resume where the user left off if the
@@ -376,9 +367,10 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         // they belong to the old host; re-selecting the current provider is a no-op.
         // Blank the draft before the store write so complete() cannot race-save
         // the previous provider's key onto the new host.
+        val model = defaultModelFor(p)
         _ui.value = _ui.value.copy(
             aiProvider = p,
-            aiModel = p.defaultModel,
+            aiModel = model,
             apiKey = "",
             validatedApiKey = "",
             apiKeyTestMessage = "",
@@ -387,9 +379,21 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         )
         viewModelScope.launch {
             val switched = container.prefs.switchActiveProfileProvider(
-                container.keyStore, p, p.defaultModel,
+                container.keyStore, p, model,
             )
             if (!switched) activeProfileIdFor(p)
+            container.prefs.editActiveProfile { it.copy(model = model) }
+        }
+    }
+
+    /** Kacl: on-device defaults to Gemma E4B when the phone has the RAM for it, else E2B. */
+    private fun defaultModelFor(p: AIProvider): String {
+        if (p != AIProvider.ON_DEVICE) return p.defaultModel
+        val e4b = app.chompass.services.ondevice.ModelCatalog.E4B
+        return if (app.chompass.services.ondevice.OnDeviceCapability.isModelSupported(container.appContext, e4b)) {
+            e4b.modelId
+        } else {
+            p.defaultModel
         }
     }
     fun setAiModel(m: String) {
@@ -582,11 +586,11 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             if (useOnDevice) {
                 activeProfileIdFor(AIProvider.ON_DEVICE)
                 container.prefs.editActiveProfile {
-                    it.copy(provider = AIProvider.ON_DEVICE, model = AIProvider.ON_DEVICE.defaultModel)
+                    it.copy(provider = AIProvider.ON_DEVICE, model = defaultModelFor(AIProvider.ON_DEVICE))
                 }
                 _ui.value = state.copy(
                     aiProvider = AIProvider.ON_DEVICE,
-                    aiModel = AIProvider.ON_DEVICE.defaultModel,
+                    aiModel = defaultModelFor(AIProvider.ON_DEVICE),
                     apiKey = "",
                     validatedApiKey = "",
                     apiKeyTestMessage = "",
