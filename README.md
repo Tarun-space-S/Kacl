@@ -1,3 +1,19 @@
+# Kacl
+
+Personal, offline-first diet and calorie tracker for Android, forked from
+[Chompass](https://codeberg.org/fitguy/chompass) (GPL-3.0-or-later).
+
+What this fork adds (see [CHANGELOG-FORK.md](CHANGELOG-FORK.md)):
+
+- **Training modes**: Cut, Lean mass build and Bulk, with calories as a % of TDEE.
+- **InBody PDF import**: reads weight, body fat %, muscle, lean mass and BMR.
+- **Personal meal memory**: your past confirmed meals make new photo estimates more accurate.
+- **Eat more / eat less card**: shown before you log each meal, using Health Connect activity.
+
+Releases: set `VERSION`, commit, push a matching `v*` tag, and GitHub Actions attaches the APK.
+
+---
+
 <div align="center">
 
 <img src="website/static/img/banner.svg" alt="Chompass — private calorie tracking" width="600" />
