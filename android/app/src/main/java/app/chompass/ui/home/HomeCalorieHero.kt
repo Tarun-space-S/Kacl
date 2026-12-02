@@ -201,6 +201,8 @@ internal fun CalorieHero(
         HomeCalorieHeroLayout.COMPACT_HORIZONTAL -> CompactHorizontalCalorieHero(input, modifier)
         HomeCalorieHeroLayout.SIDE_GAUGE -> SideGaugeCalorieHero(input, modifier)
         HomeCalorieHeroLayout.COMPACT_ARC -> CompactArcCalorieHero(input, modifier)
+        // Neon rings is drawn by HomeScreen (it needs macros); elsewhere fall back to the compact arc.
+        HomeCalorieHeroLayout.NEON_RINGS -> CompactArcCalorieHero(input, modifier)
         HomeCalorieHeroLayout.HIDDEN -> Unit
         null -> DefaultCalorieHero(input, modifier)
     }

@@ -314,7 +314,7 @@ internal fun Preferences.toSettingsHydration(json: Json): SettingsPrefsHydration
             stepGoal = this[Keys.HOME_STEP_GOAL] ?: HomeDisplayPreferences.DEFAULT_STEP_GOAL,
             calorieDisplayMode = HomeCalorieDisplayMode.fromStorage(this[Keys.HOME_CALORIE_DISPLAY_MODE]),
             fullCreditActiveBurn = this[Keys.HOME_CALORIE_FULL_CREDIT] ?: false,
-            calorieHeroLayout = HomeCalorieHeroLayout.fromStorage(this[Keys.HOME_CALORIE_HERO_LAYOUT]),
+            calorieHeroLayout = this[Keys.HOME_CALORIE_HERO_LAYOUT]?.let(HomeCalorieHeroLayout::fromStorage) ?: if (this[Keys.HOME_CALORIE_HERO_LAYOUT] == null) HomeCalorieHeroLayout.NEON_RINGS else null,
             macroCardLayout = HomeMacroCardLayout.fromStorage(this[Keys.HOME_MACRO_CARD_LAYOUT]),
             fullNutrientNames = this[Keys.HOME_SLIM_FULL_NAMES] ?: false,
             foodLogLayout = HomeFoodLogLayout.fromStorage(this[Keys.HOME_FOOD_LOG_LAYOUT]),

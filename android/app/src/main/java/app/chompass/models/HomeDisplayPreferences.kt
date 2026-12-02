@@ -22,6 +22,8 @@ enum class HomeCalorieHeroLayout(val storageKey: String) {
     COMPACT_HORIZONTAL("compactHorizontal"),
     SIDE_GAUGE("sideGauge"),
     COMPACT_ARC("compactArc"),
+    /** Kacl: concentric protein / carbs / fat rings with kcal left (default). */
+    NEON_RINGS("neonRings"),
     HIDDEN("hidden");
 
     companion object {

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kacl mark: puzzle piece with a bitten corner (bottom right). 108dp adaptive-icon canvas;
+<!-- Kacl mark: bottom-right corner puzzle piece (flat right and bottom edges, tab on top,
+     socket on the left) with a 3-tooth bite out of the bottom-right corner. 108dp adaptive-icon canvas;
      the piece sits inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -9,12 +10,12 @@
     <group
         android:pivotX="54"
         android:pivotY="54"
-        android:scaleX="0.88"
-        android:scaleY="0.88"
-        android:translateX="-3.5"
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="0"
         android:translateY="-0.7">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M34,40 H48 A7,7 0 1,1 60,40 H74 V54 A7,7 0 1,1 74,66 V68 A6,6 0 0,0 67,73 A6,6 0 0,0 62,80 H34 V66 A6.5,6.5 0 1,0 34,54 Z" />
+            android:pathData="M34,40 H48 A7,7 0 1,1 60,40 H74 V66 A4,4 0 0,0 69.33,70.67 A4,4 0 0,0 64.67,75.33 A4,4 0 0,0 60,80 H34 V66 A6.5,6.5 0 1,0 34,54 Z" />
     </group>
 </vector>

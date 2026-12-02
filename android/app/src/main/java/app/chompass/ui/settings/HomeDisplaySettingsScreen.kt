@@ -443,6 +443,7 @@ internal fun calorieHeroLayoutLabel(layout: HomeCalorieHeroLayout?): String = st
         null -> R.string.home_calorie_layout_default
         HomeCalorieHeroLayout.SIDE_GAUGE -> R.string.home_calorie_layout_gauge
         HomeCalorieHeroLayout.COMPACT_ARC -> R.string.home_calorie_layout_compact_arc
+        HomeCalorieHeroLayout.NEON_RINGS -> R.string.home_calorie_layout_neon
         HomeCalorieHeroLayout.COMPACT_HORIZONTAL -> R.string.home_calorie_layout_compact_horizontal
         HomeCalorieHeroLayout.HIDDEN -> R.string.home_calorie_layout_hidden
     }
@@ -457,7 +458,7 @@ internal fun CalorieLayoutPickerDialog(
     ChompassDialog(onDismissRequest = onDismiss, scrollable = true) {
         Text(stringResource(R.string.home_display_calorie_layout), fontSize = 22.sp, fontWeight = FontWeight.Bold)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            (listOf<HomeCalorieHeroLayout?>(null, HomeCalorieHeroLayout.SIDE_GAUGE, HomeCalorieHeroLayout.COMPACT_ARC, HomeCalorieHeroLayout.COMPACT_HORIZONTAL, HomeCalorieHeroLayout.HIDDEN)).forEach { layout ->
+            (listOf<HomeCalorieHeroLayout?>(HomeCalorieHeroLayout.NEON_RINGS, null, HomeCalorieHeroLayout.SIDE_GAUGE, HomeCalorieHeroLayout.COMPACT_ARC, HomeCalorieHeroLayout.COMPACT_HORIZONTAL, HomeCalorieHeroLayout.HIDDEN)).forEach { layout ->
                 SettingOptionRow(
                     label = calorieHeroLayoutLabel(layout),
                     selected = layout == selected,
@@ -510,6 +511,7 @@ private fun CalorieLayoutWire(layout: HomeCalorieHeroLayout?) {
     when (layout) {
         HomeCalorieHeroLayout.SIDE_GAUGE -> SideGaugeWire()
         HomeCalorieHeroLayout.COMPACT_ARC -> CompactArcWire()
+        HomeCalorieHeroLayout.NEON_RINGS -> app.chompass.ui.home.NeonRingsWire()
         HomeCalorieHeroLayout.COMPACT_HORIZONTAL -> ProgressBarWire()
         HomeCalorieHeroLayout.HIDDEN -> HiddenWire()
         null -> DefaultHeroWire()

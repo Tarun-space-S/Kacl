@@ -792,7 +792,8 @@ fun HomeScreen(
                     val baseGoal = ui.gaugeBaseCalorieGoal
                     val activeCalories = ui.displayActiveCalories
                     val calorieMode = ui.effectiveCalorieMode
-                    if (ui.homeDisplay.calorieHeroLayout != HomeCalorieHeroLayout.HIDDEN) {
+                    val neonRings = ui.homeDisplay.calorieHeroLayout == HomeCalorieHeroLayout.NEON_RINGS
+                    if (ui.homeDisplay.calorieHeroLayout != HomeCalorieHeroLayout.HIDDEN && !neonRings) {
                         CalorieHero(
                             current = ui.loggedCaloriesToday,
                             baseGoal = baseGoal,
@@ -870,7 +871,25 @@ fun HomeScreen(
                             Triple(logged, planned, goal)
                         }
                     }
-                    Row(
+                    if (neonRings) {
+                        val ringNutrients = listOf(
+                            Triple(HomeTopNutrient.PROTEIN, R.string.nutrition_label_protein, NeonMacroColors.Protein),
+                            Triple(HomeTopNutrient.CARBS, R.string.nutrition_label_carbs, NeonMacroColors.Carbs),
+                            Triple(HomeTopNutrient.FAT, R.string.nutrition_label_fat, NeonMacroColors.Fat),
+                        )
+                        NeonMacroHero(
+                            caloriesEaten = ui.loggedCaloriesToday,
+                            calorieGoal = ui.heroCalorieGoal,
+                            macros = ringNutrients.map { (n, label, color) ->
+                                NeonMacro(
+                                    stringResource(label),
+                                    n.current(loggedEntries),
+                                    n.goal(resolvedTargets, ui.profile, ui.optionalNutrientGoals, ui.macroGoalScale).toInt(),
+                                    color,
+                                )
+                            },
+                        )
+                    } else Row(
                         Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp),

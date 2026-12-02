@@ -5,6 +5,21 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.1] - 2026-12-03
+
+### Added
+
+- **Neon macros** Home (new default calorie layout): concentric protein (blue),
+  carbs (amber) and fat (pink) rings on black, with kcal left as the headline
+  and a coloured macro legend. Switch back in Settings → Display → Home →
+  Calorie layout.
+
+### Changed
+
+- Logo redrawn to spec: bottom-right corner puzzle piece (flat right and bottom
+  edges, tab on top, socket on the left) with a 3-tooth bite out of the corner,
+  sized to sit inside the launcher's circular mask.
+
 ## [v0.2.0] - 2026-12-03
 
 ### Changed (Kacl rebrand)

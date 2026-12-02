@@ -358,8 +358,8 @@ internal suspend fun PreferencesStore.setHomeCalorieFullCreditImpl(v: Boolean) {
 
 internal suspend fun PreferencesStore.setHomeCalorieHeroLayoutImpl(v: String?) {
         dataStore.edit { prefs ->
-            if (v == null) prefs.remove(Keys.HOME_CALORIE_HERO_LAYOUT)
-            else prefs[Keys.HOME_CALORIE_HERO_LAYOUT] = v
+            // Kacl: unset means Neon rings, so the classic arc (null) is stored explicitly.
+            prefs[Keys.HOME_CALORIE_HERO_LAYOUT] = v ?: "arc"
         }
     }
 
@@ -411,7 +411,7 @@ internal val PreferencesStore.homeDisplayPreferencesImpl: Flow<HomeDisplayPrefer
             stepGoal = prefs[Keys.HOME_STEP_GOAL] ?: HomeDisplayPreferences.DEFAULT_STEP_GOAL,
             calorieDisplayMode = HomeCalorieDisplayMode.fromStorage(prefs[Keys.HOME_CALORIE_DISPLAY_MODE]),
             fullCreditActiveBurn = prefs[Keys.HOME_CALORIE_FULL_CREDIT] ?: false,
-            calorieHeroLayout = HomeCalorieHeroLayout.fromStorage(prefs[Keys.HOME_CALORIE_HERO_LAYOUT]),
+            calorieHeroLayout = prefs[Keys.HOME_CALORIE_HERO_LAYOUT]?.let(HomeCalorieHeroLayout::fromStorage) ?: if (prefs[Keys.HOME_CALORIE_HERO_LAYOUT] == null) HomeCalorieHeroLayout.NEON_RINGS else null,
             macroCardLayout = HomeMacroCardLayout.fromStorage(prefs[Keys.HOME_MACRO_CARD_LAYOUT]),
             fullNutrientNames = prefs[Keys.HOME_SLIM_FULL_NAMES] ?: false,
             foodLogLayout = HomeFoodLogLayout.fromStorage(prefs[Keys.HOME_FOOD_LOG_LAYOUT]),
