@@ -5,6 +5,12 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.1] - 2026-12-02
+
+### Changed
+
+- Release APK is now named `kacl-<tag>.apk`.
+
 ## [v0.1.0] - 2026-12-02
 
 ### Added
