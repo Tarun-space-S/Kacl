@@ -1,214 +1,138 @@
 # Kacl
 
-Personal, offline-first diet and calorie tracker for Android, forked from
-[Chompass](https://codeberg.org/fitguy/chompass) (GPL-3.0-or-later).
+Personal, offline-first diet and calorie tracker for Android. Snap a photo of your plate,
+describe what's in it, and an AI model **running on your phone** estimates the calories and
+macros, then tells you whether to eat more or less for your plan (cut, lean build or bulk).
 
-What this fork adds (see [CHANGELOG-FORK.md](CHANGELOG-FORK.md)):
+Kacl is a fork of [Chompass](https://codeberg.org/fitguy/chompass) (GPL-3.0-or-later) with
+features for body-composition-driven training. Everything stays on the device: no account,
+no ads, no analytics.
 
-- **Training modes**: Cut, Lean mass build and Bulk, with calories as a % of TDEE.
-- **InBody PDF import**: reads weight, body fat %, muscle, lean mass and BMR.
-- **Personal meal memory**: your past confirmed meals make new photo estimates more accurate.
-- **Eat more / eat less card**: shown before you log each meal, using Health Connect activity.
-
-Releases: set `VERSION`, commit, push a matching `v*` tag, and GitHub Actions attaches the APK.
-
----
-
-<div align="center">
-
-<img src="website/static/img/banner.svg" alt="Chompass — private calorie tracking" width="600" />
-
-**Private calorie tracking for Android and the browser**
-
-Bring your own AI key. On Android you can also run Gemma 4 on-device. No ads, no analytics, no account. Free software under GPL-3.0.
-
-[Website](https://chompass.app/) · [Download](https://chompass.app/download/) · [Web app](https://chompass.app/app/) · [Privacy](docs/PRIVACY.md)
-
-[![Latest release](https://img.shields.io/gitea/v/release/fitguy/Chompass?gitea_url=https://codeberg.org&style=flat-square&label=release&color=127059)](https://codeberg.org/fitguy/chompass/releases)
-[![F-Droid](https://img.shields.io/f-droid/v/app.chompass?style=flat-square&label=F-Droid&logo=F-Droid&logoColor=white&color=127059)](https://f-droid.org/packages/app.chompass/)
+[![CI](https://github.com/Tarun-space-S/Kacl/actions/workflows/ci.yml/badge.svg)](https://github.com/Tarun-space-S/Kacl/actions/workflows/ci.yml)
+[![Release](https://github.com/Tarun-space-S/Kacl/actions/workflows/release.yml/badge.svg)](https://github.com/Tarun-space-S/Kacl/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](LICENSE)
-[![Privacy](https://img.shields.io/badge/Tracking-None-blue?style=flat-square)](docs/PRIVACY.md)
 
-</div>
+## What Kacl adds
 
-Log food with a photo, voice, barcode, or typed note. The [PWA](https://chompass.app/app/) and the Android app share the same diary and body-metrics JSON. There is no cloud sync between clients.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| **Training modes** | Settings → Goals → Training mode | **Cut** (≈20 % under maintenance, 2.2 g protein/kg), **Lean mass build** (≈7 % over, 2.0 g/kg) or **Bulk** (≈15 % over, 1.8 g/kg). Calories are a % of your TDEE; protein is capped by lean mass. |
+| **InBody PDF import** | Settings → Data → Import body metrics | Reads weight, body fat %, body-fat mass, skeletal muscle, fat-free mass, body water, BMR and visceral fat from your InBody report. Text PDFs are parsed directly; scanned/image PDFs are read by the AI model (on-device works). |
+| **Personal meal memory** | Automatic | Every meal you log (with your note, ingredients and corrected numbers) becomes an example. New photo/text estimates get your most similar past meals as calibration, so accuracy improves the more you log and correct. |
+| **Eat more / eat less card** | Meal review sheet, before you log | Compares the meal with its share of the day for your mode, what you've already eaten and today's activity burn from Health Connect: *"Eat about 250 kcal less"*, *"Room for about 200 kcal more"* or *"This meal fits your plan"*, plus a protein top-up hint. |
+
+Full list per version: [CHANGELOG-FORK.md](CHANGELOG-FORK.md).
+
+Everything from Chompass is still there: photo / voice / barcode / text logging, editable
+meal ingredients, recipes and saved meals, offline barcode and food-search databases,
+progress charts, water/caffeine/fasting trackers, diary export and optional WebDAV sync.
 
 ## Install
 
-### Web app (PWA)
+1. Open the [latest release](https://github.com/Tarun-space-S/Kacl/releases/latest) on your phone.
+2. Download `kacl-vX.Y.Z.apk` and open it (allow installs from your browser when Android asks).
 
-Open [chompass.app/app/](https://chompass.app/app/) in any modern browser (phone, tablet, or desktop). You can install it to the home screen or dock. Diary, progress, AI entry and Coach with your own key, and shared JSON export/import with the Android app.
+Updates install over the previous version as long as releases are signed with the same key
+(see [Releasing](#releasing)).
 
-Works in Firefox, Safari, and other engines. **Chromium-based browsers** (Chrome, Edge, Brave, Cromite) generally have the smoothest install prompt, camera barcode, and Web Speech support.
+> The app still shows the name **Chompass** inside Android; renaming the app itself is on the to-do list.
 
-Step-by-step install: [Download → How to install](https://chompass.app/download/#how-to-install). Inside the PWA: **Settings → Install app**.
+## First-time setup
 
-### Android app
+1. **Profile**: finish onboarding (height, weight, age, activity level).
+2. **InBody**: Settings → Data → **Import body metrics** → pick your InBody PDF. Then open
+   Settings → Goals and tap **Recalculate** so the targets use your measured body fat
+   (BMR switches to Katch-McArdle: `370 + 21.6 × lean mass kg`).
+3. **Mode**: Settings → Goals → **Training mode** → Cut, Lean mass build or Bulk.
+4. **On-device AI**: Settings → AI & Speech → **On-Device (Private)** → download Gemma 4
+   (E2B ≈2.4 GB or E4B ≈3.4 GB, once). Needs an arm64 phone with 6 GB+ RAM. A cloud key
+   (e.g. a free Google AI Studio key) is more accurate if you're happy to use one.
+5. **Activity**: connect **Health Connect** (the replacement for the Google Fit APIs) so your
+   burned calories raise the daily budget. Sync Google Fit, Samsung Health, Fitbit etc. into
+   Health Connect from those apps.
 
-Install from **F-Droid**, Obtainium, or Codeberg Releases.
+### Logging tips for better estimates
 
-<div align="center">
+- Always add a short note: ingredients, rough grams, cooking oil/ghee, e.g.
+  *"200 g basmati rice, 150 g chicken breast curry, 1 tsp ghee"*.
+- Fix the numbers on the review sheet before saving. That saved version is what the meal
+  memory learns from.
+- Put a spoon, fork or your hand in the photo for scale.
 
-[![Web app](https://img.shields.io/badge/Web%20app-Open%20the%20PWA-127059?style=for-the-badge&logo=pwa&logoColor=white)](https://chompass.app/app/)&nbsp;&nbsp;[![Get it on F-Droid](https://img.shields.io/badge/Get%20it%20on%20F--Droid-1976D2?style=for-the-badge&logo=F-Droid&logoColor=white)](https://f-droid.org/packages/app.chompass/)&nbsp;&nbsp;[![Get it on Obtainium](https://img.shields.io/badge/Get%20it%20on%20Obtainium-1976D2?style=for-the-badge&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fcodeberg.org%2Ffitguy%2Fchompass)
+## How the numbers are calculated
 
-[![Codeberg Releases](https://img.shields.io/badge/Download-APK%20on%20Codeberg-127059?style=for-the-badge&logo=android&logoColor=white)](https://codeberg.org/fitguy/chompass/releases)&nbsp;&nbsp;[![Obtainium Beta](https://img.shields.io/badge/Obtainium-Beta-F57C00?style=for-the-badge&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fapp%2F%7B%22id%22%3A%22app.chompass%22%2C%22url%22%3A%22https%3A%2F%2Fcodeberg.org%2Ffitguy%2Fchompass%22%2C%22author%22%3A%22fitguy%22%2C%22name%22%3A%22Chompass%20Beta%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22-beta%5C%5C%5C%5C.%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5EChompass-beta-%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Chompass%20Beta%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D)
+- **BMR**: Katch-McArdle with a fresh InBody / body-fat reading, otherwise Mifflin-St Jeor.
+- **TDEE**: BMR × activity factor (1.2–1.9).
+- **Daily target**: TDEE × (1 − 20 %) for Cut, × 1.07 for Lean mass build, × 1.15 for Bulk,
+  clamped to a safe range (never below BMR or 1200 kcal).
+- **Meal shares** for the guidance card: breakfast 25 %, lunch 35 %, dinner 30 %, snack 10 %,
+  re-balanced to what's actually left in the day.
 
-</div>
+Details of the upstream formulas: [`docs/CALCULATION_METHODS.md`](docs/CALCULATION_METHODS.md).
 
-- **F-Droid**: [app.chompass](https://f-droid.org/packages/app.chompass/). Install and auto-update from the F-Droid client.
-- **Obtainium**: tap the badge above, then confirm. Or paste `https://codeberg.org/fitguy/chompass` into **Add App**.
-- **Beta channel**: tap the orange **Obtainium Beta** badge for the prerelease track or enable prerelease in Obtainium.
+## Development
 
-## Screenshots
+Requirements: JDK 17+ (JDK 21 to run the on-device LLM tests), Android SDK platform 36.1,
+build-tools 36.1.0.
 
-Material 3 dark theme (light theme also available). Full captures live in [`docs/screenshots/`](docs/screenshots/).
+```bash
+cd android
+./gradlew :app:assembleDebug        # APKs in app/build/outputs/apk/debug/
+./gradlew :app:testDebugUnitTest    # unit tests
+```
 
-<p align="center">
-  <img src="docs/screenshots/features/hero.png" width="620" alt="Chompass Home, Add Food and Progress on three phones" />
-</p>
+Create `android/local.properties` with `sdk.dir=<path to your Android SDK>` first.
+On Windows, a few file-store tests fail because they rely on Linux/Android file-rename
+behaviour; CI runs on Linux, where they pass.
 
-<details>
-<summary><b>Feature screenshots</b></summary>
+Kacl's own code lives in (under `android/app/src/main/java/app/chompass/`):
 
-<p align="center"><img src="docs/screenshots/features/ai-analysis.png" width="280" alt="AI analysis streaming nutrition fields" /></p>
+| Area | Files |
+| --- | --- |
+| Training modes | `models/TrainingMode.kt`, `models/UserProfile.kt` |
+| InBody import | `export/InBodyReportParser.kt`, `export/InBodyPdfReader.kt` |
+| Meal memory | `services/ai/PersonalMealMemory.kt` |
+| Meal guidance | `models/MealGuidance.kt`, `ui/home/MealGuidanceCard.kt` |
+| Strings | `res/values/strings_personal.xml` (English only) |
 
-<p align="center"><b>AI food logging</b>: photo, voice, text or barcode; fields stream in, you review before saving</p>
+### CI and releasing
 
-<p align="center"><img src="docs/screenshots/features/meal-components.png" width="280" alt="Meal components editing" /></p>
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)): unit tests and a debug build on every push and PR.
+- **Release** ([`release.yml`](.github/workflows/release.yml)): push a `v*` tag and it builds the APK
+  and attaches `kacl-<tag>.apk` to a GitHub Release. To make a release:
 
-<p align="center"><b>Every ingredient, editable</b>: grams, servings and per-item detail</p>
+```bash
+echo v0.1.2 > VERSION
+git commit -am "release: v0.1.2"
+git tag -a v0.1.2 -m "Kacl v0.1.2"
+git push origin main v0.1.2
+```
 
-<p align="center"><img src="docs/screenshots/features/recipes.png" width="280" alt="Recipes and saved meals" /></p>
+The workflow refuses to build if `VERSION` doesn't match the tag. Add the repo secret
+`DEBUG_KEYSTORE_BASE64` (a base64-encoded `debug.keystore`) so every release is signed with the
+same key and installs over the previous one without losing data.
 
-<p align="center"><b>Recipes and saved meals</b>: log the whole plate in one tap</p>
+### Pulling upstream Chompass updates
 
-<p align="center"><img src="docs/screenshots/features/progress-plots.png" width="280" alt="Body measurement trend plots" /></p>
-
-<p align="center"><b>Trends for everything</b>: weight, body fat, measurements and scale metrics</p>
-
-<p align="center"><img src="docs/screenshots/features/coach.png" width="280" alt="AI Coach chat" /></p>
-
-<p align="center"><b>Coach</b>: chat that knows your day, on your own key</p>
-
-<p align="center"><img src="docs/screenshots/features/settings.png" width="280" alt="Settings hub" /></p>
-
-<p align="center"><b>Your keys, your data</b>: bring any AI provider, stored on device only</p>
-
-</details>
-
-## Features
-
-On both the [PWA](https://chompass.app/app/) and the Android app unless noted:
-
-### Logging
-
-- **Food logging**: photo (up to 10), voice, barcode, text, manual entry, meal components, recipes, saved meals, draft recovery. Android also accepts a share into the app.
-- **Barcode**: [Open Food Facts](https://world.openfoodfacts.org/) lookup; recent scans stay cached on-device, and optional offline barcode packs (USDA GTIN, Open Food Facts Germany) download in Settings. Reads EAN, QR, and Data Matrix. FOSS [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) on Android; browser scanner on the PWA.
-- **Food search** (Android): live Open Food Facts search plus offline USDA and Swiss Food Composition indexes.
-
-### AI
-
-- **AI**: your own cloud key (a free [Google AI Studio](https://aistudio.google.com/apikey) key is enough for casual use). Progress steps and a live field preview. Coach chat on both clients. You can turn all AI features off; barcode, search, and manual logging stay on.
-- **On-device AI** (Android): optional Gemma 4. See below.
-
-### Progress and trackers
-
-- **Progress**: weight, body fat, measurements, forecast. Keto and other diet modes. Water tracking.
-- **Optional trackers**: water, nicotine, caffeine, fasting timer, and daily notes.
-  
-### Data, export and sync
-
-- **Export and sync**: diary export (JSON / Markdown / CSV), weight and body-metrics import/export, bulk JSON import, meal share links. Optional user-hosted **WebDAV** sync (your server; no Chompass backend).
-
-### Languages and platforms
-
-- **Languages**: 18.
-  
-### Android only
-
-- **Live calorie budget**: in Add Active mode the home ring grows the daily goal with the day's burn (Health Connect, a manual entry, or an estimate from your history).
-- **Health Connect**: steps, exercise, sleep, heart rate, hydration. Two-way with Gadgetbridge, openScale, and other Health Connect apps.
-- **Widgets and notifications**
-- **Size**: ~21.5 MiB universal APK. No ads, analytics, or workout library.
-
-## On-device AI
-
-On Android, open **Settings → AI & Speech** and choose **On-Device (Private)**. Food logging AI then runs on the phone. No API key, and nothing is sent to a cloud provider for text or photo analysis.
-
-- **Models**: [Gemma 4 Edge](https://developers.google.com/edge/litert-lm/android) (E2B ~2.4 GB or E4B ~3.4 GB), downloaded once from Hugging Face
-- **What stays local**: food text and photo analysis
-- **Requirements**: arm64, 6 GB+ RAM (hidden on unsupported devices)
-- **Accuracy**: on-device models are much smaller than cloud AI and often misread portions, brands, and photos. Cloud AI is the better default.
-- **Fallback**: enable **Fallback Provider** so a cloud model retries when on-device inference fails
-
-Coach chat still needs a cloud provider.
-
-## Health Connect
-
-Android. No vendor SDKs and no extra account. Apps that write to Health Connect can feed Chompass:
-
-| Companion                                                          | What it brings                                    | Notes                                                            |
-| ------------------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------- |
-| [Gadgetbridge](https://gadgetbridge.org/)                          | Steps, exercise, weight from wearables            | FOSS; enable _Settings → External Integrations → Health Connect_ |
-| [openScale](https://f-droid.org/en/packages/com.health.openscale/) | Weight and body composition from Bluetooth scales | FOSS, on F-Droid                                                 |
-| Samsung Health, Fitbit, Withings, etc.                             | Weight, activity, energy burn                     | Via each app's Health Connect sync                               |
-
-| Direction | Data                                                                                         |
-| --------- | -------------------------------------------------------------------------------------------- |
-| **In**    | Weight and body fat, meals from other apps, steps and exercise, sleep, resting HR, hydration, energy burn |
-| **Out**   | Every meal, plus weight, body fat, and height                                                |
-
-Optional **background sync** (Settings → Health & Data, off by default) reads Health Connect every few hours while the app is closed, on devices that support it.
-
-On Android 14 and later, Health Connect is a system module. Some de-Googled builds show it in Settings but apps cannot use it. Use file export/import or WebDAV in that case. Huawei Health Kit is not supported; pair the wearable with [Gadgetbridge](https://gadgetbridge.org/) instead or use a Health Sync. 
-
-## How accurate is the AI?
-
-Accuracy depends on the model you pick. The app does not claim a single number. We benchmark against labeled datasets and publish the results.
-
-| Entry                              | Best result      | Within ±20% |
-| ---------------------------------- | ---------------- | ----------- |
-| Typed entry with a stated portion  | **5.7% WMAPE**   | 90%         |
-| Photo (best paid model we tested)  | **32.3% WMAPE**  | 50%         |
-
-Full numbers: [`docs/ACCURACY.md`](docs/ACCURACY.md).
-
-
-## Documentation
-
-- [Settings guide](https://chompass.app/settings/): every setting on Android and the PWA
-- [`docs/ACCURACY.md`](docs/ACCURACY.md): what the AI numbers mean
-- [`docs/PRIVACY.md`](docs/PRIVACY.md): no ads, no analytics, local-first
-- [`docs/AI_POLICY.md`](docs/AI_POLICY.md): how AI is used, in development and in the app
-- [`docs/CALCULATION_METHODS.md`](docs/CALCULATION_METHODS.md): BMR, TDEE, goals, water
-- [`docs/README.md`](docs/README.md): full docs index
-
-## Migrate from Fud AI
-
-Chompass is based on [Fud AI](https://github.com/apoorvdarshan/fud-ai). Diary JSON from Fud AI imports here.
-
-| Path                  | Steps                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------------ |
-| **File export**       | In Fud AI, export your food diary as JSON. In Chompass, open **Settings → Import Food Diary JSON**     |
-| **Health Connect**    | Enable Health Connect in both apps and grant read permissions (Android)                                |
-
-**Settings → Import Weight & Body Data** also accepts Chompass JSON/CSV, [openScale](https://f-droid.org/en/packages/com.health.openscale/) CSV, and common weight CSVs. Body-circumference sites have no Health Connect record type, so use file transfer for those.
+```bash
+git fetch upstream
+git merge upstream/main
+```
 
 ## Privacy
 
-No ads, analytics, or tracking SDKs. Food logs, body metrics, and Coach chat stay on the device unless you export them, sync through Health Connect, or use WebDAV. Cloud AI requests go only to the provider you configure. API keys are encrypted at rest and are not sent to a Chompass server. **On-Device (Private)** keeps food analysis on the phone.
-
-Full policy: [PRIVACY.md](docs/PRIVACY.md). Docs index: [`docs/README.md`](docs/README.md). Building from source: [`CONTRIBUTING.md`](CONTRIBUTING.md).
-
-## Support
-
-Chompass is free, ad-free, and open source. If you'd like to say thanks, you can [buy fitguy a yogurt](https://ko-fi.com/fitguy) on Ko-fi.
+No ads, analytics or tracking SDKs. Food logs, photos, body metrics and InBody data stay on
+the phone unless you export them, sync through Health Connect or use WebDAV. With
+**On-Device (Private)** AI, meal and InBody analysis never leave the device. If you choose a
+cloud AI provider, requests go only to that provider. See [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Attribution & license
 
-Chompass is based on [Fud AI](https://github.com/apoorvdarshan/fud-ai).
+Kacl is a modified version of [Chompass](https://codeberg.org/fitguy/chompass) by fitguy,
+which is based on [Fud AI](https://github.com/apoorvdarshan/fud-ai).
 
 - Copyright (c) 2026 Apoorv Darshan (upstream portions, previously MIT) (see [NOTICE](docs/NOTICE.md))
 - Modifications Copyright (c) 2026 fitguy, [GPL-3.0-or-later](LICENSE)
+- Kacl modifications (c) 2026 Tarun-space-S, [GPL-3.0-or-later](LICENSE)
 
-See also [NOTICE](docs/NOTICE.md) and [ASSET_CREDITS.md](docs/ASSET_CREDITS.md). Credits with the full library list: https://chompass.app/credits/.
+See also [NOTICE](docs/NOTICE.md) and [ASSET_CREDITS.md](docs/ASSET_CREDITS.md).
