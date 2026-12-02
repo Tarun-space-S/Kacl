@@ -5,6 +5,15 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.5] - 2026-12-03
+
+### Fixed
+
+- On-device photo analysis no longer fails with "Not enough free memory" after
+  the first meal. The memory check required free RAM for the whole model even
+  when it was already loaded (its memory is already in use); a resident model
+  now only needs the safety headroom.
+
 ## [v0.1.4] - 2026-12-03
 
 ### Fixed

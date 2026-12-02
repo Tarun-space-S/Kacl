@@ -68,11 +68,18 @@ class OnDeviceLlmGateway(
     ): String {
         val entry = selectedEntry(modelId)
         val headroomOverride = prefs.onDeviceHeadroomPercent.first().takeIf { it > 0 }
-        if (!OnDeviceCapability.hasEnoughAvailableMemoryForVision(context, entry, headroomPercentOverride = headroomOverride)) {
+        val resident = isResident(entry, vision = true)
+        if (!OnDeviceCapability.hasEnoughAvailableMemoryForVision(context, entry, headroomPercentOverride = headroomOverride, modelResident = resident)) {
             throw AiError.OnDeviceLowMemory
         }
         val loaded = ensureEngine(vision = true, modelId = modelId)
         return loaded.generateWithImage(userPrompt, imageBytes, systemPrompt)
+    }
+
+    /** True when [entry] is already loaded (with vision when [vision]), so its RSS is already "used". */
+    private fun isResident(entry: OnDeviceModelEntry, vision: Boolean): Boolean {
+        val e = engine ?: return false
+        return loadedModelId == entry.modelId && (!vision || e.visionEnabled)
     }
 
     /** Frees the resident engine on demand — exposed as a Settings action. */
@@ -107,7 +114,7 @@ class OnDeviceLlmGateway(
         // catchable error instead (vision calls already carry their own
         // stricter preflight in generateWithImage).
         val headroomOverride = prefs.onDeviceHeadroomPercent.first().takeIf { it > 0 }
-        if (!OnDeviceCapability.hasEnoughAvailableMemoryForLoad(context, entry, headroomPercentOverride = headroomOverride)) {
+        if (!OnDeviceCapability.hasEnoughAvailableMemoryForLoad(context, entry, headroomPercentOverride = headroomOverride, modelResident = isResident(entry, vision))) {
             val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
             val info = ActivityManager.MemoryInfo()
             am?.getMemoryInfo(info)

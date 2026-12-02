@@ -129,12 +129,16 @@ object OnDeviceCapability {
         context: Context,
         entry: OnDeviceModelEntry,
         headroomPercentOverride: Int? = null,
+        /** True when this model is already loaded: its weights are already counted as used
+         *  memory, so only the headroom has to be free (Kacl fix: a resident model used to
+         *  make every later photo fail with "not enough free memory"). */
+        modelResident: Boolean = false,
     ): Boolean {
         val am = context.getSystemService(ActivityManager::class.java) ?: return false
         val info = ActivityManager.MemoryInfo()
         am.getMemoryInfo(info)
         if (info.lowMemory) return false
-        return info.availMem >= entry.sizeBytes + visionMemoryHeadroomBytes(info.totalMem, headroomPercentOverride)
+        return info.availMem >= (if (modelResident) 0L else entry.sizeBytes) + visionMemoryHeadroomBytes(info.totalMem, headroomPercentOverride)
     }
 
     /**
@@ -149,11 +153,15 @@ object OnDeviceCapability {
         context: Context,
         entry: OnDeviceModelEntry,
         headroomPercentOverride: Int? = null,
+        /** True when this model is already loaded: its weights are already counted as used
+         *  memory, so only the headroom has to be free (Kacl fix: a resident model used to
+         *  make every later photo fail with "not enough free memory"). */
+        modelResident: Boolean = false,
     ): Boolean {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return false
         val info = ActivityManager.MemoryInfo()
         am.getMemoryInfo(info)
         if (info.lowMemory) return false
-        return info.availMem >= entry.sizeBytes + loadMemoryHeadroomBytes(info.totalMem, headroomPercentOverride)
+        return info.availMem >= (if (modelResident) 0L else entry.sizeBytes) + loadMemoryHeadroomBytes(info.totalMem, headroomPercentOverride)
     }
 }
