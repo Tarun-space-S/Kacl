@@ -25,7 +25,7 @@ enum class AppThemeColor(
     SYSTEM("system", R.string.theme_color_system, Color(0xFF6750A4)),
 
     /** Brand plum (fig) — the default accent: warm neutrals, fig primary. */
-    PLUM("plum", R.string.theme_color_plum, BrandPalette.Fig500, BrandPalette.Fig800),
+    PLUM("plum", R.string.theme_color_plum, Color(0xFFC9B37E), Color(0xFF7A6A45)),
 
     /** Brand peach — the alternative brand accent; identical launcher icon to [PLUM]. */
     PEACH("peach", R.string.theme_color_peach, BrandPalette.PeachAccent, Color(0xFF8C2E4A)),
@@ -95,7 +95,7 @@ private data class LauncherIconAccent(
 
 /** Representative launcher-icon gradient colors from [scripts/generate_icons.py]. */
 private val LauncherIconAccents: List<LauncherIconAccent> = listOf(
-    LauncherIconAccent(AppThemeColor.PLUM, Color(0xFF8F4B78)),
+    LauncherIconAccent(AppThemeColor.PLUM, Color(0xFFC9B37E)),
     LauncherIconAccent(AppThemeColor.PEACH, Color(0xFFC44428)),
     LauncherIconAccent(AppThemeColor.TEAL, Color(0xFF006B5E)),
     LauncherIconAccent(AppThemeColor.BLUE, Color(0xFF0A84FF)),
@@ -350,17 +350,18 @@ object AppColors {
     // OLED mode: true-black neutrals so OLED panels can turn pixels off.
     // Text and accent colors reuse the Dark values (unchanged).
     val AppBackgroundOled = Color(0xFF000000)
-    val AppCardOled = Color(0xFF000000)
+    val AppCardOled = Color(0xFF0B0B0B)
     // Sheets and low-elevation surfaces are pure black too, so modal sheets
     // blend with the app background (maintainer device-pass feedback 2026-08-19).
     val SurfaceContainerLowOled = Color(0xFF000000)
-    val SurfaceContainerHighOled = Color(0xFF141414)
+    val SurfaceContainerHighOled = Color(0xFF161616)
     val NavBarOled = Color(0xFF000000)
-    val ActivePillOled = Color(0xFF3A3A3A)
-    val OnOled = OnDark
-    val MutedOled = MutedDark
-    val DividerOled = DividerDark
-    val HairlineBorderOled = HairlineBorderDark
+    val ActivePillOled = Color(0xFF262626)
+    // Kacl: neutral (not plum-tinted) greys for a flat, CRED-style black UI.
+    val OnOled = Color(0xFFF2F2F2)
+    val MutedOled = Color(0xFF9B9B9B)
+    val DividerOled = Color(0xFF242424)
+    val HairlineBorderOled = Color(0x1FFFFFFF)
     val WarningOled = WarningDark
     val SuccessOled = SuccessDark
 }

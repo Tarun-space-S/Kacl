@@ -47,6 +47,13 @@ val jevDebugApiKey: String = (secretsProps.getProperty("JEV_API_KEY") ?: "").tri
 // stay in debug for emulators and are omitted from the Codeberg universal APK.
 val releaseAbi: String? = providers.gradleProperty("releaseAbi").orNull
 
+// Kacl: version comes from the repo-root VERSION file ("v0.1.8" -> versionName "0.1.8").
+// versionCode = 1000 + major*10000 + minor*100 + patch, so it always stays above the
+// upstream Chompass code (124) that Kacl builds replaced on existing installs.
+val kaclVersionName: String = rootProject.file("../VERSION").readText().trim().removePrefix("v")
+val kaclVersionCode: Int = kaclVersionName.split(".").map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }
+    .let { p -> 1000 + p.getOrElse(0) { 0 } * 10000 + p.getOrElse(1) { 0 } * 100 + p.getOrElse(2) { 0 } }
+
 android {
     namespace = "app.chompass"
     compileSdk {
@@ -70,8 +77,8 @@ android {
         applicationId = "app.chompass"
         minSdk = 26
         targetSdk = 36
-        versionCode = 124
-        versionName = "6.3.1"
+        versionCode = kaclVersionCode
+        versionName = kaclVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         if (releaseAbi != null) {

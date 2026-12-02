@@ -85,7 +85,7 @@ internal val PreferencesStore.preferGramsByDefaultImpl: Flow<Boolean> get() = da
 internal suspend fun PreferencesStore.setPreferGramsByDefaultImpl(v: Boolean) { dataStore.edit { it[Keys.PREFER_GRAMS_BY_DEFAULT] = v } }
 
     /** "system" | "light" | "dark". */
-internal val PreferencesStore.appearanceModeImpl: Flow<String> get() = dataStore.data.map { it[Keys.APPEARANCE_MODE] ?: "system" }
+internal val PreferencesStore.appearanceModeImpl: Flow<String> get() = dataStore.data.map { it[Keys.APPEARANCE_MODE] ?: "oled" }
 internal suspend fun PreferencesStore.setAppearanceModeImpl(v: String) { dataStore.edit { it[Keys.APPEARANCE_MODE] = v } }
 
     /** "" = system default, or locale tag (e.g. "de", "zh-CN"). */
@@ -125,7 +125,7 @@ internal suspend fun PreferencesStore.setGlassBlurEnabledImpl(v: Boolean) {
 
     /** Ambient animated background behind every screen (Morphe traits); default ON. */
 internal val PreferencesStore.ambientMotionEnabledImpl: Flow<Boolean>
-    get() = dataStore.data.map { it[Keys.AMBIENT_MOTION_ENABLED] ?: true }
+    get() = dataStore.data.map { it[Keys.AMBIENT_MOTION_ENABLED] ?: false }
 internal suspend fun PreferencesStore.setAmbientMotionEnabledImpl(v: Boolean) {
     dataStore.edit { it[Keys.AMBIENT_MOTION_ENABLED] = v }
 }
@@ -454,7 +454,7 @@ data class ColdStartPrefs(
 
 internal fun Preferences.toColdStartPrefs(): ColdStartPrefs = ColdStartPrefs(
     onboarded = this[Keys.ONBOARDING_COMPLETED] ?: false,
-    appearanceMode = this[Keys.APPEARANCE_MODE] ?: "system",
+    appearanceMode = this[Keys.APPEARANCE_MODE] ?: "oled",
     appThemeColor = AppThemeColor.migrateKey(this[Keys.APP_THEME_COLOR] ?: AppThemeColor.DEFAULT_KEY),
     fixedLauncherIcon = this[Keys.FIXED_LAUNCHER_ICON] ?: false,
     appLanguage = this[Keys.APP_LANGUAGE] ?: "",

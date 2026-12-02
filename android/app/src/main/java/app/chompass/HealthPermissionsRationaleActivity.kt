@@ -25,6 +25,6 @@ class HealthPermissionsRationaleActivity : Activity() {
     }
 
     private companion object {
-        const val PRIVACY_POLICY_URL = "https://codeberg.org/fitguy/chompass/src/branch/main/docs/PRIVACY.md"
+        const val PRIVACY_POLICY_URL = "https://github.com/Tarun-space-S/Kacl/blob/main/docs/PRIVACY.md"
     }
 }

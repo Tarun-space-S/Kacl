@@ -580,7 +580,7 @@
     <string name="settings_group_ai_summary">Провайдер, модель, ключи, резерв</string>
     <string name="settings_group_data_summary">Экспорт, импорт, синхронизация, опасная зона</string>
     <string name="settings_group_support">Поддержка и отзывы</string>
-    <string name="settings_group_support_summary">Сообщить о проблеме, предложить функцию, купить йогурт</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Конфиденциальность и правовые сведения</string>
     <string name="settings_group_legal_summary">Политика конфиденциальности, материалы</string>
     <string name="settings_about_summary">Версия, обновления, поделиться</string>
@@ -709,13 +709,15 @@
     
     <string name="about_rate">Оценить приложение</string>
     <string name="about_share">Поделиться приложением</string>
-    <string name="about_open_source">Открытый код (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Сообщить о проблеме</string>
     <string name="about_request_feature">Предложить функцию</string>
     <string name="about_privacy">Политика конфиденциальности</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">На основе Fud AI от Apoorv Darshan</string>
-    <string name="about_share_message">Я слежу за питанием с помощью Kacl, свободного форка Fud AI без рекламы. Сфотографируй блюдо, наговори его или введи текстом, и ИИ запишет калории. Открытый код, все данные остаются на твоём устройстве.\n\nИсходный код: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Поделиться Kacl</string>
 
     
@@ -817,7 +819,7 @@
     <string name="sheet_theme_color">Цвет темы</string>
     <string name="sheet_theme_color_footer">Меняет основной акцент: кнопки, графики и индикаторы прогресса.</string>
     <string name="theme_color_system">Системный</string>
-    <string name="theme_color_plum">Слива</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Персик</string>
     <string name="theme_color_teal">Бирюзовый</string>
     <string name="theme_color_blue">Синий</string>
@@ -1152,7 +1154,7 @@
     <string name="settings_keto_net_carbs">Чистые кето-углеводы</string>
     <string name="sheet_keto_carb_mode">Режим кето-углеводов</string>
     <string name="about_asset_credits">Открытый код и материалы</string>
-    <string name="about_upstream">На основе Fud AI (исходный проект)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="action_advanced">Дополнительно</string>
     <string name="action_hide">Скрыть</string>
     <string name="action_logging">Запись...</string>

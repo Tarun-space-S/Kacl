@@ -451,7 +451,7 @@
     <string name="settings_group_app_summary">Apparence, accueil, notifications</string>
     <string name="settings_group_ai_summary">Fournisseur, modèle, clés, secours</string>
     <string name="settings_group_support">Assistance et retours</string>
-    <string name="settings_group_support_summary">Signaler des problèmes, demander des fonctionnalités, faire un don</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Confidentialité et mentions légales</string>
     <string name="settings_group_legal_summary">Politique de confidentialité, crédits des ressources</string>
     <string name="settings_about_summary">Version, mises à jour, partage</string>
@@ -584,14 +584,16 @@
     <!-- About -->
     <string name="about_rate">Évaluer l\'app</string>
     <string name="about_share">Partager l\'app</string>
-    <string name="about_open_source">Open source (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Signaler un problème</string>
     <string name="about_request_feature">Demander une fonctionnalité</string>
     <string name="about_privacy">Politique de confidentialité</string>
     <string name="about_donate">Offrez-moi un yaourt</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Basé sur Fud AI par Apoorv Darshan</string>
-    <string name="about_share_message">Je suis mes repas avec Kacl - prends une photo, parle ou tape, l\'IA enregistre les calories. C\'est gratuit, open source, et tes données restent sur ton appareil.\n\nTélécharger : https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Partager Kacl</string>
 
     <!-- Notifications -->
@@ -831,7 +833,7 @@
     <string name="about_update_checking">Recherche des mises à jour</string>
     <string name="about_update_details_format">Actuelle %1$s -&gt; Dernière %2$s</string>
     <string name="about_update_fdroid_note">Les mises à jour arrivent via F-Droid</string>
-    <string name="about_upstream">Basé sur Fud AI (upstream)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Version %1$s</string>
     <string name="action_advanced">Avancé</string>
     <string name="action_close">Fermer</string>
@@ -1882,7 +1884,7 @@
     <string name="theme_color_pink">Rose</string>
     <string name="theme_color_purple">Violet</string>
     <string name="theme_color_system">Système</string>
-    <string name="theme_color_plum">Prune</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Pêche</string>
     <string name="theme_color_teal">Sarcelle</string>
     <string name="unit_celsius">°C</string>

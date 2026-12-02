@@ -912,7 +912,7 @@
     <string name="settings_group_ai_summary">Sağlayıcı, model, anahtarlar, yedek</string>
     <string name="settings_group_data_summary">Dışa aktarma, içe aktarma, senkronizasyon, tehlike bölgesi</string>
     <string name="settings_group_support">Destek ve Geri Bildirim</string>
-    <string name="settings_group_support_summary">Sorun bildir, özellik iste, yoğurt ısmarla</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Gizlilik ve Yasal</string>
     <string name="settings_group_legal_summary">Gizlilik politikası, varlıklar</string>
     <string name="settings_about_summary">Sürüm, güncellemeler, paylaş</string>
@@ -1008,7 +1008,7 @@
     <string name="sheet_theme_color">Tema Rengi</string>
     <string name="sheet_theme_color_footer">Düğmeler, grafikler ve ilerleme göstergeleri için kullanılan ana vurgu rengini değiştirir.</string>
     <string name="theme_color_system">Sistem</string>
-    <string name="theme_color_plum">Erik</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Şeftali</string>
     <string name="theme_color_teal">Turkuaz</string>
     <string name="theme_color_blue">Mavi</string>
@@ -1367,16 +1367,18 @@
     <string name="about_version_format">Sürüm %1$s</string>
     <string name="about_rate">Uygulamayı Değerlendir</string>
     <string name="about_share">Uygulamayı Paylaş</string>
-    <string name="about_open_source">Kaynak Kodu (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_asset_credits">Açık Kaynak ve Varlıklar</string>
-    <string name="about_upstream">Fud AI (upstream) tabanlı</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_report_issue">Sorun Bildir</string>
     <string name="about_request_feature">Özellik İste</string>
     <string name="about_privacy">Gizlilik Politikası</string>
     <string name="about_donate">Bana bir yoğurt ısmarla</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Apoorv Darshan\'ın Fud AI\'ı temel alınmıştır</string>
-    <string name="about_share_message">Yemeklerimi Kacl ile takip ediyorum; Fud AI\'ın reklamsız bir çatalı. Fotoğrafla, söyle veya yaz, AI kalorileri kaydetsin. Açık kaynak ve verilerin cihazında kalıyor.\n\nKaynak: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Kacl\'ı Paylaş</string>
 
     <!-- Notifications -->

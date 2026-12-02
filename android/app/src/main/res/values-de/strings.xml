@@ -1599,7 +1599,7 @@ für dich ein</string>
 
     <string name="settings_group_support">Hilfe &amp; Feedback</string>
 
-    <string name="settings_group_support_summary">Probleme melden, Funktionen vorschlagen, Spenden</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
 
     <string name="settings_group_legal">Datenschutz &amp; Rechtliches</string>
 
@@ -1789,7 +1789,7 @@ für dich ein</string>
     <string name="sheet_theme_color_footer">Ändert die Hauptakzentfarbe, die für Schaltflächen, Diagramme und Fortschrittsanzeigen verwendet wird.</string>
 
     <string name="theme_color_system">System</string>
-    <string name="theme_color_plum">Pflaume</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Pfirsich</string>
 
     <string name="theme_color_teal">Türkis</string>
@@ -2489,11 +2489,11 @@ für dich ein</string>
 
     <string name="about_share">App teilen</string>
 
-    <string name="about_open_source">Quellcode (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
 
     <string name="about_asset_credits">Open Source &amp; Assets</string>
 
-    <string name="about_upstream">Basierend auf Fud AI (Upstream)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
 
     <string name="about_report_issue">Ein Problem melden</string>
 
@@ -2502,12 +2502,14 @@ für dich ein</string>
     <string name="about_privacy">Datenschutzerklärung</string>
 
     <string name="about_donate">Kauf mir einen Joghurt</string>
-    <string name="about_brand_tagline">Jeder Bissen auf Kurs.</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
+    <string name="about_brand_tagline">Every piece of your plan, in place.</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
 
-    <string name="about_with_care">Basierend auf Fud AI von Apoorv Darshan</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
 
-    <string name="about_share_message">Ich protokolliere meine Mahlzeiten mit Kacl – einem werbefreien Fork von Fud AI. Mach ein Foto, sprich es ein oder gib es ein, und die KI erfasst die Kalorien. Open Source, und deine Daten bleiben auf deinem Gerät.\n\nQuelle: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
 
     <string name="about_share_chooser">Kacl teilen</string>
 

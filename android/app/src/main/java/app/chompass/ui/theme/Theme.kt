@@ -113,6 +113,11 @@ internal fun oledColors(themeColor: AppThemeColor) = darkColors(themeColor).copy
     surfaceContainerHighest = AppColors.SurfaceContainerHighOled,
     outline = AppColors.DividerOled,
     outlineVariant = AppColors.HairlineBorderOled,
+    // Kacl: neutral selection pills / chips instead of the plum dark-theme container.
+    secondary = AppColors.MutedOled,
+    onSecondary = AppColors.OnOled,
+    secondaryContainer = AppColors.ActivePillOled,
+    onSecondaryContainer = AppColors.OnOled,
 )
 
 /** Overrides a scheme's neutral surfaces with the OLED true-black set (dynamic paths). */
@@ -129,6 +134,11 @@ private fun androidx.compose.material3.ColorScheme.withOledNeutrals() = copy(
     surfaceContainerHighest = AppColors.SurfaceContainerHighOled,
     outline = AppColors.DividerOled,
     outlineVariant = AppColors.HairlineBorderOled,
+    // Kacl: neutral selection pills / chips instead of the plum dark-theme container.
+    secondary = AppColors.MutedOled,
+    onSecondary = AppColors.OnOled,
+    secondaryContainer = AppColors.ActivePillOled,
+    onSecondaryContainer = AppColors.OnOled,
 )
 
 /**

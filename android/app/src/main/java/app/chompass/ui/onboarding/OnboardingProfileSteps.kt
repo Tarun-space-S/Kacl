@@ -53,7 +53,7 @@ internal fun WelcomeStep() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ChompassMark(
+        app.chompass.ui.components.KaclMark(
             modifier = Modifier.size(120.dp),
             playIntro = true,
             contentDescription = stringResource(R.string.onboarding_logo_description),

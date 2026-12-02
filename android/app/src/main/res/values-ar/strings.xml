@@ -485,7 +485,7 @@
     <string name="settings_group_ai_summary">المزود والنموذج والمفاتيح والاحتياطي</string>
     <string name="settings_group_data_summary">التصدير والاستيراد والمزامنة ومنطقة الخطر</string>
     <string name="settings_group_support">الدعم والملاحظات</string>
-    <string name="settings_group_support_summary">الإبلاغ عن مشكلات وطلب ميزات والتبرع</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">الخصوصية والشؤون القانونية</string>
     <string name="settings_group_legal_summary">سياسة الخصوصية والمصدر المفتوح والأصول</string>
     <string name="settings_about_summary">الإصدار والتحديثات والمشاركة</string>
@@ -610,13 +610,15 @@
     <!-- About -->
     <string name="about_rate">قيّم التطبيق</string>
     <string name="about_share">شارك التطبيق</string>
-    <string name="about_open_source">مفتوح المصدر (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">الإبلاغ عن مشكلة</string>
     <string name="about_request_feature">طلب ميزة</string>
     <string name="about_privacy">سياسة الخصوصية</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">مبني على Fud AI بواسطة Apoorv Darshan</string>
-    <string name="about_share_message">أتتبّع وجباتي مع Kacl، وهو مشتق من Fud AI بدون إعلانات. التقط صورة أو تحدّث أو اكتب، ويسجّل الذكاء الاصطناعي السعرات الحرارية. التطبيق مفتوح المصدر، وتبقى بياناتك على جهازك.\n\nالمصدر: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">شارك Kacl</string>
 
     <!-- Notifications -->
@@ -818,7 +820,7 @@
     <string name="about_update_checking">جارٍ التحقق من التحديثات…</string>
     <string name="about_update_details_format">الحالي %1$s ← الأحدث %2$s</string>
     <string name="about_update_fdroid_note">تصل التحديثات عبر F-Droid</string>
-    <string name="about_upstream">مبني على Fud AI (المشروع الأصلي)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">الإصدار %1$s</string>
     <string name="action_advanced">متقدم</string>
     <string name="action_close">إغلاق</string>
@@ -1820,7 +1822,7 @@
     <string name="theme_color_pink">وردي</string>
     <string name="theme_color_purple">بنفسجي</string>
     <string name="theme_color_system">النظام</string>
-    <string name="theme_color_plum">برقوق</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">خوخ</string>
     <string name="theme_color_teal">تركوازي</string>
     <string name="unit_serving">حصة</string>

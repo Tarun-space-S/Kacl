@@ -481,7 +481,7 @@
     <string name="settings_group_ai_summary">제공자, 모델, 키, 폴백</string>
     <string name="settings_group_data_summary">내보내기, 가져오기, 동기화, 위험 구역</string>
     <string name="settings_group_support">지원 및 피드백</string>
-    <string name="settings_group_support_summary">문제 신고, 기능 요청, 후원</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">개인정보 및 법적 고지</string>
     <string name="settings_group_legal_summary">개인정보 처리방침, 오픈소스 및 에셋</string>
     <string name="settings_about_summary">버전, 업데이트, 공유</string>
@@ -606,12 +606,14 @@
     <!-- About -->
     <string name="about_rate">앱 평가하기</string>
     <string name="about_share">앱 공유하기</string>
-    <string name="about_open_source">오픈 소스 (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">문제 신고</string>
     <string name="about_request_feature">기능 요청</string>
     <string name="about_privacy">개인정보 처리방침</string>
-    <string name="about_with_care">Apoorv Darshan의 Fud AI 기반</string>
-    <string name="about_share_message">Kacl로 식사를 기록하고 있어요. Fud AI의 광고 없는 포크예요. 사진을 찍거나 말하거나 입력하면 AI가 칼로리를 기록해 줘요. 오픈소스이고, 데이터는 기기에 남아요.\n\n출처: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Kacl 공유</string>
 
     <!-- Notifications -->
@@ -813,7 +815,7 @@
     <string name="about_update_checking">업데이트 확인 중…</string>
     <string name="about_update_details_format">현재 %1$s → 최신 %2$s</string>
     <string name="about_update_fdroid_note">업데이트는 F-Droid를 통해 제공돼요</string>
-    <string name="about_upstream">Fud AI 기반(원본 프로젝트)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">버전 %1$s</string>
     <string name="action_advanced">고급</string>
     <string name="action_close">닫기</string>
@@ -1798,7 +1800,7 @@
     <string name="theme_color_pink">분홍</string>
     <string name="theme_color_purple">보라</string>
     <string name="theme_color_system">시스템</string>
-    <string name="theme_color_plum">자두</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">복숭아</string>
     <string name="theme_color_teal">청록</string>
     <string name="unit_serving">1인분</string>
@@ -1963,7 +1965,7 @@
         <item quantity="one">공유 식사 추가</item>
         <item quantity="other">공유 식사 %1$d개 추가</item>
     </plurals>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
     <string name="settings_custom_url_placeholder">https://dangsin-ui-endpoint.com/v1</string>
     <string name="speech_key_placeholder_deepgram">토큰 당신의-deepgram-키</string>
     <string name="fasting">단식</string>

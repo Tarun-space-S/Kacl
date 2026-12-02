@@ -4,7 +4,7 @@
          Only the splash background gets a night variant; the rest is
          mode-neutral light so the window layer never contradicts the in-app
          Appearance setting (Codeberg #28). -->
-    <color name="app_splash_background">#FFFFF6EC</color>
+    <color name="app_splash_background">#FF000000</color>
 
     <color name="chompass_primary">#FF8F4B78</color>
     <color name="chompass_on_primary">#FFFFF6EC</color>

@@ -472,7 +472,7 @@
     <string name="settings_group_app_summary">Aspetto, home, notifiche</string>
     <string name="settings_group_ai_summary">Fornitore, modello, chiavi, riserva</string>
     <string name="settings_group_support">Supporto e feedback</string>
-    <string name="settings_group_support_summary">Segnala problemi, richiedi funzioni, dona</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Privacy e legale</string>
     <string name="settings_group_legal_summary">Informativa sulla privacy, crediti delle risorse</string>
     <string name="settings_about_summary">Versione, aggiornamenti, condivisione</string>
@@ -595,13 +595,15 @@
     <!-- About -->
     <string name="about_rate">Valuta l\'app</string>
     <string name="about_share">Condividi l\'app</string>
-    <string name="about_open_source">Open source (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Segnala un problema</string>
     <string name="about_request_feature">Richiedi una funzione</string>
     <string name="about_privacy">Informativa sulla privacy</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Basato su Fud AI di Apoorv Darshan</string>
-    <string name="about_share_message">Sto monitorando i miei pasti con Kacl, un fork senza pubblicità di Fud AI. Scatta una foto, parla o digita, e l\'IA registra le calorie. Open source, e i tuoi dati restano sul tuo dispositivo.\n\nSorgente: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Condividi Kacl</string>
 
     <!-- Notifications -->
@@ -803,7 +805,7 @@
     <string name="about_update_checking">Controllo aggiornamenti…</string>
     <string name="about_update_details_format">Attuale %1$s → Ultima %2$s</string>
     <string name="about_update_fdroid_note">Gli aggiornamenti arrivano tramite F-Droid</string>
-    <string name="about_upstream">Basato su Fud AI (progetto originale)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Versione %1$s</string>
     <string name="action_advanced">Avanzate</string>
     <string name="action_close">Chiudi</string>
@@ -1728,7 +1730,7 @@
     <string name="theme_color_pink">Rosa</string>
     <string name="theme_color_purple">Viola</string>
     <string name="theme_color_system">Sistema</string>
-    <string name="theme_color_plum">Prugna</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Pesca</string>
     <string name="theme_color_teal">Verde acqua</string>
     <string name="unit_serving">porzione</string>

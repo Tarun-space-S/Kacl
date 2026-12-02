@@ -1139,7 +1139,7 @@
     <string name="settings_group_ai_summary">Provider, model, keys, fallback</string>
     <string name="settings_group_data_summary">Export, import, sync, danger zone</string>
     <string name="settings_group_support">Support &amp; Feedback</string>
-    <string name="settings_group_support_summary">Report issues, request features, donate</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Privacy &amp; Legal</string>
     <string name="settings_group_legal_summary">Privacy policy, asset credits</string>
     <string name="settings_about_summary">Version, updates, share</string>
@@ -1756,7 +1756,7 @@
     <string name="sheet_theme_color">Theme Color</string>
     <string name="sheet_theme_color_footer">Changes the main accent used for buttons, charts, and progress indicators.</string>
     <string name="theme_color_system">System</string>
-    <string name="theme_color_plum">Plum</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Peach</string>
     <string name="theme_color_teal">Teal</string>
     <string name="theme_color_blue">Blue</string>
@@ -2170,17 +2170,19 @@
     <string name="about_version_format">Version %1$s</string>
     <string name="about_rate">Rate the App</string>
     <string name="about_share">Share the App</string>
-    <string name="about_open_source">Source Code (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_asset_credits">Open Source &amp; Assets</string>
-    <string name="about_upstream">Based on Fud AI (upstream)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_report_issue">Report an Issue</string>
     <string name="about_request_feature">Request a Feature</string>
     <string name="about_privacy">Privacy Policy</string>
     <string name="about_donate">Buy me a yogurt</string>
-    <string name="about_brand_tagline">Every bite, on course.</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Based on Fud AI by Apoorv Darshan</string>
-    <string name="about_share_message">I\'ve been tracking my meals with Kacl, an ad-free fork of Fud AI. Snap a photo, speak it, or type it, and the AI logs the calories. Open source, and your data stays on your device.\n\nSource: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_brand_tagline">Every piece of your plan, in place.</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Share Kacl</string>
 
     <!-- Notifications -->

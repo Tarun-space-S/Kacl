@@ -455,7 +455,7 @@
     <string name="settings_group_app_summary">Uiterlijk, home, meldingen</string>
     <string name="settings_group_ai_summary">Provider, model, sleutels, reserve</string>
     <string name="settings_group_support">Ondersteuning en feedback</string>
-    <string name="settings_group_support_summary">Problemen melden, functies aanvragen, doneren</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Privacy en juridisch</string>
     <string name="settings_group_legal_summary">Privacybeleid, assetcredits</string>
     <string name="settings_about_summary">Versie, updates, delen</string>
@@ -574,13 +574,15 @@
     <!-- About -->
     <string name="about_rate">Beoordeel de app</string>
     <string name="about_share">App delen</string>
-    <string name="about_open_source">Open source (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Probleem melden</string>
     <string name="about_request_feature">Functie aanvragen</string>
     <string name="about_privacy">Privacybeleid</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Gebaseerd op Fud AI door Apoorv Darshan</string>
-    <string name="about_share_message">Ik houd mijn maaltijden bij met Kacl, een advertentievrije fork van Fud AI. Maak een foto, spreek het in of typ het, en de AI logt de calorieën. Open source, en je gegevens blijven op je apparaat.\n\nBron: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Kacl delen</string>
 
     <!-- Notifications -->
@@ -782,7 +784,7 @@
     <string name="about_update_checking">Updates controleren…</string>
     <string name="about_update_details_format">Huidig %1$s → Nieuwste %2$s</string>
     <string name="about_update_fdroid_note">Updates worden geleverd via F-Droid</string>
-    <string name="about_upstream">Gebaseerd op Fud AI (bovenstrooms project)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Versie %1$s</string>
     <string name="action_advanced">Geavanceerd</string>
     <string name="action_close">Sluiten</string>
@@ -1782,7 +1784,7 @@
     <string name="theme_color_pink">Roze</string>
     <string name="theme_color_purple">Paars</string>
     <string name="theme_color_system">Systeem</string>
-    <string name="theme_color_plum">Pruim</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Perzik</string>
     <string name="theme_color_teal">Teal</string>
     <string name="unit_serving">portie</string>

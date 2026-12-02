@@ -460,7 +460,7 @@
     <string name="settings_group_app_summary">Aspect, acasă, notificări</string>
     <string name="settings_group_ai_summary">Furnizor, model, chei, rezervă</string>
     <string name="settings_group_support">Asistență și feedback</string>
-    <string name="settings_group_support_summary">Raportează probleme, solicită funcții, cumpără un iaurt</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Confidențialitate și aspecte legale</string>
     <string name="settings_group_legal_summary">Politica de confidențialitate, resurse</string>
     <string name="settings_about_summary">Versiune, actualizări, distribuie</string>
@@ -581,13 +581,15 @@
     <!-- About -->
     <string name="about_rate">Evaluează aplicația</string>
     <string name="about_share">Distribuie aplicația</string>
-    <string name="about_open_source">Sursă deschisă (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Raportează o problemă</string>
     <string name="about_request_feature">Solicită o funcție</string>
     <string name="about_privacy">Politica de confidențialitate</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Bazat pe Fud AI de Apoorv Darshan</string>
-    <string name="about_share_message">Îmi urmăresc mesele cu Kacl, un fork fără reclame al Fud AI. Fă o poză, spune-o sau tasteaz-o, iar AI înregistrează caloriile. Open source, iar datele rămân pe dispozitivul tău.\n\nSursă: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Distribuie Kacl</string>
 
     <!-- Notifications -->
@@ -789,7 +791,7 @@
     <string name="about_update_checking">Se verifică actualizările…</string>
     <string name="about_update_details_format">Actuală %1$s → Ultima %2$s</string>
     <string name="about_update_fdroid_note">Actualizările ajung prin F-Droid</string>
-    <string name="about_upstream">Bazat pe Fud AI (proiectul original)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Versiunea %1$s</string>
     <string name="action_advanced">Avansat</string>
     <string name="action_close">Închide</string>
@@ -1805,7 +1807,7 @@
     <string name="theme_color_pink">Roz</string>
     <string name="theme_color_purple">Violet</string>
     <string name="theme_color_system">Sistem</string>
-    <string name="theme_color_plum">Prună</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Piersică</string>
     <string name="theme_color_teal">Turcoaz</string>
     <string name="unit_serving">porție</string>

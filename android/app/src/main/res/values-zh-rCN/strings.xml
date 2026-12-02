@@ -482,7 +482,7 @@
     <string name="settings_group_ai_summary">提供商、模型、密钥、备用</string>
     <string name="settings_group_data_summary">导出、导入、同步、危险区</string>
     <string name="settings_group_support">支持与反馈</string>
-    <string name="settings_group_support_summary">报告问题、请求功能、捐赠</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">隐私与法律</string>
     <string name="settings_group_legal_summary">隐私政策、开源代码与资源</string>
     <string name="settings_about_summary">版本、更新、分享</string>
@@ -608,12 +608,14 @@
     <!-- About -->
     <string name="about_rate">评价应用</string>
     <string name="about_share">分享应用</string>
-    <string name="about_open_source">开源 (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">报告问题</string>
     <string name="about_request_feature">请求功能</string>
     <string name="about_privacy">隐私政策</string>
-    <string name="about_with_care">基于 Apoorv Darshan 的 Fud AI</string>
-    <string name="about_share_message">我用 Kacl 记录餐食，这是 Fud AI 的无广告分支。拍张照、说出来或打出来，AI 就会记下热量。开源，数据留在你的设备上。\n\n来源：https://codeberg.org/fitguy/chompass</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">分享 Kacl</string>
 
     <!-- Notifications -->
@@ -815,7 +817,7 @@
     <string name="about_update_checking">正在检查更新…</string>
     <string name="about_update_details_format">当前 %1$s → 最新 %2$s</string>
     <string name="about_update_fdroid_note">更新通过 F-Droid 提供</string>
-    <string name="about_upstream">基于 Fud AI（上游项目）</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">版本 %1$s</string>
     <string name="action_advanced">高级</string>
     <string name="action_close">关闭</string>
@@ -1799,7 +1801,7 @@
     <string name="theme_color_pink">粉色</string>
     <string name="theme_color_purple">紫色</string>
     <string name="theme_color_system">系统</string>
-    <string name="theme_color_plum">李子</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">蜜桃</string>
     <string name="theme_color_teal">青色</string>
     <string name="unit_serving">份</string>
@@ -1963,7 +1965,7 @@
         <item quantity="one">添加共享餐食</item>
         <item quantity="other">添加 %1$d 份共享餐食</item>
     </plurals>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
     <string name="settings_custom_url_placeholder">https://ni-de-endpoint.com/v1</string>
     <string name="speech_key_placeholder_deepgram">令牌 你的-deepgram-密钥</string>
     <string name="fasting">间歇性禁食</string>

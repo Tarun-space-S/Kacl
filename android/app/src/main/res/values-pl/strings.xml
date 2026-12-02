@@ -916,7 +916,7 @@
     <string name="settings_group_ai_summary">Dostawca, model, klucze, zapasowy</string>
     <string name="settings_group_data_summary">Eksport, import, synchronizacja, strefa ryzyka</string>
     <string name="settings_group_support">Wsparcie i opinie</string>
-    <string name="settings_group_support_summary">Zgłoś problem, zaproponuj funkcję, kup jogurt</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Prywatność i informacje prawne</string>
     <string name="settings_group_legal_summary">Polityka prywatności, zasoby</string>
     <string name="settings_about_summary">Wersja, aktualizacje, udostępnij</string>
@@ -1012,7 +1012,7 @@
     <string name="sheet_theme_color">Kolor motywu</string>
     <string name="sheet_theme_color_footer">Zmienia główny kolor akcentu używany do przycisków, wykresów i wskaźników postępu.</string>
     <string name="theme_color_system">Systemowy</string>
-    <string name="theme_color_plum">Śliwka</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Brzoskwinia</string>
     <string name="theme_color_teal">Morski</string>
     <string name="theme_color_blue">Niebieski</string>
@@ -1371,16 +1371,18 @@
     <string name="about_version_format">Wersja %1$s</string>
     <string name="about_rate">Oceń aplikację</string>
     <string name="about_share">Udostępnij aplikację</string>
-    <string name="about_open_source">Kod źródłowy (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_asset_credits">Open Source i zasoby</string>
-    <string name="about_upstream">Na bazie Fud AI (upstream)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_report_issue">Zgłoś problem</string>
     <string name="about_request_feature">Zaproponuj funkcję</string>
     <string name="about_privacy">Polityka prywatności</string>
     <string name="about_donate">Kup mi jogurt</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Na bazie Fud AI autorstwa Apoorv Darshan</string>
-    <string name="about_share_message">Śledzę posiłki w Kacl, darmowym (bez reklam) forku Fud AI. Zrób zdjęcie, powiedz lub wpisz, a AI zapisze kalorie. Open source, a dane zostają na Twoim urządzeniu.\n\nŹródło: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Udostępnij Kacl</string>
 
     <!-- Notifications -->

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app Kacl mark (same piece as the launcher icon, tightly cropped). Tinted by the caller. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <group android:translateX="-29.5" android:translateY="-27">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M34,40 H48 A7,7 0 1,1 60,40 H74 V54 A7,7 0 1,1 74,66 V68 A6,6 0 0,0 67,73 A6,6 0 0,0 62,80 H34 V66 A6.5,6.5 0 1,0 34,54 Z" />
+    </group>
+</vector>

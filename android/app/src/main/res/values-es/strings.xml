@@ -476,7 +476,7 @@
     <string name="settings_group_ai_summary">Proveedor, modelo, claves, respaldo</string>
     <string name="settings_group_data_summary">Exportar, importar, sincronización, zona de peligro</string>
     <string name="settings_group_support">Soporte y comentarios</string>
-    <string name="settings_group_support_summary">Informar de problemas, solicitar funciones, donar</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Privacidad y legal</string>
     <string name="settings_group_legal_summary">Política de privacidad, créditos de recursos</string>
     <string name="settings_about_summary">Versión, actualizaciones, compartir</string>
@@ -609,14 +609,16 @@
     <!-- About -->
     <string name="about_rate">Valorar la app</string>
     <string name="about_share">Compartir la app</string>
-    <string name="about_open_source">Código abierto (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Informar de un problema</string>
     <string name="about_request_feature">Solicitar una función</string>
     <string name="about_privacy">Política de privacidad</string>
     <string name="about_donate">Cómprame un yogur</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">Basado en Fud AI de Apoorv Darshan</string>
-    <string name="about_share_message">Llevo el control de mis comidas con Kacl, un fork sin anuncios de Fud AI. Haz una foto, dícela o escríbela, y la IA registra las calorías. Código abierto, y tus datos se quedan en tu dispositivo.\n\nFuente: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Compartir Kacl</string>
 
     <!-- Notifications -->
@@ -856,7 +858,7 @@
     <string name="about_update_checking">Buscando actualizaciones</string>
     <string name="about_update_details_format">Actual %1$s -&gt; Última %2$s</string>
     <string name="about_update_fdroid_note">Las actualizaciones llegan a través de F-Droid</string>
-    <string name="about_upstream">Basado en Fud AI (upstream)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Versión %1$s</string>
     <string name="action_advanced">Avanzado</string>
     <string name="action_close">Cerrar</string>
@@ -1894,7 +1896,7 @@
     <string name="theme_color_pink">Rosa</string>
     <string name="theme_color_purple">Morado</string>
     <string name="theme_color_system">Sistema</string>
-    <string name="theme_color_plum">Ciruela</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Melocotón</string>
     <string name="theme_color_teal">Turquesa</string>
     <string name="unit_celsius">°C</string>

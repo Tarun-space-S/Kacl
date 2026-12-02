@@ -475,7 +475,7 @@ bilirsən?</string>
     <string name="settings_group_ai_summary">Provayder, model, açarlar, ehtiyat</string>
     <string name="settings_group_data_summary">İxrac, idxal, sinxronizasiya, təhlükə zonası</string>
     <string name="settings_group_support">Dəstək və rəy</string>
-    <string name="settings_group_support_summary">Problemi bildir, funksiya tələb et, qatıq al</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Məxfilik və hüquqi</string>
     <string name="settings_group_legal_summary">Məxfilik siyasəti, resurslar</string>
     <string name="settings_about_summary">Versiya, yeniləmələr, paylaş</string>
@@ -597,12 +597,14 @@ bilirsən?</string>
     <!-- About -->
     <string name="about_rate">Tətbiqi qiymətləndir</string>
     <string name="about_share">Tətbiqi Paylaş</string>
-    <string name="about_open_source">Açıq Mənbə (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Problemi Bildir</string>
     <string name="about_request_feature">Funksiya Tələb Et</string>
     <string name="about_privacy">Məxfilik Siyasəti</string>
-    <string name="about_with_care">Apoorv Darshan tərəfindən hazırlanmış Fud AI əsasında</string>
-    <string name="about_share_message">Yeməklərimi Kacl ilə izləyirəm. Şəkil çək, danış və ya yaz, süni zəka kaloriləri qeyd etsin. Pulsuz, açıq mənbəlidir və məlumatların cihazında qalır.\n\nMənbə: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Kacl-ı Paylaş</string>
 
     <!-- Notifications -->
@@ -804,7 +806,7 @@ bilirsən?</string>
     <string name="about_update_checking">Yeniləmələr yoxlanılır…</string>
     <string name="about_update_details_format">Cari %1$s → Son %2$s</string>
     <string name="about_update_fdroid_note">Yeniləmələr F-Droid vasitəsilə çatdırılır</string>
-    <string name="about_upstream">Fud AI-ə əsaslanır (orijinal layihə)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Versiya %1$s</string>
     <string name="action_advanced">Ətraflı</string>
     <string name="action_close">Bağla</string>
@@ -1800,7 +1802,7 @@ bilirsən?</string>
     <string name="theme_color_pink">Çəhrayı</string>
     <string name="theme_color_purple">Bənövşəyi</string>
     <string name="theme_color_system">Sistem</string>
-    <string name="theme_color_plum">Gavalı</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Şaftalı</string>
     <string name="theme_color_teal">Firuzəyi</string>
     <string name="unit_serving">porsiya</string>
@@ -1964,7 +1966,7 @@ bilirsən?</string>
         <item quantity="one">Paylaşılmış yemək əlavə et</item>
         <item quantity="other">%1$d paylaşılmış yemək əlavə et</item>
     </plurals>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
     <string name="month_may">May</string>
     <string name="settings_custom_url_placeholder">https://sizin-endpoint.com/v1</string>
     <string name="settings_server_url">Server URL</string>

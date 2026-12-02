@@ -234,7 +234,7 @@ data class SettingsUiState(
     val runtimeModelsLoading: Boolean = false,
     /** Last runtime lineup fetch failed; the model sheet footer surfaces it. */
     val runtimeModelsFailed: Boolean = false,
-    val appearanceMode: String = "system",
+    val appearanceMode: String = "oled",
     /** "" = system default, or locale tag like "de", "zh-CN". */
     val appLanguage: String = "",
     /** Codeberg #20 phase 1: show the coach tab in the bottom bar; default ON. */
@@ -253,7 +253,7 @@ data class SettingsUiState(
     /** Frosted glass behind floating panels (Morphe traits); default ON. */
     val glassBlurEnabled: Boolean = true,
     /** Ambient animated background behind every screen; default ON. */
-    val ambientMotionEnabled: Boolean = true,
+    val ambientMotionEnabled: Boolean = false,
     val ambientIntensity: app.chompass.ui.theme.AmbientIntensity = app.chompass.ui.theme.AmbientIntensity.DEFAULT,
     val ambientContrast: app.chompass.ui.theme.AmbientContrast = app.chompass.ui.theme.AmbientContrast.DEFAULT,
     val ambientSaturation: app.chompass.ui.theme.AmbientSaturation = app.chompass.ui.theme.AmbientSaturation.DEFAULT,

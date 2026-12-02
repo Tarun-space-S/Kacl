@@ -518,7 +518,7 @@
     <string name="settings_group_ai_summary">Провайдер, модель, ключі, резерв</string>
     <string name="settings_group_data_summary">Експорт, імпорт, синхронізація, небезпечна зона</string>
     <string name="settings_group_support">Підтримка та відгуки</string>
-    <string name="settings_group_support_summary">Повідомити про проблему, запропонувати функцію, купити йогурт</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">Конфіденційність і правові відомості</string>
     <string name="settings_group_legal_summary">Політика конфіденційності, матеріали</string>
     <string name="settings_about_summary">Версія, оновлення, поділитися</string>
@@ -693,13 +693,15 @@
     <string name="sheet_macro_pinned">закріплено</string>
     <string name="about_rate">Оцінити застосунок</string>
     <string name="about_share">Поділитися застосунком</string>
-    <string name="about_open_source">Вихідний код (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">Повідомити про проблему</string>
     <string name="about_request_feature">Запропонувати функцію</string>
     <string name="about_privacy">Політика конфіденційності</string>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
-    <string name="about_with_care">На основі Fud AI від Apoorv Darshan</string>
-    <string name="about_share_message">Я відстежую свої прийоми їжі за допомогою Kacl, безрекламного форку Fud AI. Сфотографуй, скажи або введи страву, і ШІ внесе калорії. Відкритий код, твої дані залишаються на пристрої.\n\nДжерело: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Поділитися Kacl</string>
     <string name="notif_channel_streak">Нагадування про серію</string>
     <string name="notif_channel_streak_desc">Щоденне нагадування внести прийом їжі та не переривати серію.</string>
@@ -813,7 +815,7 @@
     <string name="about_update_checking">Перевірка оновлень…</string>
     <string name="about_update_details_format">Поточна %1$s → Остання %2$s</string>
     <string name="about_update_fdroid_note">Оновлення надходять через F-Droid</string>
-    <string name="about_upstream">На основі Fud AI (вихідний проєкт)</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">Версія %1$s</string>
     <string name="action_advanced">Додатково</string>
     <string name="action_close">Закрити</string>
@@ -1737,7 +1739,7 @@ LBM = вага × (1 − %жиру)</string>
     <string name="theme_color_pink">Рожевий</string>
     <string name="theme_color_purple">Фіолетовий</string>
     <string name="theme_color_system">Системний</string>
-    <string name="theme_color_plum">Слива</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">Персик</string>
     <string name="theme_color_teal">Бірюзовий</string>
     <string name="unit_serving">порція</string>

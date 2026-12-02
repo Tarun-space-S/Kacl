@@ -480,7 +480,7 @@
     <string name="settings_group_ai_summary">プロバイダ、モデル、キー、フォールバック</string>
     <string name="settings_group_data_summary">エクスポート、インポート、同期、危険ゾーン</string>
     <string name="settings_group_support">サポートとフィードバック</string>
-    <string name="settings_group_support_summary">問題を報告、機能をリクエスト、寄付</string>
+    <string name="settings_group_support_summary">Report issues, request features on GitHub</string>
     <string name="settings_group_legal">プライバシーと法的情報</string>
     <string name="settings_group_legal_summary">プライバシーポリシー、オープンソースとアセット</string>
     <string name="settings_about_summary">バージョン、更新、共有</string>
@@ -605,12 +605,14 @@
     <!-- About -->
     <string name="about_rate">アプリを評価</string>
     <string name="about_share">アプリを共有</string>
-    <string name="about_open_source">オープンソース (GPL v3)</string>
+    <string name="about_open_source">Source code on GitHub (GPL v3)</string>
     <string name="about_report_issue">問題を報告</string>
     <string name="about_request_feature">機能をリクエスト</string>
     <string name="about_privacy">プライバシーポリシー</string>
-    <string name="about_with_care">Apoorv Darshan 作の Fud AI をベースに</string>
-    <string name="about_share_message">食事の記録は Kacl で。Fud AI の広告なしフォークです。写真を撮るか話すか入力するだけで、AI がカロリーを記録します。オープンソースで、データは端末内に残ります。\n\n出典: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_with_care">Inspired by Chompass (fitguy) and Fud AI (Apoorv Darshan)</string>
+    <string name="about_share_message">I track my meals with Kacl: snap a photo and an AI running on my phone logs the calories. Private, offline-first and open source.
+
+Source: https://github.com/Tarun-space-S/Kacl</string>
     <string name="about_share_chooser">Kacl を共有</string>
 
     <!-- Notifications -->
@@ -812,7 +814,7 @@
     <string name="about_update_checking">更新を確認中…</string>
     <string name="about_update_details_format">現在 %1$s → 最新 %2$s</string>
     <string name="about_update_fdroid_note">更新は F-Droid から配信されます</string>
-    <string name="about_upstream">Fud AI ベース（元プロジェクト）</string>
+    <string name="about_upstream">Inspired by Chompass</string>
     <string name="about_version_format">バージョン %1$s</string>
     <string name="action_advanced">詳細</string>
     <string name="action_close">閉じる</string>
@@ -1798,7 +1800,7 @@
     <string name="theme_color_pink">ピンク</string>
     <string name="theme_color_purple">紫</string>
     <string name="theme_color_system">システム</string>
-    <string name="theme_color_plum">プラム</string>
+    <string name="theme_color_plum">Kacl gold</string>
     <string name="theme_color_peach">ピーチ</string>
     <string name="theme_color_teal">ティール</string>
     <string name="unit_serving">食</string>
@@ -1963,7 +1965,7 @@
         <item quantity="one">共有食事を追加</item>
         <item quantity="other">%1$d 件の共有食事を追加</item>
     </plurals>
-    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
+    <string name="about_made_by">Kacl by Tarun-space-S</string>
     <string name="settings_custom_url_placeholder">https://anata-no-endpoint.com/v1</string>
     <string name="speech_key_placeholder_deepgram">トークン あなたの-deepgram-キー</string>
     <string name="fasting">ファスティング</string>

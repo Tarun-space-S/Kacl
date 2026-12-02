@@ -5,6 +5,21 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.0] - 2026-12-03
+
+### Changed (Kacl rebrand)
+
+- New logo: white puzzle piece with a bitten corner on black (launcher icon,
+  themed/monochrome icon, splash screen, welcome and About screens).
+- AMOLED by default: pure-black background, neutral greys (no plum tint),
+  flat background (ambient colour field off) and a champagne "Kacl gold" accent.
+- About / Support / Privacy point to github.com/Tarun-space-S/Kacl; author is
+  Tarun-space-S, credited as inspired by Chompass and Fud AI. Donate link removed.
+- In-app update check uses this repo's GitHub releases (needs the repo to be
+  public); Open Food Facts and OpenRouter requests identify as Kacl.
+- App version now comes from the VERSION file (About shows 0.2.0, not 6.3.1);
+  versionCode = 1000 + major*10000 + minor*100 + patch.
+
 ## [v0.1.7] - 2026-12-03
 
 ### Added

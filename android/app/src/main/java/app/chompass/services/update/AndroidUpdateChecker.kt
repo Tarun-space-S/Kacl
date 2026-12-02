@@ -11,19 +11,19 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 /**
- * Update check for the single F-Droid / Codeberg distribution. One anonymous
- * GET of the Forgejo "latest release" endpoint; nothing app-specific is sent
+ * Kacl: update check against the GitHub releases of Tarun-space-S/Kacl. One anonymous
+ * GET of the GitHub "latest release" endpoint (needs a public repo); nothing app-specific is sent
  * (no version, no identifiers). The installed version is only ever compared
  * locally. Replaces the removed Play-flavor checker (42076fc77c).
  */
 object AndroidUpdateChecker {
     const val RELEASE_PACKAGE_NAME = "app.chompass"
     const val PLAY_STORE_WEB_URL =
-        "https://codeberg.org/fitguy/chompass/releases"
+        "https://github.com/Tarun-space-S/Kacl/releases"
     const val PLAY_STORE_MARKET_URL = PLAY_STORE_WEB_URL
 
     private const val LATEST_RELEASE_API =
-        "https://codeberg.org/api/v1/repos/fitguy/chompass/releases/latest"
+        "https://api.github.com/repos/Tarun-space-S/Kacl/releases/latest"
 
     /** Short budget: the check rides the app start and must never hold it. */
     private val client: OkHttpClient by lazy {
