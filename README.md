@@ -42,7 +42,7 @@ Updates install over the previous version as long as releases are signed with th
    Settings → Goals and tap **Recalculate** so the targets use your measured body fat
    (BMR switches to Katch-McArdle: `370 + 21.6 × lean mass kg`).
 3. **Mode**: Settings → Goals → **Training mode** → Cut, Lean mass build or Bulk.
-4. **On-device AI**: Settings → AI & Speech → **On-Device (Private)** → download Gemma 4
+4. **On-device AI** (the default on supported phones): Settings → AI & Speech → **On-Device (Private)** → download Gemma 4
    (E2B ≈2.4 GB or E4B ≈3.4 GB, once). Needs an arm64 phone with 6 GB+ RAM. A cloud key
    (e.g. a free Google AI Studio key) is more accurate if you're happy to use one.
 5. **Activity**: connect **Health Connect** (the replacement for the Google Fit APIs) so your

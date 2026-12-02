@@ -5,6 +5,21 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.3] - 2026-12-03
+
+### Fixed
+
+- Release APK is now the universal build. v0.1.0-v0.1.2 could ship the 32-bit
+  ARM APK, which 64-bit-only phones (e.g. Pixel 10) refuse to install
+  (`INSTALL_FAILED_NO_MATCHING_ABIS`).
+
+### Changed
+
+- Offline first: a fresh setup on a phone that can run Gemma starts on the
+  On-Device (Private) provider, with Gemma E4B when the phone has the RAM for
+  it (E2B otherwise). Cloud keys can still be added as extra AI profiles or as
+  the fallback provider.
+
 ## [v0.1.2] - 2026-12-02
 
 ### Changed

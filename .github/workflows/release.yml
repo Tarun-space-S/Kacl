@@ -106,7 +106,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          apk="$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n1)"
+          # Universal APK: runs on every ABI (a 32-bit-only APK fails on 64-bit-only phones).
+          apk="$(find android/app/build/outputs/apk/debug -name '*universal*.apk' | head -n1)"
           test -n "$apk" || { echo "::error::No debug APK found"; exit 1; }
           cp "$apk" "kacl-${{ steps.tag.outputs.tag }}.apk"
           gh release upload "${{ steps.tag.outputs.tag }}" \

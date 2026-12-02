@@ -229,6 +229,23 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
                     homeDisplay = homeDisplay,
                 )
             }
+            // Kacl: offline first. A fresh setup on a phone that can run Gemma starts on the
+            // on-device model; cloud keys (Claude, Gemini, OpenAI...) can still be added later
+            // as extra AI profiles or as the fallback provider.
+            if (draft == null &&
+                app.chompass.services.ondevice.OnDeviceCapability.isSupported(container.appContext)
+            ) {
+                setAiProvider(AIProvider.ON_DEVICE)
+                // Phones with the RAM for it get the larger, more accurate E4B model.
+                val e4b = app.chompass.services.ondevice.ModelCatalog.E4B
+                if (app.chompass.services.ondevice.OnDeviceCapability.isModelSupported(container.appContext, e4b)) {
+                    _ui.value = _ui.value.copy(aiModel = e4b.modelId)
+                    // setAiProvider switches the stored profile asynchronously; wait for it
+                    // so the default model it writes doesn't overwrite E4B.
+                    container.prefs.activeAiProfile.first { it?.provider == AIProvider.ON_DEVICE }
+                    container.prefs.editActiveProfile { it.copy(model = e4b.modelId) }
+                }
+            }
         }
         // Persist the in-progress draft so onboarding can resume where the user left off if the
         // OS reclaims memory and kills the process while the app is backgrounded.
