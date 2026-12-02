@@ -1,12 +1,12 @@
 <resources>
 
-    <string name="app_name">Chompass</string>
+    <string name="app_name">Kacl</string>
 
-    <string name="widget_calorie_label">Chompass Kalorien</string>
+    <string name="widget_calorie_label">Kacl Kalorien</string>
 
     <string name="widget_calorie_description">Sieh dir die heutigen Kalorien und Makros auf einen Blick an.</string>
 
-    <string name="widget_protein_label">Chompass-Protein</string>
+    <string name="widget_protein_label">Kacl-Protein</string>
 
     <string name="widget_protein_description">Sieh dir den heutigen Protein-Fortschritt auf einen Blick an.</string>
 
@@ -465,7 +465,7 @@
 
     <string name="onboarding_back">Zurück</string>
 
-    <string name="onboarding_logo_description">Chompass-Logo</string>
+    <string name="onboarding_logo_description">Kacl-Logo</string>
 
     <string name="onboarding_welcome_line1">Mahlzeiten erfassen,</string>
 
@@ -1619,7 +1619,7 @@ für dich ein</string>
 
     <string name="settings_water_reminders">Trink-Erinnerungen</string>
 
-    <string name="settings_notifications_intro">Wähle aus, welche Erinnerungen Chompass sendet und wann sie angezeigt werden.</string>
+    <string name="settings_notifications_intro">Wähle aus, welche Erinnerungen Kacl sendet und wann sie angezeigt werden.</string>
 
 
     <string name="settings_food_intro">So funktionieren Einträge: Einheiten, Essenszeiten, Fotoanalyse und Erkennung der Portionsgröße.</string>
@@ -1676,7 +1676,7 @@ für dich ein</string>
 
     <string name="settings_suggestion_action_setup">Einrichten</string>
 
-    <string name="settings_personal_intro">Die grundlegenden Angaben, anhand derer Chompass deinen Energiebedarf und deine Ziele schätzt.</string>
+    <string name="settings_personal_intro">Die grundlegenden Angaben, anhand derer Kacl deinen Energiebedarf und deine Ziele schätzt.</string>
 
     <string name="settings_goals_intro">Deine täglichen Kalorien- und Makro-Ziele und worauf diese basieren.</string>
 
@@ -1888,7 +1888,7 @@ für dich ein</string>
 
     <string name="settings_weather_city_title">Open-Meteo-Stadt</string>
 
-    <string name="settings_weather_city_help">Suche nach deiner Stadt, dann ruft Chompass die Vorhersage für heute ab. Nur der Name und die Koordinaten der Stadt werden an Open-Meteo gesendet – kein Konto, kein Schlüssel, keine Standortberechtigung.</string>
+    <string name="settings_weather_city_help">Suche nach deiner Stadt, dann ruft Kacl die Vorhersage für heute ab. Nur der Name und die Koordinaten der Stadt werden an Open-Meteo gesendet – kein Konto, kein Schlüssel, keine Standortberechtigung.</string>
 
     <string name="settings_weather_city_search_hint">Name der Stadt…</string>
 
@@ -2012,7 +2012,7 @@ für dich ein</string>
 
     <string name="settings_battery_opt">Akkuoptimierung</string>
 
-    <string name="settings_battery_opt_value">Chompass auf die Ausnahmeliste setzen</string>
+    <string name="settings_battery_opt_value">Kacl auf die Ausnahmeliste setzen</string>
 
     <string name="settings_ai_provider">Anbieter</string>
 
@@ -2206,11 +2206,11 @@ für dich ein</string>
 
     <string name="settings_needs_health_connect">Erfordert Health Connect</string>
 
-    <string name="settings_energy_goals_info">Wenn diese Option aktiviert ist, verwendet Chompass bei der Berechnung der Ziele deinen von Health Connect gemessenen Kalorienverbrauch – einen 14-Tage-Durchschnitt aus aktivem und basalem Energieverbrauch – als Referenzwert für den Erhaltungsbedarf anstelle der geschätzten Formelwerte. Es wird keine KI verwendet, um deinen Kalorienverbrauch zu ermitteln. Erfordert Health Connect. Funktioniert mit der Schaltfläche „Neu berechnen“ und mit adaptiven Zielen.</string>
+    <string name="settings_energy_goals_info">Wenn diese Option aktiviert ist, verwendet Kacl bei der Berechnung der Ziele deinen von Health Connect gemessenen Kalorienverbrauch – einen 14-Tage-Durchschnitt aus aktivem und basalem Energieverbrauch – als Referenzwert für den Erhaltungsbedarf anstelle der geschätzten Formelwerte. Es wird keine KI verwendet, um deinen Kalorienverbrauch zu ermitteln. Erfordert Health Connect. Funktioniert mit der Schaltfläche „Neu berechnen“ und mit adaptiven Zielen.</string>
 
     <string name="settings_adaptive_goals">Adaptive Ziele</string>
 
-    <string name="settings_adaptive_goals_info">Etwa einmal pro Woche, wenn du die App öffnest, passt Chompass dein Kalorienziel um höchstens 150 kcal anhand deines jüngsten Gewichtsverlaufs an. Wenn „Energieverbrauch“ aktiviert ist, kann der gemessene Verbrauch genutzt werden, solange noch zu wenig Waagendaten vorliegen. Gesperrte Kalorien und Makros bleiben unverändert. „Neu berechnen“ fragt weiterhin die KI nach einem vollständigen Plan. Durch Deaktivieren werden die Zielwerte wiederhergestellt, die vor der ersten Anpassung durch Adaptive Ziele galten. Dies stellt keine medizinische Beratung dar.</string>
+    <string name="settings_adaptive_goals_info">Etwa einmal pro Woche, wenn du die App öffnest, passt Kacl dein Kalorienziel um höchstens 150 kcal anhand deines jüngsten Gewichtsverlaufs an. Wenn „Energieverbrauch“ aktiviert ist, kann der gemessene Verbrauch genutzt werden, solange noch zu wenig Waagendaten vorliegen. Gesperrte Kalorien und Makros bleiben unverändert. „Neu berechnen“ fragt weiterhin die KI nach einem vollständigen Plan. Durch Deaktivieren werden die Zielwerte wiederhergestellt, die vor der ersten Anpassung durch Adaptive Ziele galten. Dies stellt keine medizinische Beratung dar.</string>
 
     <string name="settings_refresh_energy_goals">Energieverbrauchs-Ziele aktualisieren</string>
 
@@ -2255,7 +2255,7 @@ für dich ein</string>
 
     <string name="settings_permission_title">Berechtigung erforderlich</string>
 
-    <string name="settings_notifications_denied">Berechtigung für Benachrichtigungen verweigert. Aktiviere sie unter „Systemeinstellungen“ → „Apps“ → „Chompass“ → „Benachrichtigungen“, um Erinnerungen zu erhalten.</string>
+    <string name="settings_notifications_denied">Berechtigung für Benachrichtigungen verweigert. Aktiviere sie unter „Systemeinstellungen“ → „Apps“ → „Kacl“ → „Benachrichtigungen“, um Erinnerungen zu erhalten.</string>
 
     <string name="notif_weight_log_title">Zeit zum Wiegen</string>
 
@@ -2269,15 +2269,15 @@ für dich ein</string>
 
     <string name="settings_health_background_sync">Hintergrundsynchronisierung</string>
 
-    <string name="settings_health_background_sync_desc">Überprüft Health Connect alle paar Stunden auf neue Daten, auch wenn Chompass geschlossen ist. Standardmäßig deaktiviert. Benötigt die Berechtigung zum Lesen im Hintergrund, sofern das Health Connect-Modul deines Geräts dies unterstützt.</string>
+    <string name="settings_health_background_sync_desc">Überprüft Health Connect alle paar Stunden auf neue Daten, auch wenn Kacl geschlossen ist. Standardmäßig deaktiviert. Benötigt die Berechtigung zum Lesen im Hintergrund, sofern das Health Connect-Modul deines Geräts dies unterstützt.</string>
 
-    <string name="settings_health_background_sync_unsupported">Die Hintergrundsynchronisierung wird vom Health Connect-Modul dieses Geräts nicht unterstützt. Die Synchronisierung im Vordergrund funktioniert weiterhin, wenn du Chompass öffnest.</string>
+    <string name="settings_health_background_sync_unsupported">Die Hintergrundsynchronisierung wird vom Health Connect-Modul dieses Geräts nicht unterstützt. Die Synchronisierung im Vordergrund funktioniert weiterhin, wenn du Kacl öffnest.</string>
 
-    <string name="settings_health_background_denied">Für die Hintergrundsynchronisierung ist die Berechtigung zum Lesen von Health Connect erforderlich, während Chompass geschlossen ist. Tippe erneut auf den Schalter und erteile die Berechtigung.</string>
+    <string name="settings_health_background_denied">Für die Hintergrundsynchronisierung ist die Berechtigung zum Lesen von Health Connect erforderlich, während Kacl geschlossen ist. Tippe erneut auf den Schalter und erteile die Berechtigung.</string>
 
     <string name="settings_sync_section">Synchronisierung</string>
 
-    <string name="settings_sync_blurb">Optionale, vom Nutzer gehostete Synchronisierung. Verweise Android und die PWA auf dieselbe WebDAV-Datei (z. B. Nextcloud) oder gib eine Synchronisierungs-JSON-Datei frei. Chompass betreibt keinen Synchronisierungsserver. API-Schlüssel und Fotos von Lebensmitteln sind nicht enthalten.</string>
+    <string name="settings_sync_blurb">Optionale, vom Nutzer gehostete Synchronisierung. Verweise Android und die PWA auf dieselbe WebDAV-Datei (z. B. Nextcloud) oder gib eine Synchronisierungs-JSON-Datei frei. Kacl betreibt keinen Synchronisierungsserver. API-Schlüssel und Fotos von Lebensmitteln sind nicht enthalten.</string>
 
     <string name="settings_webdav_url">WebDAV-Datei-URL</string>
 
@@ -2301,7 +2301,7 @@ für dich ein</string>
 
     <string name="settings_local_backup_section">Lokale Sicherung</string>
 
-    <string name="settings_local_backup_blurb">Sichere eine Kopie deines Tagebuchs und deiner Körperdaten in einer Datei. Chompass schreibt Chompass-sync.json in den gewählten Ordner und ersetzt sie bei jeder Sicherung. Fotos sind nicht enthalten. Zum Wiederherstellen die Datei über „Synchronisierungs-JSON importieren“ einlesen.</string>
+    <string name="settings_local_backup_blurb">Sichere eine Kopie deines Tagebuchs und deiner Körperdaten in einer Datei. Kacl schreibt Chompass-sync.json in den gewählten Ordner und ersetzt sie bei jeder Sicherung. Fotos sind nicht enthalten. Zum Wiederherstellen die Datei über „Synchronisierungs-JSON importieren“ einlesen.</string>
 
     <string name="settings_local_backup_enable">Lokale Sicherung aktivieren</string>
 
@@ -2341,7 +2341,7 @@ für dich ein</string>
 
     <string name="settings_health_update_required_apk">Health Connect muss aktualisiert werden. Aktualisiere die App über den Play Store und tippe anschließend erneut auf den Schalter.</string>
 
-    <string name="settings_health_unavailable_platform">Health Connect steht für Apps auf diesem Gerät nicht zur Verfügung. Unter Android 14 und höher handelt es sich um ein Systemmodul. Wenn Health Connect in den Einstellungen angezeigt wird, Chompass jedoch keine Verbindung herstellen kann, stellt dein ROM den Health Connect-Dienst möglicherweise nicht bereit (häufig bei einigen „De-Googled“-Builds). Chompass benötigt weder den Play Store noch „Sandboxed Play“. Verwende stattdessen den Export/Import von Tagebuchdaten und Körperwerten oder optional WebDAV.</string>
+    <string name="settings_health_unavailable_platform">Health Connect steht für Apps auf diesem Gerät nicht zur Verfügung. Unter Android 14 und höher handelt es sich um ein Systemmodul. Wenn Health Connect in den Einstellungen angezeigt wird, Kacl jedoch keine Verbindung herstellen kann, stellt dein ROM den Health Connect-Dienst möglicherweise nicht bereit (häufig bei einigen „De-Googled“-Builds). Kacl benötigt weder den Play Store noch „Sandboxed Play“. Verwende stattdessen den Export/Import von Tagebuchdaten und Körperwerten oder optional WebDAV.</string>
 
     <string name="settings_health_update_required">Health Connect benötigt ein System-Update. Installiere ein Google Play-System-Update (oder das entsprechende Update deines ROMs) und tippe anschließend erneut auf den Schalter. Auf Android 14+ musst du keine separate Health Connect-App installieren.</string>
 
@@ -2351,7 +2351,7 @@ für dich ein</string>
 
     <string name="settings_health_open_play_store">Play Store öffnen</string>
 
-    <string name="settings_health_unavailable">Health Connect ist auf diesem Gerät nicht verfügbar. Ab Android 14 ist es systemseitig integriert. Verwende den Datei-Export/Import, falls dein ROM es nicht bereitstellt. Chompass benötigt auf Android 14+ niemals die Health Connect-App aus dem Play Store.</string>
+    <string name="settings_health_unavailable">Health Connect ist auf diesem Gerät nicht verfügbar. Ab Android 14 ist es systemseitig integriert. Verwende den Datei-Export/Import, falls dein ROM es nicht bereitstellt. Kacl benötigt auf Android 14+ niemals die Health Connect-App aus dem Play Store.</string>
 
     <string name="sheet_ai_provider">KI-Anbieter</string>
 
@@ -2503,13 +2503,13 @@ für dich ein</string>
 
     <string name="about_donate">Kauf mir einen Joghurt</string>
     <string name="about_brand_tagline">Jeder Bissen auf Kurs.</string>
-    <string name="about_made_by">Chompass von fitguy</string>
+    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
 
     <string name="about_with_care">Basierend auf Fud AI von Apoorv Darshan</string>
 
-    <string name="about_share_message">Ich protokolliere meine Mahlzeiten mit Chompass – einem werbefreien Fork von Fud AI. Mach ein Foto, sprich es ein oder gib es ein, und die KI erfasst die Kalorien. Open Source, und deine Daten bleiben auf deinem Gerät.\n\nQuelle: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_share_message">Ich protokolliere meine Mahlzeiten mit Kacl – einem werbefreien Fork von Fud AI. Mach ein Foto, sprich es ein oder gib es ein, und die KI erfasst die Kalorien. Open Source, und deine Daten bleiben auf deinem Gerät.\n\nQuelle: https://codeberg.org/fitguy/chompass</string>
 
-    <string name="about_share_chooser">Chompass teilen</string>
+    <string name="about_share_chooser">Kacl teilen</string>
 
     <string name="notif_channel_streak">Erinnerung an die Serie</string>
 
@@ -2547,19 +2547,19 @@ für dich ein</string>
     <string name="notif_summary_macros_net">P %1$d · C %2$d netto · F %3$d</string>
     <string name="notif_summary_of_goal">%1$s von %2$s Ziel</string>
 
-    <string name="widget_all_metrics_label">Chompass Heute</string>
+    <string name="widget_all_metrics_label">Kacl Heute</string>
 
     <string name="widget_all_metrics_description">Sieh dir die heutigen Kalorien, Proteine, Kohlenhydrate und Fette in einem Widget an.</string>
 
-    <string name="widget_water_label">Chompass Wasser</string>
+    <string name="widget_water_label">Kacl Wasser</string>
 
     <string name="widget_water_description">Sieh dir deinen heutigen Wasserverbrauch auf einen Blick an.</string>
 
-    <string name="widget_water_disabled">Wasser-Tracking in Chompass aktivieren</string>
+    <string name="widget_water_disabled">Wasser-Tracking in Kacl aktivieren</string>
 
     <string name="widget_water_tracking">Wasser-Tracking</string>
 
-    <string name="widget_water_enable_short">In Chompass aktivieren</string>
+    <string name="widget_water_enable_short">In Kacl aktivieren</string>
 
     <string name="widget_ml_left_format">%1$d ml übrig</string>
 
@@ -2670,7 +2670,7 @@ für dich ein</string>
 
     <string name="whats_new_v30_coach_voice">Frage den Coach per Spracheingabe mit dem neuen Inline-Recorder. </string>
 
-    <string name="whats_new_v30_share">Teile jede Mahlzeit als Link, der direkt in Chompass auf dem iPhone oder Android-Gerät geöffnet wird.</string>
+    <string name="whats_new_v30_share">Teile jede Mahlzeit als Link, der direkt in Kacl auf dem iPhone oder Android-Gerät geöffnet wird.</string>
 
     <string name="whats_new_v30_export">Exportiere dein Ernährungstagebuch in den Formaten JSON, Markdown oder CSV über die Einstellungen.</string>
 
@@ -2707,7 +2707,7 @@ für dich ein</string>
 
     <string name="import_body_metrics_empty">Diese Datei enthält keine Einträge zu Gewicht oder Körperdaten, die importiert werden können.</string>
 
-    <string name="import_body_metrics_unsupported">Nicht unterstützte Datei. Unterstützt werden: Chompass JSON/CSV, openScale CSV oder eine generische Gewichts-CSV-Datei.</string>
+    <string name="import_body_metrics_unsupported">Nicht unterstützte Datei. Unterstützt werden: Kacl JSON/CSV, openScale CSV oder eine generische Gewichts-CSV-Datei.</string>
 
     <string name="import_body_metrics_malformed">Datei konnte nicht gelesen werden: %1$s</string>
 
@@ -2717,7 +2717,7 @@ für dich ein</string>
 
     <string name="import_diary_empty">Diese Datei enthält keine Tagebucheinträge zum Importieren.</string>
 
-    <string name="import_diary_unsupported">Nicht unterstützte Tagebuchdatei: %1$s. Verwende das JSON-Format 1.0 oder 1.1 von Fud AI, NoFUD oder Chompass.</string>
+    <string name="import_diary_unsupported">Nicht unterstützte Tagebuchdatei: %1$s. Verwende das JSON-Format 1.0 oder 1.1 von Fud AI, NoFUD oder Kacl.</string>
 
     <string name="import_diary_malformed">Ungültiges JSON: %1$s</string>
 
@@ -3319,7 +3319,7 @@ für dich ein</string>
 
     <string name="vm_not_enough_energy">Nicht genügend Energiedaten</string>
 
-    <string name="vm_adaptive_on_message">Adaptive Ziele sind aktiviert. Chompass führt einmal pro Woche eine Überprüfung durch, sobald genügend Daten zu Ernährung und Gewicht vorliegen.</string>
+    <string name="vm_adaptive_on_message">Adaptive Ziele sind aktiviert. Kacl führt einmal pro Woche eine Überprüfung durch, sobald genügend Daten zu Ernährung und Gewicht vorliegen.</string>
 
     <string name="vm_adaptive_updated">Aktualisiert auf %1$d %2$s auf Basis deiner neuesten Daten.</string>
     <string name="vm_goals_updated">Aktualisiert auf %1$d %2$s.</string>
@@ -3452,7 +3452,7 @@ für dich ein</string>
 
     <string name="notif_channel_updates">App-Updates</string>
 
-    <string name="notif_channel_updates_desc">Eine neue Version von Chompass ist im Play Store verfügbar.</string>
+    <string name="notif_channel_updates_desc">Eine neue Version von Kacl ist im Play Store verfügbar.</string>
 
     <string name="notif_channel_water">Erinnerung zum Wassertrinken</string>
 
@@ -3460,17 +3460,17 @@ für dich ein</string>
 
     <string name="notif_water_title">Zeit zum Trinken</string>
 
-    <string name="notif_water_text">Trink etwas Wasser und erfasse es in Chompass.</string>
+    <string name="notif_water_text">Trink etwas Wasser und erfasse es in Kacl.</string>
 
-    <string name="notif_water_text_qty">Trink %1$s und trage es in Chompass ein.</string>
+    <string name="notif_water_text_qty">Trink %1$s und trage es in Kacl ein.</string>
 
     <string name="notif_water_text_next_qty">Trink %1$s · das nächste Mal in ~%2$d Min.</string>
 
     <string name="notif_update_title">Update verfügbar</string>
 
-    <string name="notif_update_text">Eine neue Version von Chompass ist verfügbar. Zum Aktualisieren antippen.</string>
+    <string name="notif_update_text">Eine neue Version von Kacl ist verfügbar. Zum Aktualisieren antippen.</string>
 
-    <string name="settings_calc_intro">Deine täglichen Kalorien- und Makro-Ziele werden von einer KI festgelegt. Wenn du auf „Ziele neu berechnen“ tippst – oder automatisch etwa einmal pro Woche, wenn „Adaptive Ziele“ aktiviert ist –, sendet Chompass dein Profil, die unten aufgeführten Referenzgleichungen, deine zuletzt erfassten Mahlzeiten und deinen Gewichtsverlauf an deinen KI-Anbieter. Ausgehend von diesen wissenschaftlich geprüften Formeln passt der KI-Anbieter diese an deine tatsächlichen Daten an, um deinen tatsächlichen Erhaltungsbedarf und deine Ziele zu schätzen.“</string>
+    <string name="settings_calc_intro">Deine täglichen Kalorien- und Makro-Ziele werden von einer KI festgelegt. Wenn du auf „Ziele neu berechnen“ tippst – oder automatisch etwa einmal pro Woche, wenn „Adaptive Ziele“ aktiviert ist –, sendet Kacl dein Profil, die unten aufgeführten Referenzgleichungen, deine zuletzt erfassten Mahlzeiten und deinen Gewichtsverlauf an deinen KI-Anbieter. Ausgehend von diesen wissenschaftlich geprüften Formeln passt der KI-Anbieter diese an deine tatsächlichen Daten an, um deinen tatsächlichen Erhaltungsbedarf und deine Ziele zu schätzen.“</string>
 
     <string name="settings_calc_sec_bmr">Grundumsatz (BMR)</string>
 
@@ -3528,7 +3528,7 @@ für dich ein</string>
 
     <string name="settings_calc_adaptive_name">Adaptive Ziele (wöchentlich)</string>
 
-    <string name="settings_calc_adaptive_used">Wenn diese Funktion aktiviert ist, vergleicht Chompass deinen beobachteten Gewichtsverlauf mit deinem ausgewählten wöchentlichen Tempo und passt die Kalorienzufuhr um bis zu ±150 kcal/Tag an (Mindeständerung 25 kcal). Sicherheitsuntergrenze: max(BMR, 1.200 kcal). Sicherheitsobergrenze: 125 % des gemessenen oder nach der Formel berechneten Erhaltungsbedarfs. Erfordert mindestens 4 Tage mit erfassten Mahlzeiten und 3 Wiegetermine oder Energiedaten von Health Connect.</string>
+    <string name="settings_calc_adaptive_used">Wenn diese Funktion aktiviert ist, vergleicht Kacl deinen beobachteten Gewichtsverlauf mit deinem ausgewählten wöchentlichen Tempo und passt die Kalorienzufuhr um bis zu ±150 kcal/Tag an (Mindeständerung 25 kcal). Sicherheitsuntergrenze: max(BMR, 1.200 kcal). Sicherheitsobergrenze: 125 % des gemessenen oder nach der Formel berechneten Erhaltungsbedarfs. Erfordert mindestens 4 Tage mit erfassten Mahlzeiten und 3 Wiegetermine oder Energiedaten von Health Connect.</string>
 
     <string name="settings_calc_adaptive_formula">Anpassung = (Ziel-Wochenänderung − beobachtete Wochenänderung) × 7.700 ÷ 7\nbegrenzt auf ±150 kcal/Tag</string>
 
@@ -3565,7 +3565,7 @@ für dich ein</string>
 
     <string name="settings_not_medical_title">Keine medizinische Beratung</string>
 
-    <string name="settings_not_medical_body">Chompass ist ein Schätztool, kein klinisches Instrument. Die Schätzwerte der Formeln können abweichen (oft um ±10 % beim BMR). Konsultiere einen zugelassenen Ernährungsberater, Arzt oder Sportmediziner, bevor du wesentliche Ernährungsumstellungen vornimmst – insbesondere, wenn du unter einer Erkrankung leidest, schwanger bist oder stillst, unter 18 Jahre alt bist oder eine Essstörung behandeln lässt.</string>
+    <string name="settings_not_medical_body">Kacl ist ein Schätztool, kein klinisches Instrument. Die Schätzwerte der Formeln können abweichen (oft um ±10 % beim BMR). Konsultiere einen zugelassenen Ernährungsberater, Arzt oder Sportmediziner, bevor du wesentliche Ernährungsumstellungen vornimmst – insbesondere, wenn du unter einer Erkrankung leidest, schwanger bist oder stillst, unter 18 Jahre alt bist oder eine Essstörung behandeln lässt.</string>
 
     <string name="settings_safety_medical">Sicherheit &amp; Medizin</string>
 
@@ -3577,7 +3577,7 @@ für dich ein</string>
 
     <string name="settings_safety_title">Sicherheit</string>
 
-    <string name="settings_safety_body">Chompass hilft dir dabei, deine Ernährung und dein Gewicht zu verfolgen, ist jedoch kein medizinisches Gerät und kein Ersatz für die Betreuung durch einen Arzt, Therapeuten oder Ernährungsberater.</string>
+    <string name="settings_safety_body">Kacl hilft dir dabei, deine Ernährung und dein Gewicht zu verfolgen, ist jedoch kein medizinisches Gerät und kein Ersatz für die Betreuung durch einen Arzt, Therapeuten oder Ernährungsberater.</string>
 
     <string name="settings_safety_consult">Wenn du größere Änderungen deiner Ernährung oder deiner Körperzusammensetzung planst, sprich zunächst mit einem Arzt oder Ernährungsberater, damit dein Plan zu deiner Krankengeschichte passt.</string>
 
@@ -3591,7 +3591,7 @@ für dich ein</string>
 
     <string name="onboarding_safety_title">Sicherheitshinweis</string>
 
-    <string name="onboarding_safety_body">Chompass ist ein Hilfsmittel zur Nachverfolgung, kein klinisches Instrument. Wenn du in der Vergangenheit unter Essstörungen gelitten hast – oder wenn das Erfassen von Daten den Stress in Bezug auf Essen und Körperbild verstärkt –, halte inne und sprich mit einem Arzt oder Therapeuten, bevor du fortfährst.</string>
+    <string name="onboarding_safety_body">Kacl ist ein Hilfsmittel zur Nachverfolgung, kein klinisches Instrument. Wenn du in der Vergangenheit unter Essstörungen gelitten hast – oder wenn das Erfassen von Daten den Stress in Bezug auf Essen und Körperbild verstärkt –, halte inne und sprich mit einem Arzt oder Therapeuten, bevor du fortfährst.</string>
 
     <string name="onboarding_safety_low_bf">Warnhinweis bei niedrigem Körperfettanteil: Ein zu langer Zustand mit zu geringem Körperfettanteil kann sowohl bei Frauen als auch bei Männern den Hormonhaushalt, die Regeneration und die allgemeine Gesundheit beeinträchtigen.</string>
 
@@ -3641,9 +3641,9 @@ für dich ein</string>
 
     <string name="export_range_custom">Benutzerdefiniert</string>
 
-    <string name="vm_health_connect_needed_msg">Erlaube Chompass, deine aktiven und gesamten Kalorien in Health Connect auszulesen, und aktiviere anschließend den Energieverbrauch wieder.</string>
+    <string name="vm_health_connect_needed_msg">Erlaube Kacl, deine aktiven und gesamten Kalorien in Health Connect auszulesen, und aktiviere anschließend den Energieverbrauch wieder.</string>
 
-    <string name="vm_not_enough_energy_msg">Chompass benötigt mindestens die Energiedaten der letzten 3 Tage aus Health Connect, bevor es deinen gemessenen Energieverbrauch verwenden kann.</string>
+    <string name="vm_not_enough_energy_msg">Kacl benötigt mindestens die Energiedaten der letzten 3 Tage aus Health Connect, bevor es deinen gemessenen Energieverbrauch verwenden kann.</string>
 
     <string name="nutrient_short_calories">Kal</string>
     <string name="nutrient_short_added_sugar">Z. Zucker</string>
@@ -3705,7 +3705,7 @@ für dich ein</string>
     <string name="settings_fasting_goal_wheel_help">Wähle einen gängigen Protokoll oder stell dein eigenes Fasten- und Essensfenster ein. 0 = kein Ziel.</string>
     <string name="settings_fasting_section_notification">Benachrichtigung</string>
     <string name="settings_fasting_notification">Ziel erreicht</string>
-    <string name="fasting_local_only_note">Der Fasten-Timer bleibt auf diesem Gerät — er wird nie synchronisiert, exportiert oder in geteilte Mahlzeiten aufgenommen. Die Ziel-Benachrichtigung ist das Einzige, was Chompass darüber sendet.</string>
+    <string name="fasting_local_only_note">Der Fasten-Timer bleibt auf diesem Gerät — er wird nie synchronisiert, exportiert oder in geteilte Mahlzeiten aufgenommen. Die Ziel-Benachrichtigung ist das Einzige, was Kacl darüber sendet.</string>
     <string name="shortcut_fasting_short">Fasten</string>
     <string name="shortcut_fasting_long">Fasten starten oder stoppen</string>
     <string name="fasting_goal_unit_h">h</string>
@@ -4458,7 +4458,7 @@ für dich ein</string>
     <string name="export_settings_success">Einstellungen exportiert.</string>
     <string name="export_settings_failed">Export der Einstellungen fehlgeschlagen: %1$s</string>
     <string name="progress_sync_scale_metrics">Von der Waage synchronisieren</string>
-    <string name="progress_sync_scale_rationale">Chompass braucht die Berechtigung für Geräte in der Nähe, um mit deiner Waage zu sprechen.</string>
+    <string name="progress_sync_scale_rationale">Kacl braucht die Berechtigung für Geräte in der Nähe, um mit deiner Waage zu sprechen.</string>
     <string name="progress_sync_scale_grant">Erlauben</string>
     <string name="progress_sync_scale_scanning">Suche nach deiner Waage … steig drauf</string>
     <string name="progress_sync_scale_reading">Lese von %1$s …</string>

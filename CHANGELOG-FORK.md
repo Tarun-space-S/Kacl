@@ -5,6 +5,15 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.2] - 2026-12-02
+
+### Changed
+
+- The app is now called **Kacl** on the home screen, in widgets, notifications and
+  in-app text (all 18 languages). The package id stays `app.chompass`, so it
+  updates over v0.1.x without losing data. Exports keep the Chompass format tag
+  so backups stay compatible with Chompass.
+
 ## [v0.1.1] - 2026-12-02
 
 ### Changed

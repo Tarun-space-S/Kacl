@@ -3,9 +3,9 @@
 
 
     
-    <string name="widget_calorie_label">Chompass Калории</string>
+    <string name="widget_calorie_label">Kacl Калории</string>
     <string name="widget_calorie_description">Просматривай калории и макросы за день одним взглядом.</string>
-    <string name="widget_protein_label">Chompass Белок</string>
+    <string name="widget_protein_label">Kacl Белок</string>
     <string name="widget_protein_description">Следи за прогрессом по белку за день одним взглядом.</string>
     <string name="widget_today">Сегодня</string>
     <string name="widget_protein">Белок</string>
@@ -228,7 +228,7 @@
 
     
     <string name="onboarding_back">Назад</string>
-    <string name="onboarding_logo_description">Логотип Chompass</string>
+    <string name="onboarding_logo_description">Логотип Kacl</string>
     <string name="onboarding_welcome_line1">Записывай приёмы пищи,</string>
     <string name="onboarding_welcome_line2">Сохраняй баланс</string>
     <string name="onboarding_welcome_subtitle">Записывай еду фото, голосом или текстом.\nТвоё питание под рукой.</string>
@@ -619,7 +619,7 @@
     <string name="settings_week_saturday">Суббота</string>
     <string name="settings_notifications">Уведомления</string>
     <string name="settings_battery_opt">Оптимизация батареи</string>
-    <string name="settings_battery_opt_value">Добавить Chompass в исключения</string>
+    <string name="settings_battery_opt_value">Добавить Kacl в исключения</string>
 
     <string name="settings_ai_provider">Провайдер</string>
     <string name="settings_ai_model">Модель</string>
@@ -663,12 +663,12 @@
     <string name="settings_invalid_goal_gain">Цель «Набрать» требует значения выше текущего веса.</string>
     <string name="settings_permission_title">Нужно разрешение</string>
 
-    <string name="settings_notifications_denied">Доступ к уведомлениям запрещён. Включи его в Системных настройках → Приложения → Chompass → Уведомления, чтобы получать напоминания.</string>
+    <string name="settings_notifications_denied">Доступ к уведомлениям запрещён. Включи его в Системных настройках → Приложения → Kacl → Уведомления, чтобы получать напоминания.</string>
 
     
     <string name="notif_weight_log_title">Пора взвеситься</string>
     <string name="notif_weight_log_text">Запиши свой вес сегодня, чтобы график прогресса оставался точным.</string>
-    <string name="settings_health_unavailable">Health Connect недоступен на этом устройстве. На Android 14 и новее он входит в систему. Используй экспорт/импорт файлов, если прошивка его не предоставляет. Chompass не требует приложение Health Connect из Play Store на Android 14+.</string>
+    <string name="settings_health_unavailable">Health Connect недоступен на этом устройстве. На Android 14 и новее он входит в систему. Используй экспорт/импорт файлов, если прошивка его не предоставляет. Kacl не требует приложение Health Connect из Play Store на Android 14+.</string>
 
     
     <string name="sheet_ai_provider">ИИ-провайдер</string>
@@ -713,10 +713,10 @@
     <string name="about_report_issue">Сообщить о проблеме</string>
     <string name="about_request_feature">Предложить функцию</string>
     <string name="about_privacy">Политика конфиденциальности</string>
-    <string name="about_made_by">Chompass от fitguy</string>
+    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
     <string name="about_with_care">На основе Fud AI от Apoorv Darshan</string>
-    <string name="about_share_message">Я слежу за питанием с помощью Chompass, свободного форка Fud AI без рекламы. Сфотографируй блюдо, наговори его или введи текстом, и ИИ запишет калории. Открытый код, все данные остаются на твоём устройстве.\n\nИсходный код: https://codeberg.org/fitguy/chompass</string>
-    <string name="about_share_chooser">Поделиться Chompass</string>
+    <string name="about_share_message">Я слежу за питанием с помощью Kacl, свободного форка Fud AI без рекламы. Сфотографируй блюдо, наговори его или введи текстом, и ИИ запишет калории. Открытый код, все данные остаются на твоём устройстве.\n\nИсходный код: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_share_chooser">Поделиться Kacl</string>
 
     
     <string name="notif_channel_streak">Напоминание о серии</string>
@@ -777,11 +777,11 @@
     <string name="queue_last_attempt">Последняя попытка: %1$s · %2$s</string>
     <string name="queue_run_with_direct_note">«%1$s» использован напрямую — резервный профиль пропущен.</string>
     <string name="queue_run_refused_busy">Другой анализ уже выполняется. Дождитесь его завершения, а затем снова запустите запись.</string>
-    <string name="widget_all_metrics_label">Chompass Сегодня</string>
+    <string name="widget_all_metrics_label">Kacl Сегодня</string>
     <string name="widget_all_metrics_description">Смотри калории, белки, углеводы и жиры за сегодня в одном виджете.</string>
     <string name="settings_needs_health_connect">Требуется Health Connect</string>
-    <string name="settings_energy_goals_info">Когда включено, Chompass использует измеренные сожжённые калории из Health Connect, среднее за 14 дней активной + базовой энергии, как ориентир поддержания (TDEE) при расчёте целей вместо оценки по формуле. ИИ не используется для чтения данных о расходе. Требуется Health Connect. Работает с кнопкой «Пересчитать» и с адаптивными целями.</string>
-    <string name="settings_adaptive_goals_info">Примерно раз в неделю при открытии приложения Chompass автоматически заново выполняет полный расчёт целей, тот же, что и кнопка «Пересчитать», на основе твоего профиля, недавно записанной еды и тренда веса. Если включён расход энергии, измеренный расход используется как ориентир поддержания. Если ИИ недоступен, пересчёт пропускается. При выключении восстанавливаются цели, действовавшие до первого изменения этой функцией. Это не медицинская рекомендация.</string>
+    <string name="settings_energy_goals_info">Когда включено, Kacl использует измеренные сожжённые калории из Health Connect, среднее за 14 дней активной + базовой энергии, как ориентир поддержания (TDEE) при расчёте целей вместо оценки по формуле. ИИ не используется для чтения данных о расходе. Требуется Health Connect. Работает с кнопкой «Пересчитать» и с адаптивными целями.</string>
+    <string name="settings_adaptive_goals_info">Примерно раз в неделю при открытии приложения Kacl автоматически заново выполняет полный расчёт целей, тот же, что и кнопка «Пересчитать», на основе твоего профиля, недавно записанной еды и тренда веса. Если включён расход энергии, измеренный расход используется как ориентир поддержания. Если ИИ недоступен, пересчёт пропускается. При выключении восстанавливаются цели, действовавшие до первого изменения этой функцией. Это не медицинская рекомендация.</string>
     <string name="onboarding_plan_adaptive_note">Твой план автоматически корректируется каждую неделю по мере записей. Отключи «Адаптивные цели» в настройках, чтобы он оставался неизменным.</string>
     <string name="onboarding_feature_snap">Сфотографируй. ИИ запишет.</string>
     <string name="onboarding_feature_coach">Коуч, который знает твои данные</string>
@@ -790,7 +790,7 @@
     <string name="whats_new_v30_workouts">Вкладка «Тренировки» удалена.</string>
     <string name="whats_new_v30_home">Новый главный экран: спидометр калорий, вертикальные полосы макросов, четыре карточки нутриентов и плавающая кнопка добавления.</string>
     <string name="whats_new_v30_coach_voice">Задавай вопросы Коучу голосом с новым встроенным рекордером.</string>
-    <string name="whats_new_v30_share">Делись любым приёмом пищи ссылкой, которая сразу открывается в Chompass на iPhone или Android.</string>
+    <string name="whats_new_v30_share">Делись любым приёмом пищи ссылкой, которая сразу открывается в Kacl на iPhone или Android.</string>
     <string name="whats_new_v30_export">Экспортируй дневник питания в JSON, Markdown или CSV из настроек.</string>
     <string name="whats_new_v30_reprocess">Переобработай записанный приём пищи с ИИ: измени название, порцию или заметку и проанализируй заново.</string>
     <string name="whats_new_v30_camera">Камера + Камера сохраняет оба снимка, соединённые рядом.</string>
@@ -997,7 +997,7 @@
     <string name="settings_macro_auto_label_format">%1$s (авто)</string>
     <string name="vm_health_connect_needed">Нужен Health Connect</string>
     <string name="vm_not_enough_energy">Недостаточно данных об энергии</string>
-    <string name="vm_adaptive_on_message">Адаптивные цели включены. Chompass будет проверять раз в неделю, когда накопится достаточно данных о еде и весе.</string>
+    <string name="vm_adaptive_on_message">Адаптивные цели включены. Kacl будет проверять раз в неделю, когда накопится достаточно данных о еде и весе.</string>
     <string name="vm_goals_recalculated">Цели пересчитаны</string>
         <string name="recalc_sheet_new_targets">Новые цели</string>
         <string name="recalc_sheet_macros_format">Б %1$d · У %2$d · Ж %3$d</string>
@@ -1077,10 +1077,10 @@
     <string name="notif_channel_body_fat">Напоминание о проценте жира</string>
     <string name="notif_channel_body_fat_desc">Ежедневное напоминание записать процент жира.</string>
     <string name="notif_channel_updates">Обновления приложения</string>
-    <string name="notif_channel_updates_desc">Доступна новая версия Chompass.</string>
+    <string name="notif_channel_updates_desc">Доступна новая версия Kacl.</string>
     <string name="notif_update_title">Доступно обновление</string>
-    <string name="notif_update_text">Новая версия Chompass готова. Нажми, чтобы обновить.</string>
-    <string name="settings_calc_intro">Твои дневные цели по калориям и макронутриентам задаёт ИИ. Когда ты нажимаешь «Пересчитать цели» или это происходит автоматически примерно раз в неделю при включённых адаптивных целях, Chompass отправляет твоему ИИ-провайдеру профиль, приведённые ниже эталонные формулы, недавно записанную еду и динамику веса. Он берёт за основу эти научно проверенные формулы и подстраивает их под твои реальные данные, чтобы оценить фактическую норму и цели.</string>
+    <string name="notif_update_text">Новая версия Kacl готова. Нажми, чтобы обновить.</string>
+    <string name="settings_calc_intro">Твои дневные цели по калориям и макронутриентам задаёт ИИ. Когда ты нажимаешь «Пересчитать цели» или это происходит автоматически примерно раз в неделю при включённых адаптивных целях, Kacl отправляет твоему ИИ-провайдеру профиль, приведённые ниже эталонные формулы, недавно записанную еду и динамику веса. Он берёт за основу эти научно проверенные формулы и подстраивает их под твои реальные данные, чтобы оценить фактическую норму и цели.</string>
     <string name="settings_calc_sec_bmr">Базовый метаболизм (BMR)</string>
     <string name="settings_calc_sec_tdee">Суточный расход энергии (TDEE)</string>
     <string name="settings_calc_mifflin_name">Уравнение Миффлина-Сан Жеора</string>
@@ -1101,7 +1101,7 @@
     <string name="settings_calc_micro_name">Оценки по каждому приёму пищи</string>
     <string name="settings_calc_micro_used">Калории, макросы, клетчатка, сахар, насыщенные жиры, холестерин, натрий, калий и другие значения по каждому блюду ИИ оценивает по фото, голосовой записи или текстовому описанию через выбранного тобой провайдера.</string>
     <string name="settings_not_medical_title">Не является медицинской консультацией</string>
-    <string name="settings_not_medical_body">Chompass это инструмент оценки, а не клинический прибор. В прогностических уравнениях есть внутренняя погрешность (обычно ±10% для BMR). Перед существенными изменениями рациона проконсультируйся с дипломированным диетологом, врачом или спортивным врачом, особенно если у тебя есть заболевание, ты беременна или кормишь грудью, тебе меньше 18 лет или у тебя расстройство пищевого поведения.</string>
+    <string name="settings_not_medical_body">Kacl это инструмент оценки, а не клинический прибор. В прогностических уравнениях есть внутренняя погрешность (обычно ±10% для BMR). Перед существенными изменениями рациона проконсультируйся с дипломированным диетологом, врачом или спортивным врачом, особенно если у тебя есть заболевание, ты беременна или кормишь грудью, тебе меньше 18 лет или у тебя расстройство пищевого поведения.</string>
     <string name="settings_waist_cm_format">Талия %1$.0f см</string>
     <string name="settings_waist_in_format">Талия %1$.0f in</string>
     <string name="export_range_today">Сегодня</string>
@@ -1109,8 +1109,8 @@
     <string name="export_range_month">Этот месяц</string>
     <string name="export_range_all">Всё время</string>
     <string name="export_range_custom">Свой период</string>
-    <string name="vm_health_connect_needed_msg">Разреши Chompass читать активные и общие калории в Health Connect, затем снова включи расход энергии.</string>
-    <string name="vm_not_enough_energy_msg">Chompass нужно минимум 3 недавних дня данных об энергии из Health Connect, чтобы использовать измеренный расход.</string>
+    <string name="vm_health_connect_needed_msg">Разреши Kacl читать активные и общие калории в Health Connect, затем снова включи расход энергии.</string>
+    <string name="vm_not_enough_energy_msg">Kacl нужно минимум 3 недавних дня данных об энергии из Health Connect, чтобы использовать измеренный расход.</string>
     <string name="nutrient_short_calories">Кал</string>
     <string name="nutrient_short_added_sugar">Доб. сах.</string>
     <string name="nutrient_short_cholesterol">Холест.</string>
@@ -1253,13 +1253,13 @@
     <string name="import_body_metrics_success">Импортировано: вес %1$d, жир %2$d, измерений %3$d.</string>
     <string name="import_body_metrics_success_composition">Также импортировано записей весов: %1$d.</string>
     <string name="import_body_metrics_title">Импорт веса и данных тела</string>
-    <string name="import_body_metrics_unsupported">Неподдерживаемый файл. Поддерживаются: JSON/CSV Chompass, CSV openScale или обычный CSV веса.</string>
+    <string name="import_body_metrics_unsupported">Неподдерживаемый файл. Поддерживаются: JSON/CSV Kacl, CSV openScale или обычный CSV веса.</string>
     <string name="import_diary_empty">В этом файле нет записей дневника для импорта.</string>
     <string name="import_diary_failed">Не удалось импортировать: %1$s</string>
     <string name="import_diary_malformed">Недопустимый JSON: %1$s</string>
     <string name="import_diary_success_count">Импортировано записей о еде: %1$d.</string>
     <string name="import_diary_title">Импорт дневника питания (JSON)</string>
-    <string name="import_diary_unsupported">Неподдерживаемый файл дневника: %1$s. Используй JSON версии 1.0 или 1.1 из Fud AI, NoFUD или Chompass.</string>
+    <string name="import_diary_unsupported">Неподдерживаемый файл дневника: %1$s. Используй JSON версии 1.0 или 1.1 из Fud AI, NoFUD или Kacl.</string>
     <string name="macro_goal_of">из %1$d%2$s</string>
     <string name="macro_status_goal_reached">Цель достигнута</string>
     <string name="macro_status_left">%1$s%2$s осталось</string>
@@ -1273,10 +1273,10 @@
     <string name="meal_photos_title">Перед анализом</string>
     <string name="notif_channel_water">Напоминание о воде</string>
     <string name="notif_channel_water_desc">Ежедневное напоминание выпить воды и записать её.</string>
-    <string name="notif_water_text">Выпей воды и запиши её в Chompass.</string>
+    <string name="notif_water_text">Выпей воды и запиши её в Kacl.</string>
     <string name="notif_water_title">Пора попить воды</string>
     <string name="onboarding_privacy_note">Без рекламы, аналитики и аккаунтов. Твой журнал еды и API-ключи остаются на устройстве.</string>
-    <string name="onboarding_safety_body">Chompass помогает отслеживать питание, но это не клинический инструмент. Если у тебя в прошлом было расстройство пищевого поведения или отслеживание усиливает тревогу вокруг еды или образа тела, сделай паузу и поговори с врачом или терапевтом, прежде чем продолжать.</string>
+    <string name="onboarding_safety_body">Kacl помогает отслеживать питание, но это не клинический инструмент. Если у тебя в прошлом было расстройство пищевого поведения или отслеживание усиливает тревогу вокруг еды или образа тела, сделай паузу и поговори с врачом или терапевтом, прежде чем продолжать.</string>
     <string name="onboarding_safety_low_bf">Предупреждение о низком проценте жира: слишком долгое сохранение низкого процента может повлиять на гормоны, восстановление и здоровье в целом как у женщин, так и у мужчин.</string>
     <string name="onboarding_safety_settings_hint">Полные рекомендации по безопасности и медицине можно посмотреть в настройках.</string>
     <string name="onboarding_safety_not_medical">Это не медицинская рекомендация. В прогностических уравнениях есть погрешность. Перед существенными изменениями рациона проконсультируйся с диетологом, врачом или спортивным врачом, особенно при заболевании, беременности, грудном вскармливании или возрасте до 18 лет.</string>
@@ -1308,7 +1308,7 @@
     <string name="serving_unit_mode_heuristic_subtitle">Мгновенно, приблизительно. Угадывает распространённые единицы (ломтик, мл, ст. л…) по названию продукта, без сетевого запроса.</string>
     <string name="settings_breakfast_starts">Начало завтрака</string>
     <string name="settings_calc_adaptive_name">Адаптивные цели (еженедельно)</string>
-    <string name="settings_calc_adaptive_used">Когда включено, Chompass сравнивает твой наблюдаемый тренд веса с выбранным еженедельным темпом и корректирует калории до ±150 ккал/день (минимум 25 ккал). Безопасный минимум: max(BMR, 1 200 ккал). Безопасный максимум: 125%% от измеренного или формульного поддержания. Требуется не менее 4 дней с записями еды и 3 взвешиваний или данные об энергии из Health Connect.</string>
+    <string name="settings_calc_adaptive_used">Когда включено, Kacl сравнивает твой наблюдаемый тренд веса с выбранным еженедельным темпом и корректирует калории до ±150 ккал/день (минимум 25 ккал). Безопасный минимум: max(BMR, 1 200 ккал). Безопасный максимум: 125%% от измеренного или формульного поддержания. Требуется не менее 4 дней с записями еды и 3 взвешиваний или данные об энергии из Health Connect.</string>
     <string name="settings_calc_body_name">Показатели из замеров лентой</string>
     <string name="settings_calc_body_used">Необязательные обхваты позволяют рассчитать соотношение талия/бёдра, талия/рост, процент жира по формуле ВМС США и размер запястья. Это грубые оценки по замерам. Они не заменяют BMR, если процент жира не задан в профиле отдельно.</string>
     <string name="settings_calc_forecast_name">Прогноз энергетического баланса</string>
@@ -1321,7 +1321,7 @@
     <string name="settings_dinner_starts">Начало ужина</string>
     <string name="settings_food_log_sort">Сортировка журнала еды</string>
     <string name="settings_health_background_sync">Фоновая синхронизация</string>
-    <string name="settings_health_background_sync_desc">Проверяет Health Connect на новые данные каждые несколько часов, даже когда Chompass закрыт. По умолчанию выключено. Требуется разрешение на фоновое чтение, если его поддерживает твой модуль Health Connect.</string>
+    <string name="settings_health_background_sync_desc">Проверяет Health Connect на новые данные каждые несколько часов, даже когда Kacl закрыт. По умолчанию выключено. Требуется разрешение на фоновое чтение, если его поддерживает твой модуль Health Connect.</string>
     <string name="settings_health_companions">Синхронизируется со всем, что говорит на языке Health Connect: Gadgetbridge (Huawei, Honor, Amazfit, Mi Band и другие носимые устройства), openScale (Bluetooth-весы), Samsung Health, Fitbit и другие. Вес и процент жира подтягиваются автоматически; записанные приёмы пищи и вода отправляются наружу, а приёмы пищи из других приложений поступают внутрь. Сон, пульс в покое и гидратация появляются на вкладке «Прогресс».</string>
     <string name="settings_home_display">Настроить главную</string>
     <string name="settings_home_display_summary">Карточки питательных веществ, активность, шкала калорий, чипы журнала</string>
@@ -1335,7 +1335,7 @@
     <string name="settings_notif_water_reminder">Напоминание о воде</string>
     <string name="settings_permissions">Разрешения</string>
     <string name="settings_restore_default_times">Восстановить время по умолчанию</string>
-    <string name="settings_safety_body">Chompass помогает отслеживать еду и вес, но это не медицинское устройство и не замена помощи врача, терапевта или диетолога.</string>
+    <string name="settings_safety_body">Kacl помогает отслеживать еду и вес, но это не медицинское устройство и не замена помощи врача, терапевта или диетолога.</string>
     <string name="settings_safety_consult">Если ты планируешь серьёзные изменения рациона или состава тела, сначала проконсультируйся с врачом или диетологом, чтобы план соответствовал твоей истории здоровья.</string>
     <string name="settings_safety_ed">Если у тебя есть или было расстройство пищевого поведения, или отслеживание усиливает тревогу вокруг еды или образа тела, сделай паузу в использовании и обратись к своему лечащему специалисту.</string>
     <string name="settings_safety_escalate">Если ты замечаешь усталость, головокружение, нарушения сна, перепады настроения, изменения менструального цикла или снижение либидо, срочно обратись за медицинской помощью.</string>
@@ -1368,11 +1368,11 @@
     <string name="water_three_glasses_amount">3 стакана (~750 мл)</string>
     <string name="water_two_glasses_amount">2 стакана (~500 мл)</string>
     <string name="widget_water_description">Смотри сегодняшний прогресс воды одним взглядом.</string>
-    <string name="widget_water_disabled">Включи отслеживание воды в Chompass</string>
-    <string name="widget_water_label">Chompass Вода</string>
+    <string name="widget_water_disabled">Включи отслеживание воды в Kacl</string>
+    <string name="widget_water_label">Kacl Вода</string>
 
     <string name="widget_water_tracking">Учёт воды</string>
-    <string name="widget_water_enable_short">Включить в Chompass</string>
+    <string name="widget_water_enable_short">Включить в Kacl</string>
     <string name="widget_ml_left_format">Осталось %1$d мл</string>
     <string name="widget_fl_oz_left_format">Осталось %1$d fl oz</string>
     <string name="widget_unit_left_format">Осталось %1$s%2$s</string>
@@ -1469,7 +1469,7 @@
     <string name="protein_target_mode_grams">Граммов в день</string>
     <string name="protein_target_mode_label">Цель по белку</string>
     <string name="settings_gemini_google_search_footer">Если включено, Gemini может искать в интернете, когда это помогает ответить на запрос. Поисковые запросы отправляются в Google. Google выставляет счёт твоему проекту Gemini API. В моделях Gemini 3 каждый выполненный поисковый запрос учитывается в использовании; в Gemini 2.5 и старше оплата за каждый запрос с поиском.</string>
-    <string name="settings_health_unavailable_platform">Health Connect недоступен для приложений на этом устройстве. На Android 14 и новее это системный модуль. Если в настройках есть Health Connect, но Chompass не может подключиться, прошивка может не предоставлять службу Health Connect (часто на de-Googled сборках). Chompass не требует Play Store или sandboxed Play. Используй экспорт/импорт дневника и показателей тела или необязательный WebDAV.</string>
+    <string name="settings_health_unavailable_platform">Health Connect недоступен для приложений на этом устройстве. На Android 14 и новее это системный модуль. Если в настройках есть Health Connect, но Kacl не может подключиться, прошивка может не предоставлять службу Health Connect (часто на de-Googled сборках). Kacl не требует Play Store или sandboxed Play. Используй экспорт/импорт дневника и показателей тела или необязательный WebDAV.</string>
     <string name="settings_meal_constituents_footer_on_device">Недоступно для Gemma на устройстве: разбор ингредиентов требует более мощной модели. Переключись на облачного провайдера, чтобы включить.</string>
     <string name="settings_offline_index_section">Автономные данные о продуктах</string>
     <string name="settings_offline_pack_usda_name">Фирменные продукты USDA (GTIN)</string>
@@ -1676,7 +1676,7 @@
     <string name="import_sync_success">Документ синхронизации импортирован.</string>
     <string name="import_sync_title">Импорт синхронизации JSON</string>
     <string name="notif_water_text_next_qty">Выпей %1$s · следующее через ~%2$d мин</string>
-    <string name="notif_water_text_qty">Выпей %1$s и запиши в Chompass.</string>
+    <string name="notif_water_text_qty">Выпей %1$s и запиши в Kacl.</string>
     <string name="on_device_download_failed">Сбой загрузки</string>
     <string name="on_device_model_delete">Удалить загруженную модель</string>
     <string name="on_device_model_clear">Удалить с устройства</string>
@@ -1841,7 +1841,7 @@
     <string name="settings_goals_intro">Твои дневные цели по калориям и макросам и то, что на них влияет.</string>
     <string name="settings_group_food">Еда и запись</string>
     <string name="settings_group_food_summary">Запись, размеры порций, анализ фото</string>
-    <string name="settings_health_background_denied">Фоновой синхронизации нужно разрешение на чтение Health Connect, когда Chompass закрыт. Нажми переключатель ещё раз и разреши доступ.</string>
+    <string name="settings_health_background_denied">Фоновой синхронизации нужно разрешение на чтение Health Connect, когда Kacl закрыт. Нажми переключатель ещё раз и разреши доступ.</string>
     <string name="settings_health_background_sync_unsupported">Фоновая синхронизация не поддерживается модулем Health Connect на этом устройстве. Синхронизация при открытом приложении работает.</string>
     <string name="settings_health_connect">Health Connect</string>
     <string name="settings_health_manage_failed">Не удалось открыть настройки Health Connect на этом устройстве.</string>
@@ -1855,14 +1855,14 @@
     <string name="settings_meal_constituents_footer">Когда включено, ИИ может разделять составные блюда на редактируемые ингредиенты с граммами и единицами. Микронутриенты по ингредиентам запрашиваются только у более сильных облачных моделей; меньшие модели всё равно возвращают список ингредиентов с макросами.</string>
     <string name="settings_needs_water_tracking">Требуется отслеживание воды</string>
     <string name="settings_not_synced">Ещё не синхронизировано</string>
-    <string name="settings_notifications_intro">Выбери, какие напоминания отправляет Chompass и когда они появляются.</string>
+    <string name="settings_notifications_intro">Выбери, какие напоминания отправляет Kacl и когда они появляются.</string>
     <string name="settings_off">Выкл</string>
     <string name="settings_on">Вкл</string>
     <string name="settings_on_device_accuracy_footer">Локальные модели работают на устройстве ради приватности. Они значительно меньше облачных (Gemini, GPT, Claude и др.) и часто ошибаются в порциях, названиях брендов и фото. Включи запасного провайдера, чтобы облачная модель повторила попытку при сбое локальной.</string>
     <string name="settings_on_device_model">Файл модели</string>
     <string name="settings_on_device_model_not_downloaded">Не загружена</string>
     <string name="settings_on_device_model_ready">Загружена</string>
-    <string name="settings_personal_intro">Базовые данные, которые Chompass использует для оценки потребности в энергии и целей.</string>
+    <string name="settings_personal_intro">Базовые данные, которые Kacl использует для оценки потребности в энергии и целей.</string>
     <string name="settings_picker_custom_placeholder">Значение в %1$s</string>
     <string name="settings_picker_enter_custom">Своё значение…</string>
     <string name="settings_picker_confirm_above_title">Необычное значение</string>
@@ -1893,7 +1893,7 @@
     <string name="settings_suggestion_water_tracking">Отслеживай воду, чтобы достигать цели гидратации</string>
     <string name="settings_suggestions">Рекомендации</string>
     <string name="settings_suggestions_dismiss">Скрыть</string>
-    <string name="settings_sync_blurb">Необязательная синхронизация на твоём сервере. Укажи Android и PWA один и тот же WebDAV-файл (например, Nextcloud) или обменяйся sync JSON. Chompass не запускает сервер синхронизации. API-ключи и фото еды не включаются.</string>
+    <string name="settings_sync_blurb">Необязательная синхронизация на твоём сервере. Укажи Android и PWA один и тот же WebDAV-файл (например, Nextcloud) или обменяйся sync JSON. Kacl не запускает сервер синхронизации. API-ключи и фото еды не включаются.</string>
     <string name="settings_sync_now">Синхронизировать сейчас</string>
     <string name="settings_sync_section">Синхронизация</string>
     <string name="settings_water_add_preset">Добавить пресет</string>
@@ -1938,7 +1938,7 @@
     <string name="settings_water_use_profile_activity">Использовать уровень активности из профиля</string>
     <string name="settings_weather_attribution">Данные о погоде © Open-Meteo (CC BY 4.0)</string>
     <string name="settings_weather_city">Город</string>
-    <string name="settings_weather_city_help">Найди свой город, и Chompass загрузит его прогноз на сегодня. Open-Meteo передаются только название города и координаты. Без аккаунта, ключа и разрешения на геолокацию.</string>
+    <string name="settings_weather_city_help">Найди свой город, и Kacl загрузит его прогноз на сегодня. Open-Meteo передаются только название города и координаты. Без аккаунта, ключа и разрешения на геолокацию.</string>
     <string name="settings_weather_city_none">Выбери город</string>
     <string name="settings_weather_city_search">Поиск</string>
     <string name="settings_weather_city_search_hint">Название города…</string>
@@ -2013,7 +2013,7 @@
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_xai">xAI Grok</string>
-    <string name="app_name">Chompass</string>
+    <string name="app_name">Kacl</string>
     <string name="bullet">·</string>
     <string name="entry_analysis_placeholder_name">····</string>
     <string name="feet_inches_format">%1$d\' %2$d\"</string>
@@ -2074,7 +2074,7 @@
     <string name="settings_fasting_goal_wheel_help">Выберите популярный протокол или задайте свои окна поста и приёма пищи. 0 = без цели.</string>
     <string name="settings_fasting_section_notification">Уведомление</string>
     <string name="settings_fasting_notification">Цель достигнута</string>
-    <string name="fasting_local_only_note">Таймер поста остаётся на этом устройстве — он никогда не синхронизируется, не экспортируется и не включается в общие приёмы пищи. Уведомление о достижении цели — единственное, что Chompass публикует о нём.</string>
+    <string name="fasting_local_only_note">Таймер поста остаётся на этом устройстве — он никогда не синхронизируется, не экспортируется и не включается в общие приёмы пищи. Уведомление о достижении цели — единственное, что Kacl публикует о нём.</string>
     <string name="shortcut_fasting_short">Пост</string>
     <string name="shortcut_fasting_long">Начать или остановить пост</string>
     <string name="fasting_goal_unit_h">ч</string>
@@ -2980,7 +2980,7 @@
     <string name="export_settings_success">Настройки экспортированы.</string>
     <string name="export_settings_failed">Не удалось экспортировать настройки: %1$s</string>
     <string name="progress_sync_scale_metrics">Синхронизировать с весами</string>
-    <string name="progress_sync_scale_rationale">Chompass нужен доступ к ближайшим устройствам, чтобы связаться с вашими весами.</string>
+    <string name="progress_sync_scale_rationale">Kacl нужен доступ к ближайшим устройствам, чтобы связаться с вашими весами.</string>
     <string name="progress_sync_scale_grant">Разрешить</string>
     <string name="progress_sync_scale_scanning">Ищем ваши весы… встаньте на них</string>
     <string name="progress_sync_scale_reading">Чтение с %1$s…</string>

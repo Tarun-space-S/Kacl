@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">Chompass</string>
+    <string name="app_name">Kacl</string>
 
     <!-- Widgets -->
-    <string name="widget_calorie_label">Chompass Kalori</string>
+    <string name="widget_calorie_label">Kacl Kalori</string>
     <string name="widget_calorie_description">Bugünün kalori ve makrolarını bir bakışta görün.</string>
-    <string name="widget_protein_label">Protein (Chompass)</string>
+    <string name="widget_protein_label">Protein (Kacl)</string>
     <string name="widget_protein_description">Bugünün protein ilerlemesini bir bakışta görün.</string>
     <string name="widget_today">Bugün</string>
     <string name="widget_protein">Protein</string>
@@ -279,7 +279,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_back">Geri</string>
-    <string name="onboarding_logo_description">Chompass logosu</string>
+    <string name="onboarding_logo_description">Kacl logosu</string>
     <string name="onboarding_welcome_line1">Yemeklerini takip et,</string>
     <string name="onboarding_welcome_line2">Dengede kal</string>
     <string name="onboarding_welcome_subtitle">Öğünlerini fotoğraf, ses veya metinle kaydet.\nBeslenmen bir bakışta.</string>
@@ -923,7 +923,7 @@
     <string name="settings_water_section_dynamic">Dinamik hedef</string>
     <string name="settings_water_section_reminders">Hatırlatmalar</string>
     <string name="settings_water_reminders">İçme hatırlatmaları</string>
-    <string name="settings_notifications_intro">Chompass\'ın hangi hatırlatmaları göndereceğini ve ne zaman görüneceğini seç.</string>
+    <string name="settings_notifications_intro">Kacl\'ın hangi hatırlatmaları göndereceğini ve ne zaman görüneceğini seç.</string>
     <string name="settings_food_intro">Kayıtlar nasıl davranır: birimler, öğün saatleri, fotoğraf analizi ve porsiyon boyutu tespiti.</string>
     <string name="settings_food_section_logging">Kayıt</string>
     <string name="settings_food_section_photo">Fotoğraf analizi</string>
@@ -951,7 +951,7 @@
     <string name="settings_suggestion_action_connect">Bağlan</string>
     <string name="settings_suggestion_action_setup">Kur</string>
 
-    <string name="settings_personal_intro">Chompass\'ın enerji ihtiyaçlarını ve hedeflerini tahmin etmek için kullandığı temel bilgiler.</string>
+    <string name="settings_personal_intro">Kacl\'ın enerji ihtiyaçlarını ve hedeflerini tahmin etmek için kullandığı temel bilgiler.</string>
     <string name="settings_goals_intro">Günlük kalori ve makro hedeflerin ve bunları neyin yönlendirdiği.</string>
     <string name="settings_gender">Cinsiyet</string>
     <string name="settings_birthday">Doğum günü</string>
@@ -1058,7 +1058,7 @@
     <string name="settings_weather_city">Şehir</string>
     <string name="settings_weather_city_none">Bir şehir seç</string>
     <string name="settings_weather_city_title">Open-Meteo şehri</string>
-    <string name="settings_weather_city_help">Şehrini ara; Chompass bugün için tahminini getirir. Open-Meteo\'ya yalnızca şehir adı ve koordinatlar gönderilir. Hesap yok, anahtar yok, konum izni yok.</string>
+    <string name="settings_weather_city_help">Şehrini ara; Kacl bugün için tahminini getirir. Open-Meteo\'ya yalnızca şehir adı ve koordinatlar gönderilir. Hesap yok, anahtar yok, konum izni yok.</string>
     <string name="settings_weather_city_search_hint">Şehir adı…</string>
     <string name="settings_weather_city_search">Ara</string>
     <string name="settings_weather_city_search_none">Şehir bulunamadı. Adı veya bağlantını kontrol et.</string>
@@ -1108,7 +1108,7 @@
     <string name="settings_restore_default_times">Varsayılan saatleri geri yükle</string>
     <string name="settings_notifications">Bildirimler</string>
     <string name="settings_battery_opt">Pil Optimizasyonu</string>
-    <string name="settings_battery_opt_value">Chompass\'ı beyaz listeye al</string>
+    <string name="settings_battery_opt_value">Kacl\'ı beyaz listeye al</string>
 
     <string name="settings_ai_provider">Sağlayıcı</string>
     <string name="settings_ai_model">Model</string>
@@ -1221,9 +1221,9 @@
     <string name="settings_permissions">İzinler</string>
     <string name="settings_energy_goals">Enerji Yakımı Hedefleri</string>
     <string name="settings_needs_health_connect">Health Connect gerektirir</string>
-    <string name="settings_energy_goals_info">Açıkken Chompass, hedefleri hesaplarken formül tahmini yerine Health Connect\'ten ölçülen yaktığın kalorileri (aktif + bazal enerjinin 14 günlük ortalaması) bakım çapası olarak kullanır. Yakımını okumak için AI kullanmaz. Health Connect gerektirir. Yeniden Hesapla düğmesi ve Uyarlanabilir Hedeflerle çalışır.</string>
+    <string name="settings_energy_goals_info">Açıkken Kacl, hedefleri hesaplarken formül tahmini yerine Health Connect\'ten ölçülen yaktığın kalorileri (aktif + bazal enerjinin 14 günlük ortalaması) bakım çapası olarak kullanır. Yakımını okumak için AI kullanmaz. Health Connect gerektirir. Yeniden Hesapla düğmesi ve Uyarlanabilir Hedeflerle çalışır.</string>
     <string name="settings_adaptive_goals">Uyarlanabilir Hedefler</string>
-    <string name="settings_adaptive_goals_info">Uygulamayı açtığında yaklaşık haftada bir Chompass, tam hedef hesabını (Yeniden Hesapla düğmesinin kullandığıyla aynı) profilin, son kaydedilen yiyeceklerin ve kilo trendinden otomatik yeniden çalıştırır. Enerji Yakımı açıksa ölçülen yakımını bakım çapası olarak kullanır. AI kullanılamıyorsa yeniden hesaplamayı atlar. Bunu kapatmak, Uyarlanabilir Hedefler\'in ilk değiştirdiği hedefleri geri getirir. Bu tıbbi tavsiye değildir.</string>
+    <string name="settings_adaptive_goals_info">Uygulamayı açtığında yaklaşık haftada bir Kacl, tam hedef hesabını (Yeniden Hesapla düğmesinin kullandığıyla aynı) profilin, son kaydedilen yiyeceklerin ve kilo trendinden otomatik yeniden çalıştırır. Enerji Yakımı açıksa ölçülen yakımını bakım çapası olarak kullanır. AI kullanılamıyorsa yeniden hesaplamayı atlar. Bunu kapatmak, Uyarlanabilir Hedefler\'in ilk değiştirdiği hedefleri geri getirir. Bu tıbbi tavsiye değildir.</string>
     <string name="settings_refresh_energy_goals">Enerji Yakımı Hedeflerini Yenile</string>
     <string name="settings_clear_food_log">Yiyecek Kaydını Temizle</string>
     <string name="settings_delete_all_data">Tüm Verileri Sil</string>
@@ -1255,7 +1255,7 @@
     <string name="settings_invalid_goal_gain">Kilo Alma hedefi, mevcut kilonun üzerinde bir hedef gerektirir.</string>
     <string name="settings_permission_title">İzin gerekli</string>
 
-    <string name="settings_notifications_denied">Bildirim izni reddedildi. Hatırlatma almak için Sistem Ayarları → Uygulamalar → Chompass → Bildirimler bölümünden etkinleştir.</string>
+    <string name="settings_notifications_denied">Bildirim izni reddedildi. Hatırlatma almak için Sistem Ayarları → Uygulamalar → Kacl → Bildirimler bölümünden etkinleştir.</string>
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Tartılma zamanı</string>
@@ -1264,11 +1264,11 @@
     <string name="notif_body_fat_log_text">Kompozisyon trendini takip etmek için bugünkü vücut yağı yüzdeni kaydet.</string>
     <string name="settings_health_companions">Health Connect konuşan her şeyle senkronize olur: Gadgetbridge (Huawei, Honor, Amazfit, Mi Band ve diğer giyilebilirler), openScale (Bluetooth tartıları), Samsung Health, Fitbit ve daha fazlası. Kilo ve vücut yağı otomatik girer; senin kaydettiğin öğünler ve su dışarı akar, diğer uygulamaların öğünleri içeri akar. Uyku, dinlenme kalp hızı ve hidrasyon İlerleme sekmesinde görünür.</string>
     <string name="settings_health_background_sync">Arka plan senkronizasyonu</string>
-    <string name="settings_health_background_sync_desc">Chompass kapalıyken bile Health Connect\'i birkaç saatte bir kontrol et. Varsayılan olarak kapalı. Health Connect modülün desteklediğinde arka plan okuma izni gerektirir.</string>
-    <string name="settings_health_background_sync_unsupported">Arka plan senkronizasyonu bu cihazın Health Connect modülünde desteklenmiyor. Chompass\'ı açtığında ön plan senkronizasyonu yine de çalışır.</string>
-    <string name="settings_health_background_denied">Arka plan senkronizasyonu, Chompass kapalıyken Health Connect\'i okuma izni gerektirir. Anahtara tekrar dokun ve izni ver.</string>
+    <string name="settings_health_background_sync_desc">Kacl kapalıyken bile Health Connect\'i birkaç saatte bir kontrol et. Varsayılan olarak kapalı. Health Connect modülün desteklediğinde arka plan okuma izni gerektirir.</string>
+    <string name="settings_health_background_sync_unsupported">Arka plan senkronizasyonu bu cihazın Health Connect modülünde desteklenmiyor. Kacl\'ı açtığında ön plan senkronizasyonu yine de çalışır.</string>
+    <string name="settings_health_background_denied">Arka plan senkronizasyonu, Kacl kapalıyken Health Connect\'i okuma izni gerektirir. Anahtara tekrar dokun ve izni ver.</string>
     <string name="settings_sync_section">Senkronizasyon</string>
-    <string name="settings_sync_blurb">İsteğe bağlı, kullanıcı barındırmalı senkronizasyon. Android ve PWA\'yı aynı WebDAV dosyasına yönlendir (ör. Nextcloud) veya bir senkronizasyon JSON\'u paylaş. Chompass bir senkronizasyon sunucusu çalıştırmaz. API anahtarları ve yemek fotoğrafları dahil edilmez.</string>
+    <string name="settings_sync_blurb">İsteğe bağlı, kullanıcı barındırmalı senkronizasyon. Android ve PWA\'yı aynı WebDAV dosyasına yönlendir (ör. Nextcloud) veya bir senkronizasyon JSON\'u paylaş. Kacl bir senkronizasyon sunucusu çalıştırmaz. API anahtarları ve yemek fotoğrafları dahil edilmez.</string>
     <string name="settings_webdav_url">WebDAV dosya URL\'si</string>
     <string name="settings_webdav_url_hint">https://uXXXXX.depolama-kutun.com/sync.json</string>
     <string name="settings_webdav_username">Kullanıcı adı</string>
@@ -1290,13 +1290,13 @@
     <string name="settings_health_unavailable_install">Health Connect kurulu değil. Play Store\'dan kur, ardından anahtara tekrar dokun.</string>
     <string name="settings_health_update_required_apk">Health Connect bir güncelleme gerektiriyor. Play Store\'dan güncelle, ardından anahtara tekrar dokun.</string>
     <!-- API 34+: framework / Mainline module - never tell users to install the old Play Store APK. -->
-    <string name="settings_health_unavailable_platform">Health Connect bu cihazdaki uygulamalar için kullanılamıyor. Android 14 ve sonrasında bir sistem modülüdür. Ayarlar Health Connect\'i gösteriyor ancak Chompass bağlanamıyorsa, ROM\'un Health Connect servisini sunmuyor olabilir (bazı Google\'sız yapılarda yaygındır). Chompass, Play Store veya sandboxed Play gerektirmez. Bunun yerine günlük ve vücut ölçümü dışa/içe aktarımını veya isteğe bağlı WebDAV\'ı kullan.</string>
+    <string name="settings_health_unavailable_platform">Health Connect bu cihazdaki uygulamalar için kullanılamıyor. Android 14 ve sonrasında bir sistem modülüdür. Ayarlar Health Connect\'i gösteriyor ancak Kacl bağlanamıyorsa, ROM\'un Health Connect servisini sunmuyor olabilir (bazı Google\'sız yapılarda yaygındır). Kacl, Play Store veya sandboxed Play gerektirmez. Bunun yerine günlük ve vücut ölçümü dışa/içe aktarımını veya isteğe bağlı WebDAV\'ı kullan.</string>
     <string name="settings_health_update_required">Health Connect bir sistem güncellemesi gerektiriyor. Bir Google Play sistem güncellemesi (veya ROM\'unun karşılığı) kur, ardından anahtara tekrar dokun. Android 14+ üzerinde ayrı bir Health Connect uygulaması kurman gerekmez.</string>
     <string name="settings_health_manage_failed">Bu cihazda Health Connect ayarları açılamadı.</string>
     <string name="settings_health_open_settings">Health Connect\'i Aç</string>
     <string name="settings_health_open_play_store">Play Store\'u Aç</string>
     <!-- Kept for older locale packs; prefer status-specific strings above. -->
-    <string name="settings_health_unavailable">Health Connect bu cihazda kullanılamıyor. Android 14 ve sonrasında sistemle birlikte gelir. ROM\'un sunmuyorsa dosya dışa/içe aktarımını kullan. Chompass, Android 14+ üzerinde asla Play Store Health Connect uygulamasını gerektirmez.</string>
+    <string name="settings_health_unavailable">Health Connect bu cihazda kullanılamıyor. Android 14 ve sonrasında sistemle birlikte gelir. ROM\'un sunmuyorsa dosya dışa/içe aktarımını kullan. Kacl, Android 14+ üzerinde asla Play Store Health Connect uygulamasını gerektirmez.</string>
 
     <!-- Settings sheets / pickers -->
     <string name="sheet_ai_provider">AI Sağlayıcısı</string>
@@ -1374,10 +1374,10 @@
     <string name="about_request_feature">Özellik İste</string>
     <string name="about_privacy">Gizlilik Politikası</string>
     <string name="about_donate">Bana bir yoğurt ısmarla</string>
-    <string name="about_made_by">fitguy tarafından Chompass</string>
+    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
     <string name="about_with_care">Apoorv Darshan\'ın Fud AI\'ı temel alınmıştır</string>
-    <string name="about_share_message">Yemeklerimi Chompass ile takip ediyorum; Fud AI\'ın reklamsız bir çatalı. Fotoğrafla, söyle veya yaz, AI kalorileri kaydetsin. Açık kaynak ve verilerin cihazında kalıyor.\n\nKaynak: https://codeberg.org/fitguy/chompass</string>
-    <string name="about_share_chooser">Chompass\'ı Paylaş</string>
+    <string name="about_share_message">Yemeklerimi Kacl ile takip ediyorum; Fud AI\'ın reklamsız bir çatalı. Fotoğrafla, söyle veya yaz, AI kalorileri kaydetsin. Açık kaynak ve verilerin cihazında kalıyor.\n\nKaynak: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_share_chooser">Kacl\'ı Paylaş</string>
 
     <!-- Notifications -->
     <string name="notif_channel_streak">Seri Hatırlatması</string>
@@ -1398,13 +1398,13 @@
     <string name="notif_summary_macros_net">P %1$d · net C %2$d · F %3$d</string>
     <string name="notif_summary_of_goal">%1$s / %2$s hedef</string>
 
-    <string name="widget_all_metrics_label">Chompass Bugün</string>
+    <string name="widget_all_metrics_label">Kacl Bugün</string>
     <string name="widget_all_metrics_description">Bugünün kalori, protein, karbonhidrat ve yağını tek widget\'ta gör.</string>
-    <string name="widget_water_label">Chompass Su</string>
+    <string name="widget_water_label">Kacl Su</string>
     <string name="widget_water_description">Bugünün su ilerlemesini bir bakışta gör.</string>
-    <string name="widget_water_disabled">Chompass\'ta Su Takibini Etkinleştir</string>
+    <string name="widget_water_disabled">Kacl\'ta Su Takibini Etkinleştir</string>
     <string name="widget_water_tracking">Su Takibi</string>
-    <string name="widget_water_enable_short">Chompass\'ta Etkinleştir</string>
+    <string name="widget_water_enable_short">Kacl\'ta Etkinleştir</string>
     <string name="widget_ml_left_format">%1$d ml kaldı</string>
     <string name="widget_fl_oz_left_format">%1$d fl oz kaldı</string>
     <string name="widget_unit_left_format">%1$s%2$s kaldı</string>
@@ -1464,7 +1464,7 @@
     <string name="onboarding_feature_widgets">Ana ekran widget\'ları</string>
     <string name="whats_new_v30_home">Ana ekran yeniden tasarlandı: hız göstergesi kalori göstergesi, dikey makro çubukları, dört besin kartı ve yüzen ekle düğmesi.</string>
     <string name="whats_new_v30_coach_voice">Yeni satır içi kaydediciyle Koç\'a sesle sor.</string>
-    <string name="whats_new_v30_share">Herhangi bir öğünü iPhone veya Android\'de doğrudan Chompass\'ta açılan bir bağlantı olarak paylaş.</string>
+    <string name="whats_new_v30_share">Herhangi bir öğünü iPhone veya Android\'de doğrudan Kacl\'ta açılan bir bağlantı olarak paylaş.</string>
     <string name="whats_new_v30_export">Yiyecek günlüğünü Ayarlar\'dan JSON, Markdown veya CSV olarak dışa aktar.</string>
     <string name="whats_new_v30_reprocess">Kaydedilmiş bir öğünü AI ile yeniden işle: adını, porsiyonunu veya notunu ayarla ve yeniden analiz et.</string>
     <string name="whats_new_v30_camera">Kamera + Kamera, iki çekimi de yan yana dikilmiş olarak tutar.</string>
@@ -1483,12 +1483,12 @@
     <string name="import_body_metrics_success">%1$d kilo, %2$d vücut yağı ve %3$d ölçüm kaydı içe aktarıldı.</string>
     <string name="import_body_metrics_success_composition">Ayrıca %1$d tartı ölçümü içe aktarıldı.</string>
     <string name="import_body_metrics_empty">Bu dosyada içe aktarılacak kilo veya vücut verisi yok.</string>
-    <string name="import_body_metrics_unsupported">Desteklenmeyen dosya. Desteklenenler: Chompass JSON/CSV, openScale CSV veya genel kilo CSV\'si.</string>
+    <string name="import_body_metrics_unsupported">Desteklenmeyen dosya. Desteklenenler: Kacl JSON/CSV, openScale CSV veya genel kilo CSV\'si.</string>
     <string name="import_body_metrics_malformed">Dosya okunamadı: %1$s</string>
     <string name="import_diary_title">Yiyecek Günlüğü JSON\'u İçe Aktar</string>
     <string name="import_diary_success_count">%1$d yiyecek kaydı içe aktarıldı.</string>
     <string name="import_diary_empty">Bu dosyada içe aktarılacak günlük kaydı yok.</string>
-    <string name="import_diary_unsupported">Desteklenmeyen günlük dosyası: %1$s. Fud AI, NoFUD veya Chompass\'tan JSON biçimi 1.0 veya 1.1 kullanın.</string>
+    <string name="import_diary_unsupported">Desteklenmeyen günlük dosyası: %1$s. Fud AI, NoFUD veya Kacl\'tan JSON biçimi 1.0 veya 1.1 kullanın.</string>
     <string name="import_diary_malformed">Geçersiz JSON: %1$s</string>
     <string name="import_diary_failed">İçe aktarma başarısız: %1$s</string>
     <string name="export_range">Aralık</string>
@@ -1792,7 +1792,7 @@
     <string name="settings_macro_auto_label_format">%1$s (otomatik)</string>
     <string name="vm_health_connect_needed">Health Connect Gerekli</string>
     <string name="vm_not_enough_energy">Yeterli Enerji Verisi Yok</string>
-    <string name="vm_adaptive_on_message">Uyarlanabilir Hedefler açık. Chompass, yeterli yiyecek ve kilo verisi olduktan sonra haftada bir kontrol edecek.</string>
+    <string name="vm_adaptive_on_message">Uyarlanabilir Hedefler açık. Kacl, yeterli yiyecek ve kilo verisi olduktan sonra haftada bir kontrol edecek.</string>
     <string name="vm_adaptive_updated">En son verilerinle %1$d %2$s olarak güncellendi.</string>
     <string name="vm_goals_updated">%1$d %2$s olarak güncellendi.</string>
     <string name="vm_goals_recalculated">Hedefler Yeniden Hesaplandı</string>
@@ -1873,16 +1873,16 @@
     <string name="notif_channel_body_fat">Vücut Yağı Kaydı Hatırlatması</string>
     <string name="notif_channel_body_fat_desc">Vücut yağı ölçümü kaydetmen için günlük hatırlatma.</string>
     <string name="notif_channel_updates">Uygulama Güncellemeleri</string>
-    <string name="notif_channel_updates_desc">Chompass\'ın yeni bir sürümü mevcut.</string>
+    <string name="notif_channel_updates_desc">Kacl\'ın yeni bir sürümü mevcut.</string>
     <string name="notif_channel_water">Su hatırlatması</string>
     <string name="notif_channel_water_desc">Su içip kaydetmen için günlük hatırlatma.</string>
     <string name="notif_water_title">Su içme zamanı</string>
-    <string name="notif_water_text">Biraz su iç ve Chompass\'ta kaydet.</string>
-    <string name="notif_water_text_qty">%1$s iç ve Chompass\'ta kaydet.</string>
+    <string name="notif_water_text">Biraz su iç ve Kacl\'ta kaydet.</string>
+    <string name="notif_water_text_qty">%1$s iç ve Kacl\'ta kaydet.</string>
     <string name="notif_water_text_next_qty">%1$s iç · sonraki ~%2$d dk</string>
     <string name="notif_update_title">Güncelleme mevcut</string>
-    <string name="notif_update_text">Chompass\'ın yeni bir sürümü hazır. Güncellemek için dokun.</string>
-    <string name="settings_calc_intro">Günlük kalori ve makro hedeflerin AI tarafından belirlenir. Yeniden Hesapla\'ya dokunduğunda veya Uyarlanabilir Hedefler açıkken yaklaşık haftada bir otomatik olarak Chompass; profilin, aşağıdaki referans denklemleri, yakın zamanda kaydettiğin yiyecekler ve kilo trendini AI sağlayıcına gönderir. Bu hakemli formüllerden başlar, ardından bakım ve hedeflerini tahmin etmek için bunları verilerine göre ayarlar.</string>
+    <string name="notif_update_text">Kacl\'ın yeni bir sürümü hazır. Güncellemek için dokun.</string>
+    <string name="settings_calc_intro">Günlük kalori ve makro hedeflerin AI tarafından belirlenir. Yeniden Hesapla\'ya dokunduğunda veya Uyarlanabilir Hedefler açıkken yaklaşık haftada bir otomatik olarak Kacl; profilin, aşağıdaki referans denklemleri, yakın zamanda kaydettiğin yiyecekler ve kilo trendini AI sağlayıcına gönderir. Bu hakemli formüllerden başlar, ardından bakım ve hedeflerini tahmin etmek için bunları verilerine göre ayarlar.</string>
     <string name="settings_calc_sec_bmr">Dinlenme metabolizması (BMR)</string>
     <string name="settings_calc_sec_tdee">Günlük enerji harcaması (TDEE)</string>
     <string name="settings_calc_mifflin_name">Mifflin-St Jeor denklemi</string>
@@ -1911,7 +1911,7 @@
     <string name="settings_calc_forecast_used">İlerleme grafikleri ve hedef süresi, son yiyecek kayıtlarını ve tartımlarını kullanır (90 güne kadar). Penceredeki günlerin yarısından azında kayıt yaptığında, alım takvim günlerine göre ortalanır, böylece ara sıra büyük kayıt günleri tahmini şişirmez. Aksi halde alım yalnızca kayıtlı günlere göre ortalanır. Gözlemlenen kilo trendi, tartı girişlerinde sağlam medyan eğim (Theil–Sen) uyumu kullanır.</string>
     <string name="settings_calc_forecast_formula">tahmini kg/hafta = (ort. günlük kalori − TDEE) × 7 ÷ 7,700\ngözlemlenen kg/hafta = Theil–Sen eğimi × 7\nseyrek kayıt: kayıtlı günler pencerenin &lt; 50%%\'si olduğunda ort. alım ÷ takvim günleri</string>
     <string name="settings_calc_adaptive_name">Uyarlanabilir Hedefler (haftalık)</string>
-    <string name="settings_calc_adaptive_used">Etkinken Chompass, gözlemlenen kilo trendini seçtiğin haftalık tempoyla karşılaştırır ve kalorileri günde en fazla ±150 kcal ayarlar (minimum 25 kcal değişim). Güvenlik tabanı: maks(BMR, 1,200 kcal). Güvenlik tavanı: ölçülen veya formül bakımının 125%%\'i. En az 4 kayıtlı yiyecek günü ve 3 tartım veya Health Connect enerji verisi gerektirir.</string>
+    <string name="settings_calc_adaptive_used">Etkinken Kacl, gözlemlenen kilo trendini seçtiğin haftalık tempoyla karşılaştırır ve kalorileri günde en fazla ±150 kcal ayarlar (minimum 25 kcal değişim). Güvenlik tabanı: maks(BMR, 1,200 kcal). Güvenlik tavanı: ölçülen veya formül bakımının 125%%\'i. En az 4 kayıtlı yiyecek günü ve 3 tartım veya Health Connect enerji verisi gerektirir.</string>
     <string name="settings_calc_adaptive_formula">ayar = (hedef haftalık değişim − gözlemlenen haftalık değişim) × 7,700 ÷ 7\ngünde ±150 kcal ile sınırlı</string>
     <string name="settings_calc_sec_body">Vücut kompozisyonu tahminleri</string>
     <string name="settings_calc_body_name">Mezura türevli ölçümler</string>
@@ -1921,20 +1921,20 @@
     <string name="settings_calc_rfm_used">Bel ve boy kaydedildiğinde gösterilir. Vücut yağını, Vücut yağım olarak kullan onaylamadan yazmaz. Diğer cinsiyet, Navy gibi erkek katsayısını kullanır.</string>
     <string name="settings_calc_rfm_formula" formatted="false">%BF = 64 − 20 × (boy ÷ bel) + 12 × sex\nsex = 0 erkek, 1 kadın. 2–65% dışında reddedilir.</string>
     <string name="settings_not_medical_title">Tıbbi tavsiye değil</string>
-    <string name="settings_not_medical_body">Chompass bir tahmin aracıdır, klinik bir alet değildir. Formül tahminleri hatalı olabilir (BMR için genellikle yaklaşık ±10%). Önemli diyet değişikliklerinden önce, özellikle tıbbi bir durumun varsa, hamileysen veya emziriyorsan, 18 yaşından küçüksen veya yeme bozukluğu yönetiyorsan kayıtlı bir diyetisyene, hekime veya spor hekimliği uzmanına danış.</string>
+    <string name="settings_not_medical_body">Kacl bir tahmin aracıdır, klinik bir alet değildir. Formül tahminleri hatalı olabilir (BMR için genellikle yaklaşık ±10%). Önemli diyet değişikliklerinden önce, özellikle tıbbi bir durumun varsa, hamileysen veya emziriyorsan, 18 yaşından küçüksen veya yeme bozukluğu yönetiyorsan kayıtlı bir diyetisyene, hekime veya spor hekimliği uzmanına danış.</string>
     <string name="settings_safety_medical">Güvenlik ve Tıp</string>
     <string name="settings_safety_summary">Büyük diyet değişikliklerinden önce bunu oku</string>
     <string name="settings_safety_open">Görüntüle</string>
     <string name="settings_safety_hide">Gizle</string>
     <string name="settings_safety_title">Güvenlik</string>
-    <string name="settings_safety_body">Chompass yiyecek ve kilonu takip etmene yardımcı olur, ancak tıbbi bir cihaz değildir ve doktor, terapist veya diyetisyen bakımının yerini tutmaz.</string>
+    <string name="settings_safety_body">Kacl yiyecek ve kilonu takip etmene yardımcı olur, ancak tıbbi bir cihaz değildir ve doktor, terapist veya diyetisyen bakımının yerini tutmaz.</string>
     <string name="settings_safety_consult">Büyük diyet veya vücut kompozisyonu değişiklikleri planlıyorsan, planın sağlık geçmişine uysun diye önce bir doktor veya diyetisyenle konuş.</string>
     <string name="settings_safety_ed">Güncel veya geçmiş bir yeme bozukluğun varsa ya da takip, yiyecek veya beden imajı çevresinde kaygıyı artırmaya başladıysa, uygulama kullanımına ara ver ve bakım ekibinle konuş.</string>
     <string name="settings_safety_low_bf">Düşük vücut yağı uyarısı: uzun süreler çok zayıf kalmak risk taşıyabilir. Kadınlarda çok düşük vücut yağı hormonal ve adet sağlığını etkileyebilir. Erkeklerde hormonları, ruh halini, toparlanmayı ve performansı etkileyebilir.</string>
     <string name="settings_safety_escalate">Yorgunluk, baş dönmesi, uyku bozukluğu, ruh hali değişiklikleri, adet değişiklikleri veya azalmış libido fark edersen derhal tıbbi tavsiye al.</string>
     <string name="settings_safety_water">Hidrasyon hedefleri ve içme hatırlatmaları tahmindir, tıbbi tavsiye değildir. Asla susuzluğun veya doktorunun yönlendirmesinin yerini tutmaz. Uygulama hatırlatmasa bile yeterince iç.</string>
     <string name="onboarding_safety_title">Güvenlik bildirimi</string>
-    <string name="onboarding_safety_body">Chompass bir takip yardımcısıdır, klinik bir araç değildir. Yeme bozukluğu geçmişin varsa veya takip, yiyecek veya beden imajı çevresinde stresi artırıyorsa, devam etmeden önce dur ve bir doktor veya terapistle konuş.</string>
+    <string name="onboarding_safety_body">Kacl bir takip yardımcısıdır, klinik bir araç değildir. Yeme bozukluğu geçmişin varsa veya takip, yiyecek veya beden imajı çevresinde stresi artırıyorsa, devam etmeden önce dur ve bir doktor veya terapistle konuş.</string>
     <string name="onboarding_safety_low_bf">Düşük vücut yağı uyarısı: çok uzun süre çok zayıf kalmak, kadınlarda ve erkeklerde hormonları, toparlanmayı ve genel sağlığı etkileyebilir.</string>
     <string name="onboarding_safety_not_medical">Bu tıbbi tavsiye değildir. Formül tahminleri hatalı olabilir. Önemli diyet değişikliklerinden önce, özellikle tıbbi bir durumun varsa, hamileysen veya emziriyorsan ya da 18 yaşından küçüksen kayıtlı bir diyetisyene, hekime veya spor hekimliği uzmanına danış.</string>
     <string name="onboarding_safety_water">Hidrasyon hedefleri ve içme hatırlatmaları kaba tahminlerdir, tıbbi tavsiye değildir. Susuzluk herhangi bir uygulamadan daha iyi bir rehberdir ve doktorun senin için neyin doğru olduğunu bilir.</string>
@@ -1959,8 +1959,8 @@
     <string name="export_range_month">Bu ay</string>
     <string name="export_range_all">Tüm zamanlar</string>
     <string name="export_range_custom">Özel</string>
-    <string name="vm_health_connect_needed_msg">Chompass\'ın Health Connect\'te Aktif ve Toplam Kalorilerini okumasına izin ver, ardından Enerji Yakımını tekrar aç.</string>
-    <string name="vm_not_enough_energy_msg">Chompass, ölçülen yakımını kullanabilmesi için Health Connect\'ten en az 3 günlük yakın tarihli enerji verisi gerektirir.</string>
+    <string name="vm_health_connect_needed_msg">Kacl\'ın Health Connect\'te Aktif ve Toplam Kalorilerini okumasına izin ver, ardından Enerji Yakımını tekrar aç.</string>
+    <string name="vm_not_enough_energy_msg">Kacl, ölçülen yakımını kullanabilmesi için Health Connect\'ten en az 3 günlük yakın tarihli enerji verisi gerektirir.</string>
     <string name="nutrient_short_calories">Kal</string>
     <string name="nutrient_short_added_sugar">İl. Şeker</string>
     <string name="nutrient_short_cholesterol">Kolest.</string>
@@ -2007,7 +2007,7 @@
     <string name="settings_fasting_goal_wheel_help">Popüler bir protokol seçin veya kendi oruç ve yemek pencerelerinizi ayarlayın. 0 = hedef yok.</string>
     <string name="settings_fasting_section_notification">Bildirim</string>
     <string name="settings_fasting_notification">Hedefe ulaşıldı</string>
-    <string name="fasting_local_only_note">Oruç zamanlayıcısı bu cihazda kalır — asla senkronize edilmez, dışa aktarılmaz veya paylaşılan öğünlere dahil edilmez. Chompass\'ın bu konuda yayınladığı tek şey hedef bildirimidir.</string>
+    <string name="fasting_local_only_note">Oruç zamanlayıcısı bu cihazda kalır — asla senkronize edilmez, dışa aktarılmaz veya paylaşılan öğünlere dahil edilmez. Kacl\'ın bu konuda yayınladığı tek şey hedef bildirimidir.</string>
     <string name="shortcut_fasting_short">Oruç</string>
     <string name="shortcut_fasting_long">Orucu başlat veya durdur</string>
     <string name="fasting_goal_unit_h">sa</string>
@@ -2900,7 +2900,7 @@ makrolar yeni kalori toplamına göre yeniden dengelenir</string>
     <string name="export_settings_success">Ayarlar dışa aktarıldı.</string>
     <string name="export_settings_failed">Ayarlar dışa aktarılamadı: %1$s</string>
     <string name="progress_sync_scale_metrics">Tartıdan senkronize et</string>
-    <string name="progress_sync_scale_rationale">Chompass\'un tartınızla konuşması için yakındaki cihazlar izni gerekiyor.</string>
+    <string name="progress_sync_scale_rationale">Kacl\'un tartınızla konuşması için yakındaki cihazlar izni gerekiyor.</string>
     <string name="progress_sync_scale_grant">İzin ver</string>
     <string name="progress_sync_scale_scanning">Tartınız aranıyor… üstüne çıkın</string>
     <string name="progress_sync_scale_reading">%1$s cihazından okunuyor…</string>

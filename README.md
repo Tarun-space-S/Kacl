@@ -35,8 +35,6 @@ progress charts, water/caffeine/fasting trackers, diary export and optional WebD
 Updates install over the previous version as long as releases are signed with the same key
 (see [Releasing](#releasing)).
 
-> The app still shows the name **Chompass** inside Android; renaming the app itself is on the to-do list.
-
 ## First-time setup
 
 1. **Profile**: finish onboarding (height, weight, age, activity level).

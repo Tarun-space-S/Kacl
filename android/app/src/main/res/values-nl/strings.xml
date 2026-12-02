@@ -1,9 +1,9 @@
 <resources>
 
     <!-- Widgets -->
-    <string name="widget_calorie_label">Chompass Calorieën</string>
+    <string name="widget_calorie_label">Kacl Calorieën</string>
     <string name="widget_calorie_description">Bekijk in één oogopslag de calorieën en macro\'s van vandaag.</string>
-    <string name="widget_protein_label">Chompass Eiwit</string>
+    <string name="widget_protein_label">Kacl Eiwit</string>
     <string name="widget_protein_description">Bekijk in één oogopslag je eiwitvoortgang van vandaag.</string>
     <string name="widget_today">Vandaag</string>
     <string name="widget_protein">Eiwit</string>
@@ -137,7 +137,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_back">Terug</string>
-    <string name="onboarding_logo_description">Chompass-logo</string>
+    <string name="onboarding_logo_description">Kacl-logo</string>
     <string name="onboarding_welcome_line1">Houd maaltijden bij,</string>
     <string name="onboarding_welcome_line2">Blijf in balans</string>
     <string name="onboarding_welcome_subtitle">Log maaltijden met foto\'s, spraak of tekst.\nJouw voeding, in één oogopslag.</string>
@@ -491,7 +491,7 @@
     <string name="settings_week_saturday">Zaterdag</string>
     <string name="settings_notifications">Meldingen</string>
     <string name="settings_battery_opt">Batterijoptimalisatie</string>
-    <string name="settings_battery_opt_value">Chompass op witte lijst</string>
+    <string name="settings_battery_opt_value">Kacl op witte lijst</string>
 
     <string name="settings_ai_model_unset">(stel hieronder een in)</string>
     <string name="settings_api_key">API-sleutel</string>
@@ -532,12 +532,12 @@
     <string name="settings_invalid_goal_gain">Een doel om aan te komen vereist een streefgewicht boven je huidige gewicht.</string>
     <string name="settings_permission_title">Permissie nodig</string>
 
-    <string name="settings_notifications_denied">Meldingenpermissie geweigerd. Schakel deze in via Systeeminstellingen → Apps → Chompass → Meldingen om herinneringen te ontvangen.</string>
+    <string name="settings_notifications_denied">Meldingenpermissie geweigerd. Schakel deze in via Systeeminstellingen → Apps → Kacl → Meldingen om herinneringen te ontvangen.</string>
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Tijd om te wegen</string>
     <string name="notif_weight_log_text">Log je gewicht van vandaag om je voortgangsgrafiek nauwkeurig te houden.</string>
-    <string name="settings_health_unavailable">Health Connect is niet beschikbaar op dit apparaat. Vanaf Android 14 zit het in het systeem. Gebruik bestandsexport/-import als je ROM het niet blootstelt. Chompass vereist op Android 14+ geen Health Connect-app uit de Play Store.</string>
+    <string name="settings_health_unavailable">Health Connect is niet beschikbaar op dit apparaat. Vanaf Android 14 zit het in het systeem. Gebruik bestandsexport/-import als je ROM het niet blootstelt. Kacl vereist op Android 14+ geen Health Connect-app uit de Play Store.</string>
 
     <!-- Settings sheets / pickers -->
     <string name="sheet_ai_provider">AI-provider</string>
@@ -578,10 +578,10 @@
     <string name="about_report_issue">Probleem melden</string>
     <string name="about_request_feature">Functie aanvragen</string>
     <string name="about_privacy">Privacybeleid</string>
-    <string name="about_made_by">Chompass door fitguy</string>
+    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
     <string name="about_with_care">Gebaseerd op Fud AI door Apoorv Darshan</string>
-    <string name="about_share_message">Ik houd mijn maaltijden bij met Chompass, een advertentievrije fork van Fud AI. Maak een foto, spreek het in of typ het, en de AI logt de calorieën. Open source, en je gegevens blijven op je apparaat.\n\nBron: https://codeberg.org/fitguy/chompass</string>
-    <string name="about_share_chooser">Chompass delen</string>
+    <string name="about_share_message">Ik houd mijn maaltijden bij met Kacl, een advertentievrije fork van Fud AI. Maak een foto, spreek het in of typ het, en de AI logt de calorieën. Open source, en je gegevens blijven op je apparaat.\n\nBron: https://codeberg.org/fitguy/chompass</string>
+    <string name="about_share_chooser">Kacl delen</string>
 
     <!-- Notifications -->
     <string name="notif_channel_streak">Streak-herinnering</string>
@@ -642,11 +642,11 @@
     <string name="queue_last_attempt">Laatst geprobeerd: %1$s · %2$s</string>
     <string name="queue_run_with_direct_note">„%1$s“ werd rechtstreeks gebruikt — het reserveprofiel werd overgeslagen.</string>
     <string name="queue_run_refused_busy">Er wordt al een andere analyse uitgevoerd. Wacht tot die klaar is en voer de invoer opnieuw uit.</string>
-    <string name="widget_all_metrics_label">Chompass Vandaag</string>
+    <string name="widget_all_metrics_label">Kacl Vandaag</string>
     <string name="widget_all_metrics_description">Bekijk de calorieën, eiwitten, koolhydraten en vetten van vandaag in één widget.</string>
     <string name="settings_needs_health_connect">Vereist Health Connect</string>
-    <string name="settings_energy_goals_info">Indien ingeschakeld gebruikt Chompass je gemeten verbrande calorieën uit Health Connect, een 14-daags gemiddelde van actieve + basale energie, als onderhoudsanker (TDEE) bij het berekenen van doelen, in plaats van de formuleschatting. Er wordt geen AI gebruikt om je verbruik te lezen. Vereist Health Connect. Werkt met de knop Opnieuw berekenen en met adaptieve doelen.</string>
-    <string name="settings_adaptive_goals_info">Ongeveer één keer per week, wanneer je de app opent, voert Chompass automatisch de volledige doelberekening opnieuw uit, dezelfde als de knop Opnieuw berekenen, op basis van je profiel, recent gelogde voeding en je gewichtstrend. Als energieverbruik aanstaat, wordt je gemeten verbruik gebruikt als onderhoudsanker. Als de AI niet beschikbaar is, wordt de run stilletjes overgeslagen. Bij uitschakelen worden de doelen hersteld van vóór de eerste wijziging door deze functie. Dit is geen medisch advies.</string>
+    <string name="settings_energy_goals_info">Indien ingeschakeld gebruikt Kacl je gemeten verbrande calorieën uit Health Connect, een 14-daags gemiddelde van actieve + basale energie, als onderhoudsanker (TDEE) bij het berekenen van doelen, in plaats van de formuleschatting. Er wordt geen AI gebruikt om je verbruik te lezen. Vereist Health Connect. Werkt met de knop Opnieuw berekenen en met adaptieve doelen.</string>
+    <string name="settings_adaptive_goals_info">Ongeveer één keer per week, wanneer je de app opent, voert Kacl automatisch de volledige doelberekening opnieuw uit, dezelfde als de knop Opnieuw berekenen, op basis van je profiel, recent gelogde voeding en je gewichtstrend. Als energieverbruik aanstaat, wordt je gemeten verbruik gebruikt als onderhoudsanker. Als de AI niet beschikbaar is, wordt de run stilletjes overgeslagen. Bij uitschakelen worden de doelen hersteld van vóór de eerste wijziging door deze functie. Dit is geen medisch advies.</string>
     <string name="onboarding_plan_adaptive_note">Je plan past zich wekelijks aan op basis van je logs. Zet adaptieve doelen uit in Instellingen om het vast te houden.</string>
     <string name="onboarding_feature_snap">Maak een foto. De AI logt het.</string>
     <string name="onboarding_feature_coach">Coach die je gegevens kent</string>
@@ -655,7 +655,7 @@
     <string name="whats_new_v30_workouts">Het Workouts-tabblad is verwijderd.</string>
     <string name="whats_new_v30_home">Home vernieuwd: snelheidsmeter voor calorieën, verticale macrobalken, vier voedingskaarten en een zwevende toevoegknop.</string>
     <string name="whats_new_v30_coach_voice">Stel de Coach een vraag met je stem via de nieuwe ingebouwde recorder.</string>
-    <string name="whats_new_v30_share">Deel elke maaltijd als een link die direct in Chompass opent, op iPhone of Android.</string>
+    <string name="whats_new_v30_share">Deel elke maaltijd als een link die direct in Kacl opent, op iPhone of Android.</string>
     <string name="whats_new_v30_export">Exporteer je eetdagboek als JSON, Markdown of CSV via Instellingen.</string>
     <string name="whats_new_v30_reprocess">Verwerk een gelogde maaltijd opnieuw met AI: pas naam, portie of notitie aan en analyseer opnieuw.</string>
     <string name="whats_new_v30_camera">Camera + Camera bewaart beide foto\'s, zij aan zij samengevoegd.</string>
@@ -756,7 +756,7 @@
     <string name="protein_target_mode_grams">Gram per dag</string>
     <string name="protein_target_mode_label">Eiwitdoel</string>
     <string name="settings_gemini_google_search_footer">Indien ingeschakeld kan Gemini op het web zoeken wanneer dat helpt bij een prompt. Zoekopdrachten gaan naar Google. Google factureert dit aan je Gemini API-project. Bij Gemini 3-modellen telt elke uitgevoerde zoekopdracht mee voor gebruik; bij Gemini 2.5 en ouder wordt per prompt met zoeken gefactureerd.</string>
-    <string name="settings_health_unavailable_platform">Health Connect is niet beschikbaar voor apps op dit apparaat. Vanaf Android 14 is het een systeemmodule. Als Instellingen Health Connect toont maar Chompass geen verbinding kan maken, stelt je ROM de Health Connect-service mogelijk niet bloot (gebruikelijk bij sommige de-Googled builds). Chompass vereist geen Play Store of sandboxed Play. Gebruik in plaats daarvan dagboek- en lichaamsgegevens-export/-import, of optioneel WebDAV.</string>
+    <string name="settings_health_unavailable_platform">Health Connect is niet beschikbaar voor apps op dit apparaat. Vanaf Android 14 is het een systeemmodule. Als Instellingen Health Connect toont maar Kacl geen verbinding kan maken, stelt je ROM de Health Connect-service mogelijk niet bloot (gebruikelijk bij sommige de-Googled builds). Kacl vereist geen Play Store of sandboxed Play. Gebruik in plaats daarvan dagboek- en lichaamsgegevens-export/-import, of optioneel WebDAV.</string>
     <string name="settings_meal_constituents_footer_on_device">Niet beschikbaar voor on-device Gemma: ingrediëntenopsplitsing vereist een sterker model. Schakel over naar een cloudprovider om dit in te schakelen.</string>
     <string name="settings_offline_index_section">Offline productgegevens</string>
     <string name="settings_offline_pack_usda_name">USDA-merkproducten (GTIN)</string>
@@ -1165,13 +1165,13 @@
     <string name="import_body_metrics_success">%1$d gewichts-, %2$d vet- en %3$d meetitems geïmporteerd.</string>
     <string name="import_body_metrics_success_composition">Ook %1$d waalmetingen geïmporteerd.</string>
     <string name="import_body_metrics_title">Gewicht en lichaamsgegevens importeren</string>
-    <string name="import_body_metrics_unsupported">Niet-ondersteund bestand. Ondersteund: Chompass JSON/CSV, openScale CSV of een algemene gewichts-CSV.</string>
+    <string name="import_body_metrics_unsupported">Niet-ondersteund bestand. Ondersteund: Kacl JSON/CSV, openScale CSV of een algemene gewichts-CSV.</string>
     <string name="import_diary_empty">Dit bestand bevat geen dagboekitems om te importeren.</string>
     <string name="import_diary_failed">Importeren mislukt: %1$s</string>
     <string name="import_diary_malformed">Ongeldige JSON: %1$s</string>
     <string name="import_diary_success_count">%1$d voedingsitems geïmporteerd.</string>
     <string name="import_diary_title">Voedingsdagboek importeren (JSON)</string>
-    <string name="import_diary_unsupported">Niet-ondersteund dagboekbestand: %1$s. Gebruik JSON-versie 1.0 of 1.1 van Fud AI, NoFUD of Chompass.</string>
+    <string name="import_diary_unsupported">Niet-ondersteund dagboekbestand: %1$s. Gebruik JSON-versie 1.0 of 1.1 van Fud AI, NoFUD of Kacl.</string>
     <string name="import_note">Wordt aan je logboek toegevoegd met de exacte voedingswaarden van de afzender. Geen foto inbegrepen.</string>
     <string name="import_sync_failed">Sync-import mislukt: %1$s</string>
     <string name="import_sync_success">Sync-document geïmporteerd.</string>
@@ -1222,18 +1222,18 @@
     <string name="notif_channel_body_fat">Herinnering lichaamsvet</string>
     <string name="notif_channel_body_fat_desc">Dagelijkse herinnering om een lichaamsvetmeting te loggen.</string>
     <string name="notif_channel_updates">App-updates</string>
-    <string name="notif_channel_updates_desc">Er is een nieuwe versie van Chompass beschikbaar.</string>
+    <string name="notif_channel_updates_desc">Er is een nieuwe versie van Kacl beschikbaar.</string>
     <string name="notif_channel_water">Waterherinnering</string>
     <string name="notif_channel_water_desc">Dagelijkse herinnering om water te drinken en te loggen.</string>
     <string name="notif_channel_weight_log">Gewichtslog-herinnering</string>
     <string name="notif_channel_weight_log_desc">Dagelijkse herinnering om te wegen en je gewicht te loggen.</string>
     <string name="notif_goal_weight_text">Je hebt je streefgewicht bereikt.</string>
     <string name="notif_goal_weight_title">Doel bereikt 🎉</string>
-    <string name="notif_update_text">Een nieuwe versie van Chompass is klaar. Tik om bij te werken.</string>
+    <string name="notif_update_text">Een nieuwe versie van Kacl is klaar. Tik om bij te werken.</string>
     <string name="notif_update_title">Update beschikbaar</string>
-    <string name="notif_water_text">Drink wat water en log het in Chompass.</string>
+    <string name="notif_water_text">Drink wat water en log het in Kacl.</string>
     <string name="notif_water_text_next_qty">Drink %1$s · volgende over ~%2$d min</string>
-    <string name="notif_water_text_qty">Drink %1$s en log het in Chompass.</string>
+    <string name="notif_water_text_qty">Drink %1$s en log het in Kacl.</string>
     <string name="notif_water_title">Tijd om te hydrateren</string>
     <string name="nutrient_cholesterol_format">Cholesterol: %1$smg</string>
     <string name="nutrient_fiber_format">Vezels: %1$sg</string>
@@ -1322,7 +1322,7 @@
     <string name="onboarding_privacy_ondevice_body">Voedselanalyse, «Wat als?» en doelschattingen draaien op deze telefoon; niets verlaat hem. Coach is nog niet beschikbaar on-device. De modeldownload komt van Hugging Face.</string>
     <string name="onboarding_privacy_ondevice_title">On-device Gemma 4 (volledig privé)</string>
     <string name="onboarding_privacy_title">Privacy en je AI-provider</string>
-    <string name="onboarding_safety_body">Chompass is een trackinghulp, geen klinisch hulpmiddel. Heb je een voorgeschiedenis van eetstoornissen, of vergroot tracken de stress rond eten of lichaamsbeeld, neem dan een pauze en praat met een arts of therapeut voordat je doorgaat.</string>
+    <string name="onboarding_safety_body">Kacl is een trackinghulp, geen klinisch hulpmiddel. Heb je een voorgeschiedenis van eetstoornissen, of vergroot tracken de stress rond eten of lichaamsbeeld, neem dan een pauze en praat met een arts of therapeut voordat je doorgaat.</string>
     <string name="onboarding_safety_low_bf">Let op bij laag lichaamsvet: te lang te mager blijven kan hormonen, herstel en de algehele gezondheid beïnvloeden, zowel bij vrouwen als mannen.</string>
     <string name="onboarding_safety_not_medical">Dit is geen medisch advies. Formuleschattingen kunnen afwijken. Raadpleeg een diëtist, arts of sportgeneeskundige vóór ingrijpende dieetwijzigingen, vooral bij een medische aandoening, zwangerschap, borstvoeding of leeftijd onder 18.</string>
     <string name="onboarding_safety_settings_hint">Je kunt de volledige veiligheids- en medische richtlijnen bekijken in Instellingen.</string>
@@ -1432,7 +1432,7 @@
     <string name="settings_breakfast_starts">Ontbijt start</string>
     <string name="settings_calc_adaptive_formula">aanpassing = (doelwekelijksverandering − waargenomen wekelijksverandering) × 7700 ÷ 7\nbegrensd op ±150 kcal/dag</string>
     <string name="settings_calc_adaptive_name">Adaptieve doelen (wekelijks)</string>
-    <string name="settings_calc_adaptive_used">Wanneer ingeschakeld vergelijkt Chompass je waargenomen gewichtstrend met het gekozen wekelijkse tempo en past calorieën aan tot ±150 kcal/dag (minimaal 25 kcal). Veiligheidsvloer: max(BMR, 1200 kcal). Veiligheidsplafond: 125%% van gemeten of formule-onderhoud. Vereist minimaal 4 gelogde voedingsdagen en 3 weegmomenten, of energiegegevens van Health Connect.</string>
+    <string name="settings_calc_adaptive_used">Wanneer ingeschakeld vergelijkt Kacl je waargenomen gewichtstrend met het gekozen wekelijkse tempo en past calorieën aan tot ±150 kcal/dag (minimaal 25 kcal). Veiligheidsvloer: max(BMR, 1200 kcal). Veiligheidsplafond: 125%% van gemeten of formule-onderhoud. Vereist minimaal 4 gelogde voedingsdagen en 3 weegmomenten, of energiegegevens van Health Connect.</string>
     <string name="settings_calc_body_formula">Taille/heup = taille ÷ heupen\nTaille/lengte = taille ÷ lengte\nUS Navy %BF: seksespecifieke logvergelijkingen (nek, taille, heupen, lengte)</string>
     <string name="settings_calc_rfm_name">RFM lichaamsvet %</string>
     <string name="settings_calc_rfm_used">Getoond uit taille en lengte als die zijn gelogd. Schrijft lichaamsvet pas na bevestiging van Gebruik als mijn lichaamsvet. Geslacht overig gebruikt de mannelijke coëfficiënt, zoals Navy.</string>
@@ -1446,7 +1446,7 @@
     <string name="settings_calc_home_gauge_formula">geschat actief = TDEE − BMR\nsedentair budget = caloriedoel − geschat actief\ndoel met activiteit = sedentair budget + (gemeten of geschat actief)\nVolledig meetellen, standaard uit, slaat die splitsing over en telt de gemeten verbranding van vandaag op bij het volledige caloriedoel. Zonder meting blijft het doel volledig.</string>
     <string name="settings_calc_home_gauge_name">Actief verbruik op de home-ring</string>
     <string name="settings_calc_home_gauge_used">Home-weergave laat je actief verbruik aan je doel toevoegen, netto-inname volgen of een verbruikstip tonen. Je activiteitsniveauschatting is TDEE min BMR (het PAL-multiplierdeel). «Activiteit toevoegen» en «Dubbel» gebruiken die schatting wanneer Health Connect uit staat; «Netto» vereist gemeten Health Connect-verbruik. «Activiteit toevoegen» splitst je opgeslagen doel in een sedentaire basis plus de actieve laag van vandaag, zodat activiteit niet dubbel telt. Stel met «Activiteit toevoegen» het activiteitsniveau in als dagelijks leven zonder trainingen; gemeten of geschatte activiteit dekt trainingen, zodat ze niet bovenop een hoge PAL komen.</string>
-    <string name="settings_calc_intro">Je dagelijkse calorie- en macrodoelen worden door AI ingesteld. Wanneer je op «Doelen herberekenen» tikt, of automatisch ongeveer één keer per week als adaptieve doelen aan staan, stuurt Chompass je profiel, de referentieformules hieronder, je recent gelogde voedsel en je gewichtstrend naar je AI-provider. Het start vanuit deze peer-reviewed formules en past ze dan aan je gegevens aan om je onderhoud en doelen te schatten.</string>
+    <string name="settings_calc_intro">Je dagelijkse calorie- en macrodoelen worden door AI ingesteld. Wanneer je op «Doelen herberekenen» tikt, of automatisch ongeveer één keer per week als adaptieve doelen aan staan, stuurt Kacl je profiel, de referentieformules hieronder, je recent gelogde voedsel en je gewichtstrend naar je AI-provider. Het start vanuit deze peer-reviewed formules en past ze dan aan je gegevens aan om je onderhoud en doelen te schatten.</string>
     <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × LBM(kg)\nLBM = gewicht × (1 − %lichaamsvet)</string>
     <string name="settings_calc_katch_name">Katch-McArdle-vergelijking</string>
     <string name="settings_calc_katch_used">Automatisch gebruikt wanneer je een lichaamsvet-% hebt ingevoerd. Nauwkeuriger voor slanke en sportieve gebruikers omdat het BMR afleidt uit vetvrije massa in plaats van totaal gewicht. Metingen ouder dan 90 dagen vallen terug op Mifflin-St Jeor. Een recente meting van vetvrije massa van de weegschaal bepaalt de BMR op dezelfde manier en gaat voor op lichaamsvet.</string>
@@ -1517,10 +1517,10 @@
     <string name="settings_group_data_summary">Exporteren, importeren, synchronisatie, gevarenzone</string>
     <string name="settings_group_food">Voedsel en invoer</string>
     <string name="settings_group_food_summary">Loggen, portiegroottes, foto-analyse</string>
-    <string name="settings_health_background_denied">Achtergrondsynchronisatie heeft toestemming nodig om Health Connect te lezen terwijl Chompass gesloten is. Tik nogmaals op de schakelaar en verleen deze.</string>
+    <string name="settings_health_background_denied">Achtergrondsynchronisatie heeft toestemming nodig om Health Connect te lezen terwijl Kacl gesloten is. Tik nogmaals op de schakelaar en verleen deze.</string>
     <string name="settings_health_background_sync">Achtergrondsynchronisatie</string>
-    <string name="settings_health_background_sync_desc">Controleert Health Connect om de paar uur op nieuwe gegevens, zelfs wanneer Chompass gesloten is. Standaard uit. Vereist achtergrondleesmachtiging wanneer je Health Connect-module dit ondersteunt.</string>
-    <string name="settings_health_background_sync_unsupported">Achtergrondsynchronisatie wordt niet ondersteund door de Health Connect-module van dit apparaat. Voorgrondsynchronisatie werkt nog wel wanneer je Chompass opent.</string>
+    <string name="settings_health_background_sync_desc">Controleert Health Connect om de paar uur op nieuwe gegevens, zelfs wanneer Kacl gesloten is. Standaard uit. Vereist achtergrondleesmachtiging wanneer je Health Connect-module dit ondersteunt.</string>
+    <string name="settings_health_background_sync_unsupported">Achtergrondsynchronisatie wordt niet ondersteund door de Health Connect-module van dit apparaat. Voorgrondsynchronisatie werkt nog wel wanneer je Kacl opent.</string>
     <string name="settings_health_companions">Synchroniseert met alles dat Health Connect spreekt: Gadgetbridge (Huawei, Honor, Amazfit, Mi Band en andere wearables), openScale (Bluetooth-weegschalen), Samsung Health, Fitbit en meer. Gewicht en lichaamsvet stromen automatisch binnen; maaltijden en water die je logt stromen uit, en maaltijden uit andere apps stromen binnen. Slaap, rusthartslag en hydratatie verschijnen op het tabblad Voortgang.</string>
     <string name="settings_health_connect">Health Connect</string>
     <string name="settings_health_denied">Health Connect vereist Gewicht, Lichaamsvet, Actieve calorieën, Totale calorieën en toestemming om Voeding en Water te schrijven. Tik nogmaals op de schakelaar en verleen alle gevraagde machtigingen om te synchroniseren en energiedoelen te schatten.</string>
@@ -1555,7 +1555,7 @@
     <string name="settings_meal_times_help">Elke maaltijd duurt tot de volgende begint. Het late tussendoortje duurt \'s nachts door tot het ontbijt begint. Je kunt de maaltijd vóór het loggen nog handmatig wijzigen.</string>
     <string name="settings_needs_water_tracking">Vereist watertracking</string>
     <string name="settings_not_medical_advice">Geen medisch advies</string>
-    <string name="settings_not_medical_body">Chompass is een schattingsinstrument, geen klinisch instrument. Formuleschattingen kunnen afwijken (vaak rond ±10% voor BMR). Raadpleeg een diëtist, arts of sportgeneeskundige vóór ingrijpende dieetwijzigingen, vooral bij een medische aandoening, zwangerschap, borstvoeding, leeftijd onder 18 of een eetstoornis.</string>
+    <string name="settings_not_medical_body">Kacl is een schattingsinstrument, geen klinisch instrument. Formuleschattingen kunnen afwijken (vaak rond ±10% voor BMR). Raadpleeg een diëtist, arts of sportgeneeskundige vóór ingrijpende dieetwijzigingen, vooral bij een medische aandoening, zwangerschap, borstvoeding, leeftijd onder 18 of een eetstoornis.</string>
     <string name="settings_not_medical_title">Geen medisch advies</string>
     <string name="settings_not_synced">Nog niet gesynchroniseerd</string>
     <string name="settings_notif_app_updates">App-updates</string>
@@ -1570,7 +1570,7 @@
     <string name="settings_notif_weight_reminder">Gewichtslog-herinnering</string>
     <string name="settings_notif_weight_reminder_time">Tijd</string>
     <string name="settings_notification_types">Meldingstypen</string>
-    <string name="settings_notifications_intro">Kies welke herinneringen Chompass stuurt en wanneer ze verschijnen.</string>
+    <string name="settings_notifications_intro">Kies welke herinneringen Kacl stuurt en wanneer ze verschijnen.</string>
     <string name="settings_off">Uit</string>
     <string name="settings_on">Aan</string>
     <string name="settings_on_device_accuracy_footer">On-device modellen draaien lokaal voor privacy. Ze zijn veel kleiner dan cloudmodellen (Gemini, GPT, Claude, enz.) en lezen porties, merknamen en foto\'s vaak verkeerd. Schakel Fallback-provider in zodat een cloudmodel het opnieuw kan proberen wanneer on-device faalt.</string>
@@ -1585,7 +1585,7 @@
     <string name="settings_pace_gain_format">+%1$s/week</string>
     <string name="settings_pace_loss_format">−%1$s/week</string>
     <string name="settings_permissions">Machtigingen</string>
-    <string name="settings_personal_intro">De basis die Chompass gebruikt om je energiebehoefte en doelen te schatten.</string>
+    <string name="settings_personal_intro">De basis die Kacl gebruikt om je energiebehoefte en doelen te schatten.</string>
     <string name="settings_picker_custom_placeholder">Waarde in %1$s</string>
     <string name="settings_picker_enter_custom">Eigen waarde invoeren…</string>
     <string name="settings_picker_confirm_above_title">Ongebruikelijke hoeveelheid</string>
@@ -1608,7 +1608,7 @@
     <string name="settings_reset_autobalance">Terugzetten naar autobalans</string>
     <string name="settings_reset_defaults">Terugzetten naar standaard</string>
     <string name="settings_restore_default_times">Standaardtijden herstellen</string>
-    <string name="settings_safety_body">Chompass helpt je voedsel en gewicht bij te houden, maar is geen medisch apparaat en geen vervanging voor zorg van een arts, therapeut of diëtist.</string>
+    <string name="settings_safety_body">Kacl helpt je voedsel en gewicht bij te houden, maar is geen medisch apparaat en geen vervanging voor zorg van een arts, therapeut of diëtist.</string>
     <string name="settings_safety_consult">Plan je ingrijpende dieet- of lichaamssamenstellingwijzigingen? Raadpleeg dan eerst een arts of diëtist, zodat het plan bij je gezondheidsgeschiedenis past.</string>
     <string name="settings_safety_ed">Heb je een huidige of vroegere eetstoornis, of zorgt tracken voor meer angst rond eten of lichaamsbeeld, neem dan een pauze van de app en praat met je zorgteam.</string>
     <string name="settings_safety_escalate">Merk je vermoeidheid, duizeligheid, slaapverstoring, stemmingswisselingen, menstruatieveranderingen of verminderd libido? Vraag dan snel medisch advies.</string>
@@ -1636,7 +1636,7 @@
     <string name="settings_suggestion_water_tracking">Volg water om je hydratatiedoel te halen</string>
     <string name="settings_suggestions">Suggesties</string>
     <string name="settings_suggestions_dismiss">Negeren</string>
-    <string name="settings_sync_blurb">Optionele synchronisatie op jouw server. Wijs Android en de PWA naar hetzelfde WebDAV-bestand (bijvoorbeeld Nextcloud) of deel een sync-JSON. Chompass draait geen synchronisatieserver. API-sleutels en voedselfoto\'s zijn niet inbegrepen.</string>
+    <string name="settings_sync_blurb">Optionele synchronisatie op jouw server. Wijs Android en de PWA naar hetzelfde WebDAV-bestand (bijvoorbeeld Nextcloud) of deel een sync-JSON. Kacl draait geen synchronisatieserver. API-sleutels en voedselfoto\'s zijn niet inbegrepen.</string>
     <string name="settings_sync_now">Nu synchroniseren</string>
     <string name="settings_sync_section">Synchronisatie</string>
     <string name="settings_tap_to_update">Tik om bij te werken</string>
@@ -1688,7 +1688,7 @@
     <string name="settings_water_use_profile_activity">Activiteitsniveau uit profiel gebruiken</string>
     <string name="settings_weather_attribution">Weergegevens © Open-Meteo (CC BY 4.0)</string>
     <string name="settings_weather_city">Stad</string>
-    <string name="settings_weather_city_help">Zoek je stad en Chompass haalt de voorspelling voor vandaag op. Alleen de stadsnaam en coördinaten worden naar Open-Meteo gestuurd. Geen account, geen sleutel, geen locatietoestemming.</string>
+    <string name="settings_weather_city_help">Zoek je stad en Kacl haalt de voorspelling voor vandaag op. Alleen de stadsnaam en coördinaten worden naar Open-Meteo gestuurd. Geen account, geen sleutel, geen locatietoestemming.</string>
     <string name="settings_weather_city_none">Kies een stad</string>
     <string name="settings_weather_city_search">Zoeken</string>
     <string name="settings_weather_city_search_hint">Stadsnaam…</string>
@@ -1805,7 +1805,7 @@
     <string name="unit_cup_plural">koppen</string>
     <string name="unit_tbsp">el</string>
     <string name="unit_tsp">tl</string>
-    <string name="vm_adaptive_on_message">Adaptieve doelen staan aan. Chompass controleert één keer per week zodra er genoeg voedings- en gewichtsgegevens zijn.</string>
+    <string name="vm_adaptive_on_message">Adaptieve doelen staan aan. Kacl controleert één keer per week zodra er genoeg voedings- en gewichtsgegevens zijn.</string>
     <string name="vm_adaptive_updated">Bijgewerkt naar %1$d %2$s op basis van je laatste gegevens.</string>
     <string name="vm_goals_recalculated">Doelen herberekend</string>
         <string name="recalc_sheet_new_targets">Nieuwe doelen</string>
@@ -1839,9 +1839,9 @@
         <string name="recalc_sheet_reason">Waarom</string>
     <string name="vm_goals_updated">Bijgewerkt naar %1$d %2$s.</string>
     <string name="vm_health_connect_needed">Health Connect vereist</string>
-    <string name="vm_health_connect_needed_msg">Sta Chompass toe je actieve en totale calorieën in Health Connect te lezen en zet Energieverbruik daarna weer aan.</string>
+    <string name="vm_health_connect_needed_msg">Sta Kacl toe je actieve en totale calorieën in Health Connect te lezen en zet Energieverbruik daarna weer aan.</string>
     <string name="vm_not_enough_energy">Niet genoeg energiegegevens</string>
-    <string name="vm_not_enough_energy_msg">Chompass heeft minimaal 3 recente dagen Health Connect-energiegegevens nodig voordat het je gemeten verbruik kan gebruiken.</string>
+    <string name="vm_not_enough_energy_msg">Kacl heeft minimaal 3 recente dagen Health Connect-energiegegevens nodig voordat het je gemeten verbruik kan gebruiken.</string>
     <string name="voice_native_unavailable">Geen bruikbare spraakherkenningsdienst in dit profiel. Kies een cloud-spraakengine in Instellingen (Whisper, Groq, Gemini, …) of installeer een spraak-naar-tekst-app die hier Android RecognitionService levert.</string>
     <string name="voice_release_to_cancel">Loslaten om te annuleren</string>
     <string name="voice_slide_to_cancel">‹ veeg om te annuleren</string>
@@ -1877,9 +1877,9 @@
     <string name="widget_ml_left_format">%1$d ml over</string>
     <string name="widget_unit_left_format">%1$s%2$s over</string>
     <string name="widget_water_description">Bekijk de watervoortgang van vandaag in één oogopslag.</string>
-    <string name="widget_water_disabled">Schakel watertracking in Chompass in</string>
-    <string name="widget_water_enable_short">Inschakelen in Chompass</string>
-    <string name="widget_water_label">Chompass Water</string>
+    <string name="widget_water_disabled">Schakel watertracking in Kacl in</string>
+    <string name="widget_water_enable_short">Inschakelen in Kacl</string>
+    <string name="widget_water_label">Kacl Water</string>
     <string name="widget_water_tracking">Watertracking</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_deepinfra">DeepInfra</string>
@@ -1892,7 +1892,7 @@
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_xai">xAI Grok</string>
-    <string name="app_name">Chompass</string>
+    <string name="app_name">Kacl</string>
     <string name="bullet">·</string>
     <string name="dow_narrow_monday">M</string>
     <string name="dow_narrow_wednesday">W</string>
@@ -1986,7 +1986,7 @@
     <string name="settings_fasting_goal_wheel_help">Kies een populair protocol of stel je eigen vasten- en eetvenster in. 0 = geen doel.</string>
     <string name="settings_fasting_section_notification">Melding</string>
     <string name="settings_fasting_notification">Doel bereikt</string>
-    <string name="fasting_local_only_note">De vastentimer blijft op dit apparaat: hij wordt nooit gesynchroniseerd, geëxporteerd of toegevoegd aan gedeelde maaltijden. De doel-berichtmelding is het enige wat Chompass hierover plaatst.</string>
+    <string name="fasting_local_only_note">De vastentimer blijft op dit apparaat: hij wordt nooit gesynchroniseerd, geëxporteerd of toegevoegd aan gedeelde maaltijden. De doel-berichtmelding is het enige wat Kacl hierover plaatst.</string>
     <string name="shortcut_fasting_short">Vasten</string>
     <string name="shortcut_fasting_long">Vasten starten of stoppen</string>
     <string name="fasting_goal_unit_h">u</string>
@@ -2881,7 +2881,7 @@ macro\'s opnieuw verdeeld over het nieuwe calorieëntotaal</string>
     <string name="export_settings_success">Instellingen geëxporteerd.</string>
     <string name="export_settings_failed">Exporteren van instellingen mislukt: %1$s</string>
     <string name="progress_sync_scale_metrics">Van de weegschaal synchroniseren</string>
-    <string name="progress_sync_scale_rationale">Chompass heeft de toestemming voor apparaten in de buurt nodig om met je weegschaal te praten.</string>
+    <string name="progress_sync_scale_rationale">Kacl heeft de toestemming voor apparaten in de buurt nodig om met je weegschaal te praten.</string>
     <string name="progress_sync_scale_grant">Toestaan</string>
     <string name="progress_sync_scale_scanning">Zoeken naar je weegschaal… stap erop</string>
     <string name="progress_sync_scale_reading">Lezen van %1$s…</string>

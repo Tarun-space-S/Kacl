@@ -1,9 +1,9 @@
 <resources>
 
     <!-- Widgets -->
-    <string name="widget_calorie_label">Chompass 卡路里</string>
+    <string name="widget_calorie_label">Kacl 卡路里</string>
     <string name="widget_calorie_description">一目了然查看今日的卡路里和宏量营养素。</string>
-    <string name="widget_protein_label">Chompass 蛋白质</string>
+    <string name="widget_protein_label">Kacl 蛋白质</string>
     <string name="widget_protein_description">一目了然查看今日的蛋白质进度。</string>
     <string name="widget_today">今日</string>
     <string name="widget_protein">蛋白质</string>
@@ -147,7 +147,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_back">返回</string>
-    <string name="onboarding_logo_description">Chompass 标志</string>
+    <string name="onboarding_logo_description">Kacl 标志</string>
     <string name="onboarding_welcome_line1">记录餐食，</string>
     <string name="onboarding_welcome_line2">保持均衡</string>
     <string name="onboarding_welcome_subtitle">用照片、语音或文字记录餐食。\n营养一目了然。</string>
@@ -520,7 +520,7 @@
     <string name="settings_week_saturday">星期六</string>
     <string name="settings_notifications">通知</string>
     <string name="settings_battery_opt">电池优化</string>
-    <string name="settings_battery_opt_value">将 Chompass 加入白名单</string>
+    <string name="settings_battery_opt_value">将 Kacl 加入白名单</string>
 
     <string name="settings_ai_provider">提供商</string>
     <string name="settings_ai_model">模型</string>
@@ -562,12 +562,12 @@
     <string name="settings_invalid_goal_gain">增重目标的目标体重需高于当前体重。</string>
     <string name="settings_permission_title">需要权限</string>
 
-    <string name="settings_notifications_denied">通知权限被拒绝。请在“系统设置 → 应用 → Chompass → 通知”中启用以接收提醒。</string>
+    <string name="settings_notifications_denied">通知权限被拒绝。请在“系统设置 → 应用 → Kacl → 通知”中启用以接收提醒。</string>
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">称重时间到了</string>
     <string name="notif_weight_log_text">记录今天的体重，让进度图保持准确。</string>
-    <string name="settings_health_unavailable">此设备无法使用 Health Connect。Android 14 及更高版本随系统提供。若 ROM 未提供，请使用文件导出/导入。Android 14+ 上 Chompass 从不要求 Play Store 版 Health Connect 应用。</string>
+    <string name="settings_health_unavailable">此设备无法使用 Health Connect。Android 14 及更高版本随系统提供。若 ROM 未提供，请使用文件导出/导入。Android 14+ 上 Kacl 从不要求 Play Store 版 Health Connect 应用。</string>
 
     <!-- Settings sheets / pickers -->
     <string name="sheet_ai_provider">AI 提供商</string>
@@ -613,8 +613,8 @@
     <string name="about_request_feature">请求功能</string>
     <string name="about_privacy">隐私政策</string>
     <string name="about_with_care">基于 Apoorv Darshan 的 Fud AI</string>
-    <string name="about_share_message">我用 Chompass 记录餐食，这是 Fud AI 的无广告分支。拍张照、说出来或打出来，AI 就会记下热量。开源，数据留在你的设备上。\n\n来源：https://codeberg.org/fitguy/chompass</string>
-    <string name="about_share_chooser">分享 Chompass</string>
+    <string name="about_share_message">我用 Kacl 记录餐食，这是 Fud AI 的无广告分支。拍张照、说出来或打出来，AI 就会记下热量。开源，数据留在你的设备上。\n\n来源：https://codeberg.org/fitguy/chompass</string>
+    <string name="about_share_chooser">分享 Kacl</string>
 
     <!-- Notifications -->
     <string name="notif_channel_streak">连续记录提醒</string>
@@ -675,11 +675,11 @@
     <string name="queue_last_attempt">上次尝试：%1$s · %2$s</string>
     <string name="queue_run_with_direct_note">已直接使用“%1$s”，已跳过备用配置文件。</string>
     <string name="queue_run_refused_busy">另一个分析已在运行中。请等待其完成，然后再次运行该条目。</string>
-    <string name="widget_all_metrics_label">Chompass 今天</string>
+    <string name="widget_all_metrics_label">Kacl 今天</string>
     <string name="widget_all_metrics_description">在一个小部件中查看今天的卡路里、蛋白质、碳水和脂肪。</string>
     <string name="settings_needs_health_connect">需要 Health Connect</string>
-    <string name="settings_energy_goals_info">开启后，Chompass 会使用来自 Health Connect 的实测消耗热量（活动 + 基础能量的 14 天平均值）作为计算目标时的维持热量（TDEE）基准，而不是公式估算。读取消耗数据不使用 AI。需要 Health Connect。与“重新计算”按钮及自适应目标配合使用。</string>
-    <string name="settings_adaptive_goals_info">大约每周一次，当你打开应用时，Chompass 会根据你的资料、最近记录的饮食和体重趋势，自动重新运行完整的目标计算（与“重新计算”按钮相同）。如果已开启能量消耗，则会以实测消耗作为维持热量的基准。若 AI 不可用则静默跳过。关闭后会恢复到该功能首次更改前的目标。这不是医疗建议。</string>
+    <string name="settings_energy_goals_info">开启后，Kacl 会使用来自 Health Connect 的实测消耗热量（活动 + 基础能量的 14 天平均值）作为计算目标时的维持热量（TDEE）基准，而不是公式估算。读取消耗数据不使用 AI。需要 Health Connect。与“重新计算”按钮及自适应目标配合使用。</string>
+    <string name="settings_adaptive_goals_info">大约每周一次，当你打开应用时，Kacl 会根据你的资料、最近记录的饮食和体重趋势，自动重新运行完整的目标计算（与“重新计算”按钮相同）。如果已开启能量消耗，则会以实测消耗作为维持热量的基准。若 AI 不可用则静默跳过。关闭后会恢复到该功能首次更改前的目标。这不是医疗建议。</string>
     <string name="onboarding_plan_adaptive_note">你的计划会根据记录每周自动调整。想保持不变，可在设置中关闭自适应目标。</string>
     <string name="onboarding_feature_snap">拍张照片。AI 帮你记录。</string>
     <string name="onboarding_feature_coach">了解你数据的教练</string>
@@ -688,7 +688,7 @@
     <string name="whats_new_v30_workouts">“锻炼”标签页已移除。</string>
     <string name="whats_new_v30_home">主页焕新：仪表盘式卡路里表、竖向宏量条、四张营养卡片和悬浮添加按钮。</string>
     <string name="whats_new_v30_coach_voice">用新的内置录音条向教练语音提问。</string>
-    <string name="whats_new_v30_share">把任意一餐分享为链接，在 iPhone 或 Android 上直接打开 Chompass。</string>
+    <string name="whats_new_v30_share">把任意一餐分享为链接，在 iPhone 或 Android 上直接打开 Kacl。</string>
     <string name="whats_new_v30_export">在设置中将饮食日记导出为 JSON、Markdown 或 CSV。</string>
     <string name="whats_new_v30_reprocess">用 AI 重新处理已记录的餐食：调整名称、份量或备注后重新分析。</string>
     <string name="whats_new_v30_camera">相机 + 相机会保留两张照片，并排拼接。</string>
@@ -789,7 +789,7 @@
     <string name="protein_target_mode_grams">每日克数</string>
     <string name="protein_target_mode_label">蛋白质目标</string>
     <string name="settings_gemini_google_search_footer">启用后，Gemini 可能在有助于回答提示时搜索网页。搜索查询会发送到 Google。Google 会向你的 Gemini API 项目计费。Gemini 3 模型中，每次执行的搜索查询计入用量；Gemini 2.5 及更早版本按使用搜索的每次提示计费。</string>
-    <string name="settings_health_unavailable_platform">此设备上的应用无法使用 Health Connect。Android 14 及更高版本它是系统模块。若设置中显示 Health Connect 但 Chompass 无法连接，你的 ROM 可能未公开 Health Connect 服务（某些去 Google 化版本常见）。Chompass 不需要 Play Store 或沙盒 Play。请改用日记和体成分导出/导入，或可选 WebDAV。</string>
+    <string name="settings_health_unavailable_platform">此设备上的应用无法使用 Health Connect。Android 14 及更高版本它是系统模块。若设置中显示 Health Connect 但 Kacl 无法连接，你的 ROM 可能未公开 Health Connect 服务（某些去 Google 化版本常见）。Kacl 不需要 Play Store 或沙盒 Play。请改用日记和体成分导出/导入，或可选 WebDAV。</string>
     <string name="settings_meal_constituents_footer_on_device">设备端 Gemma 不可用：食材分解需要更强的模型。切换到云端提供商以启用。</string>
     <string name="settings_offline_index_section">离线产品数据</string>
     <string name="settings_offline_pack_usda_name">USDA 品牌食品（GTIN）</string>
@@ -1195,13 +1195,13 @@
     <string name="import_body_metrics_success">已导入 %1$d 条体重、%2$d 条体脂和 %3$d 条测量记录。</string>
     <string name="import_body_metrics_success_composition">另导入了 %1$d 条体脂秤指标。</string>
     <string name="import_body_metrics_title">导入体重与身体数据</string>
-    <string name="import_body_metrics_unsupported">不支持的文件。支持：Chompass JSON/CSV、openScale CSV 或通用体重 CSV。</string>
+    <string name="import_body_metrics_unsupported">不支持的文件。支持：Kacl JSON/CSV、openScale CSV 或通用体重 CSV。</string>
     <string name="import_diary_empty">此文件没有可导入的日记条目。</string>
     <string name="import_diary_failed">导入失败：%1$s</string>
     <string name="import_diary_malformed">JSON 无效：%1$s</string>
     <string name="import_diary_success_count">已导入 %1$d 条食物记录。</string>
     <string name="import_diary_title">导入饮食日记（JSON）</string>
-    <string name="import_diary_unsupported">不支持的日记文件：%1$s。请使用 Fud AI、NoFUD 或 Chompass 的 JSON 1.0 或 1.1 版。</string>
+    <string name="import_diary_unsupported">不支持的日记文件：%1$s。请使用 Fud AI、NoFUD 或 Kacl 的 JSON 1.0 或 1.1 版。</string>
     <string name="import_note">以发送方的确切营养数据添加到你的记录。不包含照片。</string>
     <string name="import_sync_failed">同步导入失败：%1$s</string>
     <string name="import_sync_success">同步文档已导入。</string>
@@ -1249,18 +1249,18 @@
     <string name="notif_channel_body_fat">体脂记录提醒</string>
     <string name="notif_channel_body_fat_desc">每日提醒记录体脂读数。</string>
     <string name="notif_channel_updates">应用更新</string>
-    <string name="notif_channel_updates_desc">Chompass 有新版本可用。</string>
+    <string name="notif_channel_updates_desc">Kacl 有新版本可用。</string>
     <string name="notif_channel_water">饮水提醒</string>
     <string name="notif_channel_water_desc">每日提醒喝水并记录。</string>
     <string name="notif_channel_weight_log">体重记录提醒</string>
     <string name="notif_channel_weight_log_desc">每日提醒称重并记录体重。</string>
     <string name="notif_goal_weight_text">你已达到目标体重。</string>
     <string name="notif_goal_weight_title">已达目标 🎉</string>
-    <string name="notif_update_text">Chompass 新版本已就绪，点按更新。</string>
+    <string name="notif_update_text">Kacl 新版本已就绪，点按更新。</string>
     <string name="notif_update_title">有可用更新</string>
-    <string name="notif_water_text">喝点水并在 Chompass 中记录。</string>
+    <string name="notif_water_text">喝点水并在 Kacl 中记录。</string>
     <string name="notif_water_text_next_qty">喝 %1$s · 下次约 %2$d 分钟后</string>
-    <string name="notif_water_text_qty">喝 %1$s 并在 Chompass 中记录。</string>
+    <string name="notif_water_text_qty">喝 %1$s 并在 Kacl 中记录。</string>
     <string name="notif_water_title">该补水了</string>
     <string name="nutrient_cholesterol_format">胆固醇：%1$smg</string>
     <string name="nutrient_fiber_format">膳食纤维：%1$sg</string>
@@ -1349,7 +1349,7 @@
     <string name="onboarding_privacy_ondevice_body">食物分析、“会怎样？”和目标估算都在本手机运行，不会外传。教练暂不支持端侧。模型从 Hugging Face 下载。</string>
     <string name="onboarding_privacy_ondevice_title">端侧 Gemma 4（完全私密）</string>
     <string name="onboarding_privacy_title">隐私与你的 AI 提供商</string>
-    <string name="onboarding_safety_body">Chompass 是记录辅助工具，不是临床工具。如果你有进食障碍史，或记录加重了围绕食物或身体形象的压力，请暂停并先与医生或治疗师沟通。</string>
+    <string name="onboarding_safety_body">Kacl 是记录辅助工具，不是临床工具。如果你有进食障碍史，或记录加重了围绕食物或身体形象的压力，请暂停并先与医生或治疗师沟通。</string>
     <string name="onboarding_safety_low_bf">低体脂提醒：长时间过瘦可能影响激素、恢复和整体健康，无论男女。</string>
     <string name="onboarding_safety_not_medical">这不是医疗建议。公式估算可能不准。在重大饮食改变前请咨询注册营养师、医生或运动医学专业人士，尤其在有疾病、怀孕、哺乳或未满 18 岁时。</string>
     <string name="onboarding_safety_settings_hint">可在设置中查看完整的安全与医疗指南。</string>
@@ -1453,7 +1453,7 @@
     <string name="settings_breakfast_starts">早餐开始</string>
     <string name="settings_calc_adaptive_formula">调整 =（目标每周变化 − 观察每周变化）× 7700 ÷ 7\n限制在 ±150 千卡/天</string>
     <string name="settings_calc_adaptive_name">自适应目标（每周）</string>
-    <string name="settings_calc_adaptive_used">开启后，Chompass 将你的观察体重趋势与所选每周速度比较，并将热量最多调整 ±150 千卡/天（最小 25 千卡）。安全下限：max(BMR, 1200 千卡)。安全上限：测量或公式维持量的 125%%。至少需要 4 天食物记录和 3 次称重，或 Health Connect 能量数据。</string>
+    <string name="settings_calc_adaptive_used">开启后，Kacl 将你的观察体重趋势与所选每周速度比较，并将热量最多调整 ±150 千卡/天（最小 25 千卡）。安全下限：max(BMR, 1200 千卡)。安全上限：测量或公式维持量的 125%%。至少需要 4 天食物记录和 3 次称重，或 Health Connect 能量数据。</string>
     <string name="settings_calc_body_formula">腰臀比 = 腰围 ÷ 臀围\n腰高比 = 腰围 ÷ 身高\n美国海军 %BF：按性别的对数方程（颈、腰、臀、身高）</string>
     <string name="settings_calc_rfm_name">RFM 体脂率</string>
     <string name="settings_calc_rfm_used">在已记录腰围和身高时显示。确认“用作我的体脂”之前不会写入体脂。其他性别与 Navy 一样使用男性系数。</string>
@@ -1467,7 +1467,7 @@
     <string name="settings_calc_home_gauge_formula">估算主动 = TDEE − BMR\n久坐预算 = 热量目标 − 估算主动\n加主动目标 = 久坐预算 +（测量或估算主动）\n全额计入（默认关闭）会跳过这一拆分，把今天测得的消耗直接加到完整热量目标上。没有测量时，目标保持完整值。</string>
     <string name="settings_calc_home_gauge_name">主页圆环主动消耗</string>
     <string name="settings_calc_home_gauge_used">主页显示可让你把主动消耗加入目标、跟踪净摄入或显示消耗提示。你的活动水平估算是 TDEE 减 BMR（PAL 乘数部分）。“加主动”和“双计”在 Health Connect 关闭时使用该估算；“净摄入”需要 Health Connect 实测消耗。“加主动”把你的已存目标拆成久坐基础加今日主动层，避免活动被重复计算。使用“加主动”时，请把活动水平设为不训练的日常，实测或估算的主动消耗覆盖锻炼，避免叠加在高 PAL 之上。</string>
-    <string name="settings_calc_intro">你的每日热量和宏量目标由 AI 设定。当你点按“重新计算目标”，或在自适应目标开启时每周自动进行一次，Chompass 会把你的资料、下方参考公式、近期记录的食物和体重趋势发送给 AI 提供商。它从这些同行评审的公式出发，再根据你的数据调整，估算你的维持量和目标。</string>
+    <string name="settings_calc_intro">你的每日热量和宏量目标由 AI 设定。当你点按“重新计算目标”，或在自适应目标开启时每周自动进行一次，Kacl 会把你的资料、下方参考公式、近期记录的食物和体重趋势发送给 AI 提供商。它从这些同行评审的公式出发，再根据你的数据调整，估算你的维持量和目标。</string>
     <string name="settings_calc_katch_formula">BMR = 370 + 21.6 × LBM(公斤)\nLBM = 体重 × (1 − %体脂)</string>
     <string name="settings_calc_katch_name">Katch-McArdle 公式</string>
     <string name="settings_calc_katch_used">输入体脂百分比后自动使用。对偏瘦和运动型用户更准确，因为它从瘦体重而非总体重推导 BMR。 超过 90 天的测量值将改用 Mifflin-St Jeor。 体脂秤的最新去脂体重同样用于计算 BMR，并优先于体脂率。</string>
@@ -1537,10 +1537,10 @@
     <string name="settings_goals_intro">你的每日热量和宏量目标，以及驱动它们的因素。</string>
     <string name="settings_group_food">食物与记录</string>
     <string name="settings_group_food_summary">记录、份量大小、照片分析</string>
-    <string name="settings_health_background_denied">后台同步需要权限在 Chompass 关闭时读取 Health Connect。请再次点按开关并授予。</string>
+    <string name="settings_health_background_denied">后台同步需要权限在 Kacl 关闭时读取 Health Connect。请再次点按开关并授予。</string>
     <string name="settings_health_background_sync">后台同步</string>
-    <string name="settings_health_background_sync_desc">即使 Chompass 关闭，也每隔几小时检查 Health Connect 的新数据。默认关闭。当你的 Health Connect 模块支持时，需要后台读取权限。</string>
-    <string name="settings_health_background_sync_unsupported">此设备的 Health Connect 模块不支持后台同步。打开 Chompass 时前台同步仍可工作。</string>
+    <string name="settings_health_background_sync_desc">即使 Kacl 关闭，也每隔几小时检查 Health Connect 的新数据。默认关闭。当你的 Health Connect 模块支持时，需要后台读取权限。</string>
+    <string name="settings_health_background_sync_unsupported">此设备的 Health Connect 模块不支持后台同步。打开 Kacl 时前台同步仍可工作。</string>
     <string name="settings_health_companions">与一切支持 Health Connect 的设备同步：Gadgetbridge（华为、荣耀、Amazfit、小米手环等穿戴设备）、openScale（蓝牙秤）、Samsung Health、Fitbit 等。体重和体脂自动流入；你记录的餐食和饮水流出，其他应用的餐食流入。睡眠、静息心率和补水显示在进度页。</string>
     <string name="settings_health_connect">Health Connect</string>
     <string name="settings_health_denied">Health Connect 需要体重、体脂、主动热量、总热量，以及写入营养和饮水的权限。请再次点按开关并授予所有请求的权限以同步和估算能量目标。</string>
@@ -1575,7 +1575,7 @@
     <string name="settings_meal_times_help">每餐持续到下一餐开始。宵夜持续到次日早餐开始。记录前你仍可手动更换餐食。</string>
     <string name="settings_needs_water_tracking">需要饮水跟踪</string>
     <string name="settings_not_medical_advice">非医疗建议</string>
-    <string name="settings_not_medical_body">Chompass 是估算工具，不是临床仪器。公式估算可能不准（BMR 常在 ±10% 左右）。重大饮食改变前请咨询注册营养师、医生或运动医学专业人士，尤其在有疾病、怀孕、哺乳、未满 18 岁或进食障碍时。</string>
+    <string name="settings_not_medical_body">Kacl 是估算工具，不是临床仪器。公式估算可能不准（BMR 常在 ±10% 左右）。重大饮食改变前请咨询注册营养师、医生或运动医学专业人士，尤其在有疾病、怀孕、哺乳、未满 18 岁或进食障碍时。</string>
     <string name="settings_not_medical_title">非医疗建议</string>
     <string name="settings_not_synced">尚未同步</string>
     <string name="settings_notif_app_updates">应用更新</string>
@@ -1590,7 +1590,7 @@
     <string name="settings_notif_weight_reminder">体重记录提醒</string>
     <string name="settings_notif_weight_reminder_time">时间</string>
     <string name="settings_notification_types">通知类型</string>
-    <string name="settings_notifications_intro">选择 Chompass 发送哪些提醒以及何时出现。</string>
+    <string name="settings_notifications_intro">选择 Kacl 发送哪些提醒以及何时出现。</string>
     <string name="settings_off">关闭</string>
     <string name="settings_on">开启</string>
     <string name="settings_on_device_accuracy_footer">端侧模型为隐私在本地运行。它们远小于云端模型（Gemini、GPT、Claude 等），经常误读份量、品牌名和照片。请启用回退提供商，以便端侧失败时云端模型重试。</string>
@@ -1605,7 +1605,7 @@
     <string name="settings_pace_gain_format">+%1$s/周</string>
     <string name="settings_pace_loss_format">−%1$s/周</string>
     <string name="settings_permissions">权限</string>
-    <string name="settings_personal_intro">Chompass 用于估算能量需求和目标的基础数据。</string>
+    <string name="settings_personal_intro">Kacl 用于估算能量需求和目标的基础数据。</string>
     <string name="settings_picker_custom_placeholder">以 %1$s 为单位的值</string>
     <string name="settings_picker_enter_custom">输入自定义值…</string>
     <string name="settings_picker_confirm_above_title">数值偏高</string>
@@ -1628,7 +1628,7 @@
     <string name="settings_reset_autobalance">重置为自动平衡</string>
     <string name="settings_reset_defaults">重置为默认</string>
     <string name="settings_restore_default_times">恢复默认时间</string>
-    <string name="settings_safety_body">Chompass 帮助你记录食物和体重，但它不是医疗设备，也不能替代医生、治疗师或营养师的照护。</string>
+    <string name="settings_safety_body">Kacl 帮助你记录食物和体重，但它不是医疗设备，也不能替代医生、治疗师或营养师的照护。</string>
     <string name="settings_safety_consult">如果你计划大幅改变饮食或身体成分，请先咨询合格医生，使计划符合你的健康史。</string>
     <string name="settings_safety_ed">如果你现在或过去有进食障碍，或记录开始加重围绕食物或身体形象的焦虑，请暂停使用并联系你的照护团队。</string>
     <string name="settings_safety_escalate">如果出现疲劳、头晕、睡眠障碍、情绪波动、月经变化或性欲减退，请及时就医。</string>
@@ -1656,7 +1656,7 @@
     <string name="settings_suggestion_water_tracking">跟踪饮水以达到补水目标</string>
     <string name="settings_suggestions">建议</string>
     <string name="settings_suggestions_dismiss">忽略</string>
-    <string name="settings_sync_blurb">可选的自托管同步。将 Android 和 PWA 指向同一 WebDAV 文件（例如 Nextcloud），或分享同步 JSON。Chompass 不运行同步服务器。API 密钥和食物照片不包含在内。</string>
+    <string name="settings_sync_blurb">可选的自托管同步。将 Android 和 PWA 指向同一 WebDAV 文件（例如 Nextcloud），或分享同步 JSON。Kacl 不运行同步服务器。API 密钥和食物照片不包含在内。</string>
     <string name="settings_sync_now">立即同步</string>
     <string name="settings_sync_section">同步</string>
     <string name="settings_tap_to_update">点按更新</string>
@@ -1708,7 +1708,7 @@
     <string name="settings_water_use_profile_activity">使用资料中的活动水平</string>
     <string name="settings_weather_attribution">天气数据 © Open-Meteo（CC BY 4.0）</string>
     <string name="settings_weather_city">城市</string>
-    <string name="settings_weather_city_help">搜索你的城市，Chompass 会获取今日预报。仅城市名称和坐标发送给 Open-Meteo。无需账户、密钥或位置权限。</string>
+    <string name="settings_weather_city_help">搜索你的城市，Kacl 会获取今日预报。仅城市名称和坐标发送给 Open-Meteo。无需账户、密钥或位置权限。</string>
     <string name="settings_weather_city_none">选择城市</string>
     <string name="settings_weather_city_search">搜索</string>
     <string name="settings_weather_city_search_hint">城市名称…</string>
@@ -1822,7 +1822,7 @@
     <string name="unit_cup_plural">杯</string>
     <string name="unit_tbsp">汤匙</string>
     <string name="unit_tsp">茶匙</string>
-    <string name="vm_adaptive_on_message">自适应目标已开启。当存在足够的食物和体重数据后，Chompass 将每周检查一次。</string>
+    <string name="vm_adaptive_on_message">自适应目标已开启。当存在足够的食物和体重数据后，Kacl 将每周检查一次。</string>
     <string name="vm_adaptive_updated">已根据你的最新数据更新为 %1$d 千卡。 %2$s</string>
     <string name="vm_goals_recalculated">目标已重新计算</string>
         <string name="recalc_sheet_new_targets">新目标</string>
@@ -1856,9 +1856,9 @@
         <string name="recalc_sheet_reason">原因</string>
     <string name="vm_goals_updated">已更新为 %1$d 千卡。 %2$s</string>
     <string name="vm_health_connect_needed">需要 Health Connect</string>
-    <string name="vm_health_connect_needed_msg">允许 Chompass 在 Health Connect 中读取你的主动和总热量，然后重新开启能量消耗。</string>
+    <string name="vm_health_connect_needed_msg">允许 Kacl 在 Health Connect 中读取你的主动和总热量，然后重新开启能量消耗。</string>
     <string name="vm_not_enough_energy">能量数据不足</string>
-    <string name="vm_not_enough_energy_msg">Chompass 需要至少 3 天的 Health Connect 能量数据，才能使用你的实测消耗。</string>
+    <string name="vm_not_enough_energy_msg">Kacl 需要至少 3 天的 Health Connect 能量数据，才能使用你的实测消耗。</string>
     <string name="voice_native_unavailable">此资料中没有可用的语音识别服务。请在设置中选择云端语音引擎（Whisper、Groq、Gemini 等），或安装在此提供 Android RecognitionService 的语音转文字应用。</string>
     <string name="voice_release_to_cancel">松开取消</string>
     <string name="voice_slide_to_cancel">‹ 滑动取消</string>
@@ -1894,9 +1894,9 @@
     <string name="widget_ml_left_format">剩余 %1$d 毫升</string>
     <string name="widget_unit_left_format">剩余 %1$s%2$s</string>
     <string name="widget_water_description">一眼查看今日饮水进度。</string>
-    <string name="widget_water_disabled">在 Chompass 中启用饮水跟踪</string>
-    <string name="widget_water_enable_short">在 Chompass 中启用</string>
-    <string name="widget_water_label">Chompass 饮水</string>
+    <string name="widget_water_disabled">在 Kacl 中启用饮水跟踪</string>
+    <string name="widget_water_enable_short">在 Kacl 中启用</string>
+    <string name="widget_water_label">Kacl 饮水</string>
     <string name="widget_water_tracking">饮水跟踪</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_deepinfra">DeepInfra</string>
@@ -1909,7 +1909,7 @@
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_xai">xAI Grok</string>
-    <string name="app_name">Chompass</string>
+    <string name="app_name">Kacl</string>
     <string name="bullet">·</string>
     <string name="entry_analysis_placeholder_name">····</string>
     <string name="feet_inches_format">%1$d\' %2$d\"</string>
@@ -1963,7 +1963,7 @@
         <item quantity="one">添加共享餐食</item>
         <item quantity="other">添加 %1$d 份共享餐食</item>
     </plurals>
-    <string name="about_made_by">Chompass，作者 fitguy</string>
+    <string name="about_made_by">Kacl · based on Chompass by fitguy</string>
     <string name="settings_custom_url_placeholder">https://ni-de-endpoint.com/v1</string>
     <string name="speech_key_placeholder_deepgram">令牌 你的-deepgram-密钥</string>
     <string name="fasting">间歇性禁食</string>
@@ -1986,7 +1986,7 @@
     <string name="settings_fasting_goal_wheel_help">选择常见方案或自行设置禁食和进食时间。0 = 无目标。</string>
     <string name="settings_fasting_section_notification">通知</string>
     <string name="settings_fasting_notification">已达目标</string>
-    <string name="fasting_local_only_note">禁食计时器仅保存在此设备上，绝不会同步、导出或包含在共享餐食中。Chompass 只会针对它发布达到目标的提醒。</string>
+    <string name="fasting_local_only_note">禁食计时器仅保存在此设备上，绝不会同步、导出或包含在共享餐食中。Kacl 只会针对它发布达到目标的提醒。</string>
     <string name="shortcut_fasting_short">禁食</string>
     <string name="shortcut_fasting_long">开始或结束禁食</string>
     <string name="fasting_goal_unit_h">小时</string>
@@ -2878,7 +2878,7 @@
     <string name="export_settings_success">设置已导出。</string>
     <string name="export_settings_failed">导出设置失败：%1$s</string>
     <string name="progress_sync_scale_metrics">从体脂秤同步</string>
-    <string name="progress_sync_scale_rationale">Chompass 需要“附近设备”权限才能与您的体脂秤通信。</string>
+    <string name="progress_sync_scale_rationale">Kacl 需要“附近设备”权限才能与您的体脂秤通信。</string>
     <string name="progress_sync_scale_grant">授权</string>
     <string name="progress_sync_scale_scanning">正在寻找您的体脂秤…请站上去</string>
     <string name="progress_sync_scale_reading">正在从 %1$s 读取…</string>
