@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.UploadFile
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -69,6 +70,16 @@ fun BodyScansScreen(container: AppContainer, onBack: () -> Unit) {
     val reminderDays by store.reminderDays.collectAsState(initial = 28)
     var status by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { store.load() }
+    var notifAllowed by remember {
+        mutableStateOf(
+            androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) ==
+                android.content.pm.PackageManager.PERMISSION_GRANTED,
+        )
+    }
+    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        notifAllowed = granted
+        if (granted) scope.launch { BodyScanReminderWorker.checkAndNotify(context) }
+    }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -192,6 +203,14 @@ fun BodyScansScreen(container: AppContainer, onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                 }
             }
+            if (reminderDays > 0 && !notifAllowed) {
+                HorizontalDivider()
+                SettingRow(
+                    stringResource(R.string.body_scan_allow_notifications),
+                    stringResource(R.string.body_scan_allow_notifications_sub),
+                    icon = Icons.Outlined.NotificationsActive,
+                ) { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
+            }
         }
     }
 }
@@ -248,7 +267,9 @@ private suspend fun importScan(context: Context, container: AppContainer, uri: U
     }
     if (scans.isEmpty()) error(context.getString(R.string.body_scan_unknown_file))
     val added = container.inBodyScans.merge(scans)
-    if (result is BodyMetricsImportResult.Success) {
+    // A sheet folded into an existing same-day scan adds nothing new to the history.
+    val isSheet = scans.first().source != "csv"
+    if (result is BodyMetricsImportResult.Success && (!isSheet || added > 0)) {
         container.weightRepository.importFromFile(result.weights)
         container.bodyFatRepository.importFromFile(result.bodyFats)
         container.bodyCompositionRepository.importFromFile(result.compositions)

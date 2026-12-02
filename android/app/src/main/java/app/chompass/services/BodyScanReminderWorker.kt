@@ -30,22 +30,27 @@ import java.util.concurrent.TimeUnit
  */
 class BodyScanReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        val container = (applicationContext as? ChompassApp)?.container ?: return Result.failure()
-        val store = container.inBodyScans
-        val days = store.reminderDays.first()
-        if (days <= 0) return Result.success()
-        val zone = ZoneId.systemDefault()
-        val today = LocalDate.now(zone)
-        val last = store.load().maxOfOrNull { it.takenAt }
-            ?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
-        val due = dueDate(last, days) ?: return Result.success()
-        if (today.isBefore(due)) return Result.success()
-        if (store.lastReminderDay.first() == today.toString()) return Result.success()
-        if (notify(applicationContext, last == null)) store.setLastReminderDay(today.toString())
+        checkAndNotify(applicationContext)
         return Result.success()
     }
 
     companion object {
+        /** Posts the reminder when a scan is due and none was posted today (worker + app open). */
+        suspend fun checkAndNotify(context: Context) {
+            val container = (context.applicationContext as? ChompassApp)?.container ?: return
+            val store = container.inBodyScans
+            val days = store.reminderDays.first()
+            if (days <= 0) return
+            val zone = ZoneId.systemDefault()
+            val today = LocalDate.now(zone)
+            val last = store.load().maxOfOrNull { it.takenAt }
+                ?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
+            val due = dueDate(last, days) ?: return
+            if (today.isBefore(due)) return
+            if (store.lastReminderDay.first() == today.toString()) return
+            if (notify(context, last == null)) store.setLastReminderDay(today.toString())
+        }
+
         private const val UNIQUE_NAME = "kacl_body_scan_reminder"
         private const val CHANNEL = "kacl_body_scan"
         private const val NOTIFICATION_ID = 7310

@@ -43,14 +43,37 @@ class InBodyScanStore(context: Context, private val prefs: PreferencesStore) {
         load()
         return mutex.withLock {
             val byTime = _scans.value.associateBy { it.takenAt }.toMutableMap()
-            val added = incoming.count { it.takenAt !in byTime }
-            incoming.forEach { byTime[it.takenAt] = it }
+            val zone = java.time.ZoneId.systemDefault()
+            fun day(t: Long) = java.time.Instant.ofEpochMilli(t).atZone(zone).toLocalDate()
+            var added = 0
+            incoming.forEach { scan ->
+                // A sheet (PDF / photo) has no time of day: fold it into a scan from the same
+                // day (usually the CSV row) instead of adding a duplicate, keeping CSV values.
+                val sameDay = if (scan.source != "csv") byTime.values.firstOrNull { day(it.takenAt) == day(scan.takenAt) } else null
+                when {
+                    sameDay != null -> byTime[sameDay.takenAt] = fillMissing(sameDay, scan)
+                    scan.takenAt in byTime -> byTime[scan.takenAt] = scan
+                    else -> { byTime[scan.takenAt] = scan; added++ }
+                }
+            }
             val merged = byTime.values.sortedBy { it.takenAt }
             withContext(Dispatchers.IO) { file.writeText(json.encodeToString(serializer, merged)) }
             _scans.value = merged
             added
         }
     }
+
+    private fun fillMissing(base: InBodyScan, extra: InBodyScan) = base.copy(
+        weightKg = base.weightKg ?: extra.weightKg,
+        skeletalMuscleMassKg = base.skeletalMuscleMassKg ?: extra.skeletalMuscleMassKg,
+        bodyFatMassKg = base.bodyFatMassKg ?: extra.bodyFatMassKg,
+        percentBodyFat = base.percentBodyFat ?: extra.percentBodyFat,
+        bmrKcal = base.bmrKcal ?: extra.bmrKcal,
+        fatFreeMassKg = base.fatFreeMassKg ?: extra.fatFreeMassKg,
+        totalBodyWaterL = base.totalBodyWaterL ?: extra.totalBodyWaterL,
+        visceralFatLevel = base.visceralFatLevel ?: extra.visceralFatLevel,
+        recommendedIntakeKcal = base.recommendedIntakeKcal ?: extra.recommendedIntakeKcal,
+    )
 
     suspend fun delete(takenAt: Long) {
         load()

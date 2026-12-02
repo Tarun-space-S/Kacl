@@ -320,6 +320,8 @@ open class MainActivity : ComponentActivity() {
             container.syncRepository.maybeAutoSyncWebDav()
             // Opt-in local backup: same once-a-day cadence into the chosen folder.
             container.syncRepository.maybeAutoBackupLocalFile()
+            // Kacl: body-scan reminder also checked on open (the 12 h worker can lag).
+            app.chompass.services.BodyScanReminderWorker.checkAndNotify(applicationContext)
             // Kacl: opt-in daily backup to the chosen Google Drive file.
             app.chompass.sync.DriveBackup.maybeAutoBackup(container.appContext, container.prefs) {
                 container.syncRepository.exportDocumentJson(emitPhotos = false)

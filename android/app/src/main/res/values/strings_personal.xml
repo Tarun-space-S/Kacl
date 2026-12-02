@@ -45,6 +45,8 @@
     <string name="body_scan_reminder_off">Off</string>
     <string name="body_scan_reminder_weeks">Every %1$d weeks</string>
     <string name="body_scan_next_due">Next scan due: %1$s</string>
+    <string name="body_scan_allow_notifications">Allow notifications</string>
+    <string name="body_scan_allow_notifications_sub">Needed for the scan reminder. Kacl cannot notify you yet.</string>
     <string name="body_scan_channel">Body scan reminders</string>
     <string name="body_scan_due_title">Time for your body scan</string>
     <string name="body_scan_due_text">Your InBody scan is due. Add the report in Kacl to update your plan.</string>
