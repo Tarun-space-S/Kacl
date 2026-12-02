@@ -196,6 +196,8 @@ fun SyncSettingsScreen(
             },
         )
 
+        DriveBackupSection(container)
+
         SettingsLocalBackupSection(
             enabled = localBackupEnabled,
             folderName = localFolderName,

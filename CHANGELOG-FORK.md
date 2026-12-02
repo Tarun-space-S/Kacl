@@ -5,6 +5,19 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.3] - 2026-12-03
+
+### Added
+
+- **Google Drive backup** (Settings → Data & Backup → Sync): pick a folder in
+  Drive once through Android's file picker (uses the Google account on the
+  phone, no sign-in inside Kacl); Kacl keeps `Kacl-backup.json` there, backs up
+  on demand and once a day when the app opens. Restore with Import sync JSON.
+
+### Changed
+
+- Removed the duplicate "< Today >" caption under the week strip.
+
 ## [v0.2.2] - 2026-12-03
 
 ### Changed

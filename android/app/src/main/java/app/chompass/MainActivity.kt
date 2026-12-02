@@ -320,6 +320,10 @@ open class MainActivity : ComponentActivity() {
             container.syncRepository.maybeAutoSyncWebDav()
             // Opt-in local backup: same once-a-day cadence into the chosen folder.
             container.syncRepository.maybeAutoBackupLocalFile()
+            // Kacl: opt-in daily backup to the chosen Google Drive file.
+            app.chompass.sync.DriveBackup.maybeAutoBackup(container.appContext, container.prefs) {
+                container.syncRepository.exportDocumentJson(emitPhotos = false)
+            }
             foregroundSyncJob = null
         }
     }
