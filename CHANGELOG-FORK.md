@@ -5,6 +5,17 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.6] - 2026-12-03
+
+### Added
+
+- Coach works with the on-device model (offline). Upstream blocked Coach on
+  on-device because its cloud version relies on tool calling; Kacl's on-device
+  Coach instead sends Gemma a compact snapshot (profile, plan and targets,
+  today's food, the last 7 days, weight trend, the last few chat turns) and
+  lists the app's real screens so answers don't point at screens that don't
+  exist. It can't log food or change settings; cloud Coach still can.
+
 ## [v0.1.5] - 2026-12-03
 
 ### Fixed

@@ -369,6 +369,7 @@ class AppContainer(app: ChompassApp) {
         foodAnalysis,
         fastingRepository = fastingRepository,
         providerDirectory = { providerDirectory },
+        onDeviceGateway = onDeviceLlmGateway,
     )
     val speechService = SpeechService(prefs, keyStore)
 

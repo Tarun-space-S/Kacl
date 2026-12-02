@@ -72,6 +72,8 @@ class ChatService(
      *  snapshot so "should I eat now?" answers differ at hour 2 vs hour 15. */
     private val fastingRepository: FastingRepository? = null,
     private val providerDirectory: () -> ProviderDirectory? = { null },
+    /** Kacl: on-device Coach (no tool calling) via the shared Gemma engine; null = unsupported. */
+    private val onDeviceGateway: app.chompass.services.ondevice.OnDeviceLlmGateway? = null,
 ) {
     init {
         require(keyStore != null || keyLookup != null) {
@@ -139,7 +141,21 @@ class ChatService(
         val apiKey = keyLookup?.invoke(cfg.profile)
             ?: AiHttp.sanitizeApiKey(keyStore!!.profileApiKey(cfg.profile.id))
 
-        // Coach tool-calling (Tier C) stays debug/experimental for on-device — see docs/ON_DEVICE_LLM.md.
+        // Kacl: on-device Coach without tools — a compact snapshot prompt (OnDeviceCoachPrompt)
+        // sized for the small on-device context window. Tool calling (Tier C) stays cloud-only.
+        if (provider.apiFormat == AIProvider.ApiFormat.ON_DEVICE && onDeviceGateway != null) {
+            val sys = OnDeviceCoachPrompt.systemPrompt(profile, weights, foods, userContext = userContext)
+            val prompt = OnDeviceCoachPrompt.userPrompt(history, newUserMessage)
+            val modelId = cfg.selectedModel
+            val raw = if (imageBytes != null) {
+                onDeviceGateway.generateWithImage(prompt, imageBytes, sys, modelId = modelId)
+            } else {
+                onDeviceGateway.generate(sys, prompt, modelId = modelId)
+            }
+            val reply = raw.trim().removePrefix("Coach:").trim()
+            if (reply.isEmpty()) throw AiError.InvalidResponse
+            return ChatResult(reply = reply)
+        }
         if (provider.apiFormat == AIProvider.ApiFormat.ON_DEVICE) {
             throw AiError.Api("Coach isn't available with the on-device provider yet. Switch to a cloud provider in Settings → AI Provider.", messageRes = R.string.ai_error_coach_on_device)
         }
