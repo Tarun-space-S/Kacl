@@ -108,8 +108,8 @@ jobs:
         run: |
           apk="$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n1)"
           test -n "$apk" || { echo "::error::No debug APK found"; exit 1; }
-          cp "$apk" "chompass-fit-${{ steps.tag.outputs.tag }}.apk"
+          cp "$apk" "kacl-${{ steps.tag.outputs.tag }}.apk"
           gh release upload "${{ steps.tag.outputs.tag }}" \
-            "chompass-fit-${{ steps.tag.outputs.tag }}.apk" \
+            "kacl-${{ steps.tag.outputs.tag }}.apk" \
             --clobber \
             --repo "$GITHUB_REPOSITORY"
