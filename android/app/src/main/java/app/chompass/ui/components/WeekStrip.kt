@@ -20,7 +20,21 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
@@ -121,59 +135,60 @@ fun WeekEnergyStrip(
         (CURRENT_WEEK_INDEX + weeksDiff).coerceIn(0, TOTAL_WEEKS - 1)
     }
 
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = targetIndex)
-    val flingBehavior = rememberSnapFlingBehavior(lazyListState = listState)
-
-    // Scroll to the week containing the selected day — on first frame and whenever the selection
-    // crosses into another week (e.g. the Home day-swipe steps past a week boundary).
-    LaunchedEffect(targetIndex) {
-        listState.animateScrollToItem(targetIndex)
+    // Kacl: one week only (the selected one). Older / future dates come from the
+    // calendar picker in the header instead of an endless sideways scroll.
+    val selectedWeekStart = remember(selectedDate, firstDow) {
+        selectedDate.minusDays((((selectedDate.dayOfWeek.value - firstDow.value) + 7) % 7).toLong())
     }
-
-    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val pageWidth = maxWidth
-        val visibleWeekStart = if (showMonth) {
-            val pagePx = (pageWidth.value * LocalDensity.current.density).toInt().coerceAtLeast(1)
-            val pastHalf = listState.firstVisibleItemScrollOffset > pagePx / 2
-            val index = (listState.firstVisibleItemIndex + if (pastHalf) 1 else 0)
-                .coerceIn(0, TOTAL_WEEKS - 1)
-            startOfCurrentWeek.plusWeeks((index - CURRENT_WEEK_INDEX).toLong())
-        } else {
-            startOfCurrentWeek
-        }
-        Column(Modifier.fillMaxWidth()) {
-            if (showMonth) {
-                Text(
-                    text = weekMonthLabel(visibleWeekStart, today),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 2.dp),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            LazyRow(
-                state = listState,
-                flingBehavior = flingBehavior,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                items((0 until TOTAL_WEEKS).toList()) { weekIndex ->
-                    val weekStart = startOfCurrentWeek.plusWeeks((weekIndex - CURRENT_WEEK_INDEX).toLong())
-                    Box(modifier = Modifier.width(pageWidth)) {
-                        WeekRow(
-                            weekStart = weekStart,
-                            selectedDate = selectedDate,
-                            today = today,
-                            onSelect = onSelect,
-                            typeColorsByDate = typeColorsByDate,
-                            typeNamesByDate = typeNamesByDate,
-                            untrackedDates = untrackedDates,
-                        )
-                    }
+    var pickerOpen by remember { mutableStateOf(false) }
+    Column(modifier.fillMaxWidth()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 8.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = weekMonthLabel(selectedWeekStart, today),
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { pickerOpen = true }
+                    .padding(vertical = 6.dp),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            if (selectedDate != today) {
+                TextButton(onClick = { onSelect(today) }) {
+                    Text(stringResource(R.string.week_strip_today), color = MaterialTheme.colorScheme.primary)
                 }
             }
+            IconButton(onClick = { pickerOpen = true }) {
+                Icon(
+                    Icons.Outlined.CalendarMonth,
+                    contentDescription = stringResource(R.string.week_strip_pick_date),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
+        WeekRow(
+            weekStart = selectedWeekStart,
+            selectedDate = selectedDate,
+            today = today,
+            onSelect = onSelect,
+            typeColorsByDate = typeColorsByDate,
+            typeNamesByDate = typeNamesByDate,
+            untrackedDates = untrackedDates,
+        )
+    }
+    if (pickerOpen) {
+        DiaryDatePickerDialog(
+            selected = selectedDate,
+            latest = today.plusWeeks(FUTURE_WEEKS.toLong()),
+            onDismiss = { pickerOpen = false },
+            onPick = { pickerOpen = false; onSelect(it) },
+        )
     }
 }
 
@@ -363,3 +378,36 @@ private fun weekMonthLabel(weekStart: LocalDate, today: LocalDate): String {
 /** Pure equivalent of [narrowDay] for tests: narrow weekday name in [locale]. */
 internal fun narrowDayName(dow: DayOfWeek, locale: Locale = Locale.getDefault()): String =
     DateTimeFormatter.ofPattern("EEEEE", LocaleFormat.first(locale)).format(dow)
+
+/** Full-month calendar for jumping to any diary date (up to [latest]). Dates are UTC millis. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DiaryDatePickerDialog(
+    selected: LocalDate,
+    latest: LocalDate,
+    onDismiss: () -> Unit,
+    onPick: (LocalDate) -> Unit,
+) {
+    val utc = java.time.ZoneOffset.UTC
+    val latestMillis = latest.atStartOfDay(utc).toInstant().toEpochMilli()
+    val state = rememberDatePickerState(
+        initialSelectedDateMillis = selected.atStartOfDay(utc).toInstant().toEpochMilli(),
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= latestMillis
+            override fun isSelectableYear(year: Int) = year <= latest.year
+        },
+    )
+    DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = {
+                state.selectedDateMillis?.let { ms ->
+                    onPick(java.time.Instant.ofEpochMilli(ms).atZone(utc).toLocalDate())
+                } ?: onDismiss()
+            }) { Text(stringResource(android.R.string.ok)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
+    ) {
+        DatePicker(state = state)
+    }
+}

@@ -5,6 +5,17 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.2] - 2026-12-03
+
+### Changed
+
+- Home calendar shows just the selected week. The month name and a calendar
+  button open a date picker for any other day; a Today button appears when
+  you're away from today. No more endless sideways scrolling.
+- CRED-style shapes: the bottom bar is a rounded rectangle (20 dp corners, like
+  Coach chat bubbles) and pills, chips and input bars use 12 dp rounded
+  rectangles instead of full capsules.
+
 ## [v0.2.1] - 2026-12-03
 
 ### Added

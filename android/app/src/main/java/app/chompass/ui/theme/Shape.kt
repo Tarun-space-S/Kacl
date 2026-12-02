@@ -27,4 +27,5 @@ val Shapes = Shapes(
  * (precedent comment in FoodSheetPrimitives.kt SheetPillCard, 6.0.0 beta
  * device pass 2026-10-31).
  */
-val CapsuleShape = CircleShape
+// Kacl (CRED-style): pills, chips and input bars are rounded rectangles, not capsules.
+val CapsuleShape = RoundedCornerShape(12.dp)

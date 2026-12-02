@@ -21,6 +21,10 @@
     <string name="meal_guidance_detail">For %1$s this meal should be about %2$d kcal. After it: %3$d kcal left today.</string>
     <string name="meal_guidance_protein">Add about %1$d g protein to stay on target.</string>
 
+    <!-- Home week strip -->
+    <string name="week_strip_today">Today</string>
+    <string name="week_strip_pick_date">Pick a date</string>
+
     <!-- Neon macros home hero -->
     <string name="neon_kcal_left">kcal left</string>
     <string name="neon_kcal_over">kcal over</string>
