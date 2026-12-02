@@ -465,6 +465,12 @@ fun ChompassNavHost(
                         onBack = { nav.popBackStack() },
                     )
                 }
+                composable(ChompassRoutes.SETTINGS_BODY_SCANS) {
+                    app.chompass.ui.settings.BodyScansScreen(
+                        container = container,
+                        onBack = { nav.popBackStack() },
+                    )
+                }
                 composable(ChompassRoutes.SETTINGS_FOOD_LIBRARY) {
                     SavedFoodsScreen(
                         container = container,

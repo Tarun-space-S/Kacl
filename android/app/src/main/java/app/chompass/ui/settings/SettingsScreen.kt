@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.MonitorWeight
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
@@ -117,6 +118,13 @@ fun SettingsScreen(container: AppContainer, nav: NavHostController) {
                             summary = stringResource(R.string.settings_group_goals_summary),
                             icon = Icons.Outlined.Equalizer,
                             onClick = { nav.navigate(ChompassRoutes.SETTINGS_GOALS) },
+                        )
+                        HorizontalDivider()
+                        SettingsHubRow(
+                            label = stringResource(R.string.body_scan_title),
+                            summary = stringResource(R.string.body_scan_hub_summary),
+                            icon = Icons.Outlined.MonitorWeight,
+                            onClick = { nav.navigate(ChompassRoutes.SETTINGS_BODY_SCANS) },
                         )
                         HorizontalDivider()
                         SettingsHubRow(

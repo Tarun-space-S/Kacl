@@ -19,6 +19,8 @@ object ChompassRoutes {
     const val SETTINGS_COACH = "settings/coach"
     const val SETTINGS_HEALTH = "settings/health"
     const val SETTINGS_FOOD_LIBRARY = "settings/food-library"
+    /** Kacl: InBody body-composition scans, analysis and reminders. */
+    const val SETTINGS_BODY_SCANS = "settings/body-scans"
     const val SETTINGS_ABOUT = "settings/about"
     const val SETTINGS_SUPPORT = "settings/support"
     const val SETTINGS_LEGAL = "settings/legal"
@@ -58,6 +60,7 @@ object ChompassRoutes {
     fun isGoDestination(dest: String): Boolean = dest in GO_DESTINATIONS
 
     private val GO_DESTINATIONS = setOf(
+        SETTINGS_BODY_SCANS,
         HOME,
         PROGRESS,
         COACH,
