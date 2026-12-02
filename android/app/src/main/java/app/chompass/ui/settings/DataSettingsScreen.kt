@@ -158,13 +158,39 @@ fun DataSettingsScreen(
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             runCatching {
-                val text = activityContext.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                if (text.isNullOrBlank()) {
-                    importBodyMetricsMessage = activityContext.getString(R.string.import_body_metrics_empty)
-                    return@runCatching
+                var inBody: app.chompass.export.InBodyReading? = null
+                val parsed: BodyMetricsImportResult
+                if (app.chompass.export.InBodyPdfReader.isPdf(activityContext, uri)) {
+                    when (
+                        val out = app.chompass.export.InBodyPdfReader.read(activityContext, uri) { jpeg ->
+                            container.foodAnalysis.readInBodyReport(jpeg)
+                        }
+                    ) {
+                        is app.chompass.export.InBodyPdfReader.Outcome.Read -> {
+                            inBody = out.reading.completed()
+                            parsed = out.reading.toImportResult()
+                        }
+                        app.chompass.export.InBodyPdfReader.Outcome.Unreadable -> {
+                            importBodyMetricsMessage = activityContext.getString(R.string.import_inbody_unreadable)
+                            return@runCatching
+                        }
+                    }
+                } else {
+                    val text = activityContext.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                    if (text.isNullOrBlank()) {
+                        importBodyMetricsMessage = activityContext.getString(R.string.import_body_metrics_empty)
+                        return@runCatching
+                    }
+                    parsed = BodyMetricsImporter.parse(text)
                 }
-                when (val result = BodyMetricsImporter.parse(text)) {
+                when (val result = parsed) {
                     is BodyMetricsImportResult.Success -> {
+                        if (inBody != null) {
+                            // InBody is 8-electrode BIA: sets the trust band + 90-day freshness for Katch-McArdle.
+                            container.profileRepository.current()?.let { p ->
+                                container.profileRepository.save(p.copy(bodyFatMethod = app.chompass.models.BodyFatMethod.BIA_EIGHT))
+                            }
+                        }
                         val w = container.weightRepository.importFromFile(result.weights)
                         val f = container.bodyFatRepository.importFromFile(result.bodyFats)
                         val m = container.bodyMeasurementRepository.importFromFile(result.measurements)
@@ -176,13 +202,22 @@ fun DataSettingsScreen(
                         val base = activityContext.getString(
                             R.string.import_body_metrics_success, w, f, m
                         )
-                        importBodyMetricsMessage = if (c > 0) {
+                        val withComposition = if (c > 0) {
                             base + " " + activityContext.getString(
                                 R.string.import_body_metrics_success_composition, c
                             )
                         } else {
                             base
                         }
+                        importBodyMetricsMessage = inBody?.let { r ->
+                            activityContext.getString(
+                                R.string.import_inbody_summary,
+                                r.weightKg ?: 0.0,
+                                r.percentBodyFat ?: 0.0,
+                                r.skeletalMuscleMassKg ?: 0.0,
+                                (r.bmrKcal ?: 0.0).toInt(),
+                            ) + "\n" + withComposition
+                        } ?: withComposition
                     }
                     BodyMetricsImportResult.EmptyPayload -> {
                         importBodyMetricsMessage = activityContext.getString(R.string.import_body_metrics_empty)
@@ -245,7 +280,7 @@ fun DataSettingsScreen(
                 importBodyMetricsLauncher.launch(
                     arrayOf(
                         "application/json", "text/csv", "text/comma-separated-values",
-                        "text/plain", "application/octet-stream"
+                        "text/plain", "application/octet-stream", "application/pdf"
                     )
                 )
             },

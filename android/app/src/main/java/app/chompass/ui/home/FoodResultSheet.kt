@@ -72,6 +72,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.chompass.models.MealGuidance
 import app.chompass.R
 import app.chompass.models.FoodEntry
 import app.chompass.models.FoodSource
@@ -145,6 +146,8 @@ fun FoodResultSheet(
     /** #86: user's optional micro goals, shown as "(N%)" on ingredient micros. */
     optionalGoals: OptionalNutrientGoals? = null,
     dayEntries: List<FoodEntry> = emptyList(),
+    /** Today's calorie budget incl. credited activity burn; null = no eat-more/less card. */
+    dayCalorieBudget: Int? = null,
     source: FoodSource = FoodSource.TEXT_INPUT,
     /** True when the user already entered exact grams on tip strip / prior note. */
     portionPreConfirmed: Boolean = false,
@@ -1203,6 +1206,22 @@ fun FoodResultSheet(
                 }
             }
 
+            if (analysisReady && dayCalorieBudget != null && profile != null) {
+                val preview = previewEntry()
+                val guidance = MealGuidance.evaluate(
+                    mealKcal = preview.calories,
+                    mealProteinG = preview.protein,
+                    mealType = mealType,
+                    consumedBeforeKcal = dayEntries.sumOf { it.calories },
+                    consumedBeforeProteinG = dayEntries.sumOf { it.protein },
+                    dayBudgetKcal = dayCalorieBudget,
+                    dayProteinG = resolved?.targets?.proteinG ?: profile.effectiveProtein,
+                    mode = profile.trainingMode,
+                )
+                if (guidance != null) {
+                    item { MealGuidanceCard(guidance, profile.trainingMode) }
+                }
+            }
             if (onWhatIfSuggestion != null && analysisReady) {
                 item {
                     SheetPillRow(onClick = { whatIfEntry = previewEntry() }) {

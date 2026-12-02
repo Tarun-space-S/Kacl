@@ -512,6 +512,8 @@ data class HomeUiState(
         )
     }
     val gaugeBaseCalorieGoal: Int get() = gaugeBudget.base
+    /** Day budget for meal guidance: the ring's base plus activity burn credited today. */
+    val mealGuidanceBudget: Int get() = gaugeBudget.base + gaugeBudget.creditedBurn
     val displayActiveCalories: Int get() = gaugeBudget.creditedBurn
     /**
      * Today's live active burn regardless of gauge mode: measured Health Connect

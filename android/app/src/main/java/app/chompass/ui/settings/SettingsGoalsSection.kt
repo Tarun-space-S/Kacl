@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Equalizer
+import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Restaurant
@@ -58,6 +59,12 @@ internal fun SettingsGoalsSection(
                 profile?.let { p ->
                     SettingRow(stringResource(R.string.settings_weight_goal), stringResource(p.goal.displayNameRes), icon = Icons.Outlined.Equalizer, inlineMenu = true) { onOpenSheet(SettingsSheet.GOAL) }
                     HorizontalDivider()
+                    SettingRow(
+                        stringResource(R.string.settings_training_mode),
+                        stringResource(p.trainingMode?.displayNameRes ?: R.string.training_mode_off),
+                        icon = Icons.Outlined.FitnessCenter,
+                    ) { onOpenSheet(SettingsSheet.TRAINING_MODE) }
+                    HorizontalDivider()
                     SettingRow(stringResource(R.string.settings_diet_mode), stringResource(p.dietMode.displayNameRes), icon = Icons.Outlined.Restaurant) { onOpenSheet(SettingsSheet.DIET_MODE) }
                     if (p.dietMode == DietMode.KETO) {
                         HorizontalDivider()
@@ -79,6 +86,8 @@ internal fun SettingsGoalsSection(
                     HorizontalDivider()
                     ActivityLevelSettingRow(p.activityLevel, stringResource(p.activityLevel.displayNameRes)) { onOpenSheet(SettingsSheet.ACTIVITY) }
                     if (p.goal != WeightGoal.MAINTAIN) {
+                        // A training mode sets the surplus/deficit as % of TDEE, so the kg/week pace is unused.
+                        if (p.trainingMode == null) {
                         HorizontalDivider()
                         SettingRow(
                             stringResource(R.string.settings_weekly_change),
@@ -88,6 +97,7 @@ internal fun SettingsGoalsSection(
                             } ?: stringResource(R.string.settings_weekly_default),
                             icon = Icons.Outlined.Speed
                         ) { onOpenSheet(SettingsSheet.GOAL_SPEED) }
+                        }
                         HorizontalDivider()
                         SettingRow(
                             stringResource(R.string.settings_goal_weight),

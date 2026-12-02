@@ -74,3 +74,8 @@
 # the original source file name so we don't leak internal file structure.
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# ─── pdfbox-android (InBody PDF import) ───────────────────────────────────────
+-keep class com.tom_roush.pdfbox.** { *; }
+-keep class com.tom_roush.fontbox.** { *; }
+-dontwarn com.gemalto.jp2.**

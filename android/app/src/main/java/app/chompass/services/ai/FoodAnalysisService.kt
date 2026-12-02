@@ -1208,13 +1208,16 @@ class FoodAnalysisService(
         profileOverride: AiProfile? = null,
         onProgress: (FoodAnalysisProgress) -> Unit = {},
     ): FoodAnalysis {
+        val memory = personalMemoryBlock(description)
         val analysis = try {
             analyzeEntryReply(
                 op = "analyzeText",
                 imageBytesList = emptyList(),
                 onProgress = onProgress,
                 profileOverride = profileOverride,
-                rebuildPrompt = { _, _, kind -> textEntryPrompt(description, kind) },
+                rebuildPrompt = { _, _, kind ->
+                    textEntryPrompt(description, kind) + (memory?.let { "\n\n$it" } ?: "")
+                },
             )
         } catch (e: AiError) {
             // #97 A5: a long multi-item description that exhausted the recovery
@@ -1562,6 +1565,7 @@ class FoodAnalysisService(
         onProgress: (FoodAnalysisProgress) -> Unit = {},
     ): FoodAnalysis {
         val off = collectOffBarcodeContext(listOf(imageBytes), onProgress)
+        val memory = personalMemoryBlock(description)
         val analysis = try {
             analyzeEntryReply(
                 op = "analyzeFood",
@@ -1585,6 +1589,7 @@ class FoodAnalysisService(
                         """.trimIndent()
                     }
                     prompt = appendUserMealContext(prompt, description, confirmedPortionGrams)
+                    if (!singleIngredient) memory?.let { prompt = "$prompt\n\n$it" }
                     off?.promptBlock?.let { prompt = "$prompt\n\n$it" }
                     prompt
                 },
@@ -1619,6 +1624,7 @@ class FoodAnalysisService(
         val images = imageBytesList.filter { it.isNotEmpty() }
         if (images.isEmpty()) throw AiError.InvalidResponse
         val off = collectOffBarcodeContext(images, onProgress)
+        val memory = personalMemoryBlock(description)
         val analysis = try {
             analyzeEntryReply(
                 op = "analyzeFoodMulti",
@@ -1643,6 +1649,7 @@ class FoodAnalysisService(
                         """.trimIndent()
                     }
                     prompt = appendUserMealContext(prompt, description, confirmedPortionGrams)
+                    if (!singleIngredient) memory?.let { prompt = "$prompt\n\n$it" }
                     off?.promptBlock?.let { prompt = "$prompt\n\n$it" }
                     prompt
                 },
@@ -1652,6 +1659,22 @@ class FoodAnalysisService(
             throw e
         }
         return finalizeAnalysis(analysis, imageBytes = images.first(), description = description, onProgress = onProgress)
+    }
+
+    /**
+     * Personal meal memory ([PersonalMealMemory]): the user's most similar confirmed meals from
+     * the last six months, as a calibration block for the prompt. Null when nothing matches.
+     */
+    private suspend fun personalMemoryBlock(description: String?): String? {
+        val store = prefs ?: return null
+        if (description.isNullOrBlank()) return null
+        return runCatching {
+            val now = java.time.YearMonth.now()
+            val months = (0L..5L).map { now.minusMonths(it) }
+            PersonalMealMemory.promptBlock(
+                PersonalMealMemory.select(store.foodEntriesForMonths(months).first(), description)
+            )
+        }.getOrNull()
     }
 
     /**
@@ -1864,6 +1887,10 @@ class FoodAnalysisService(
         val analysis = PerfLog.measure("analyzeLabel", "parse", "chars=${raw.length}") { FoodJsonParser.parseLabel(raw) }
         return addingFallbackServingUnits(analysis, imageBytes).scaled(servingGrams)
     }
+
+    /** Reads an image-only InBody result sheet; returns the model's raw JSON reply. */
+    suspend fun readInBodyReport(jpeg: ByteArray): String =
+        callAi(app.chompass.export.InBodyReportParser.AI_PROMPT, jpeg, op = "readInBody")
 
     // -- Diet mode ---------------------------------------------------------
 

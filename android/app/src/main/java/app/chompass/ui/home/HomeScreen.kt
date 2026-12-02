@@ -2432,6 +2432,7 @@ fun HomeScreen(
             resolved = resolvedTargets,
             optionalGoals = ui.optionalNutrientGoals,
             dayEntries = ui.todayEntries,
+            dayCalorieBudget = ui.mealGuidanceBudget.takeIf { ui.profile != null && it > 0 },
             isSaving = ui.saving,
             inferringUnits = ui.inferringUnits,
             analysisPhase = ui.analysisPhase,

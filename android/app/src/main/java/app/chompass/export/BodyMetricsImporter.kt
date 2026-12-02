@@ -19,7 +19,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.UUID
 
-enum class BodyMetricsSourceFormat { NOFUD_JSON, NOFUD_CSV, OPENSCALE_CSV, GENERIC_CSV }
+enum class BodyMetricsSourceFormat { NOFUD_JSON, NOFUD_CSV, OPENSCALE_CSV, GENERIC_CSV, INBODY_PDF }
 
 sealed class BodyMetricsImportResult {
     data class Success(

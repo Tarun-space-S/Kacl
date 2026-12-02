@@ -831,6 +831,17 @@ internal fun SettingsSheets(
                         onDismiss()
                     }
                 )
+                SettingsSheet.TRAINING_MODE -> ListSheet(
+                    title = stringResource(R.string.settings_training_mode),
+                    items = listOf<app.chompass.models.TrainingMode?>(null) + app.chompass.models.TrainingMode.values(),
+                    label = { stringResource(it?.displayNameRes ?: R.string.training_mode_off) },
+                    subtitle = { stringResource(it?.subtitleRes ?: R.string.training_mode_off_subtitle) },
+                    selected = { it == ui.profile?.trainingMode },
+                    onSelect = { mode ->
+                        vm.updateProfile { it.withTrainingMode(mode) }
+                        onDismiss()
+                    },
+                )
                 SettingsSheet.DIET_MODE -> ListSheet(
                     title = stringResource(R.string.sheet_diet_mode),
                     items = DietMode.values().toList(),

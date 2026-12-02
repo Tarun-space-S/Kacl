@@ -82,6 +82,8 @@ data class UserProfile(
      *  MANUAL/UNKNOWN goals are never auto-adjusted. Default UNKNOWN so older
      *  serialized profiles decode unchanged. */
     val goalSource: GoalSource = GoalSource.UNKNOWN,
+    /** Optional bulk / cut / lean-build plan. Null = classic [goal] + [weeklyChangeKg] pace. */
+    val trainingMode: TrainingMode? = null,
 ) {
     val displayName: String get() = name?.takeIf { it.isNotEmpty() } ?: "User"
 
@@ -208,7 +210,7 @@ data class UserProfile(
 
     val tdee: Double get() = bmr * activityLevel.multiplier
 
-    val calorieAdjustment: Int get() = when (goal) {
+    val calorieAdjustment: Int get() = trainingMode?.let { (tdee * it.tdeeFraction).roundToInt() } ?: when (goal) {
         WeightGoal.MAINTAIN -> 0
         WeightGoal.LOSE -> {
             val rate = weeklyChangeKg ?: 0.5
@@ -226,6 +228,11 @@ data class UserProfile(
     val dailyCalories: Int get() = CalorieSafety.clampAuto(rawDailyCalories, bmr, tdee)
 
     private val standardProteinGoal: Int get() {
+        trainingMode?.let { mode ->
+            val total = mode.proteinPerKg * weightKg
+            val lbm = leanMassForMacrosKg
+            return (if (lbm != null) minOf(total, mode.leanMassProteinCapPerKg * lbm) else total).toInt()
+        }
         // +0.2 g/kg during cutting phase to preserve lean mass (Helms et al 2014).
         val cut = if (goal == WeightGoal.LOSE) 0.2 else 0.0
         val total = (activityLevel.proteinPerKg + cut) * weightKg
@@ -362,7 +369,8 @@ data class UserProfile(
         weeklyChangeKg, goalWeightKg, bodyFatPercentage, bodyFatUpdatedAt?.epochSecond, useBodyFatInBMR,
         bodyFatMethod, bodyFatAccuracyPoints,
         measuredLeanMassKg, leanMassUpdatedAt?.epochSecond,
-        macroPlan?.signature() ?: "-"
+        macroPlan?.signature() ?: "-",
+        trainingMode ?: "-",
     ).joinToString("|")
 
     // -- User locks (a control layer on top of the stored custom* snapshot) -----------------
@@ -600,7 +608,8 @@ data class UserProfile(
      * switch does not keep the old deficit on screen (Codeberg #3).
      */
     fun withGoal(newGoal: WeightGoal): UserProfile {
-        val redirected = when (newGoal) {
+        val base = copy(trainingMode = null)
+        val redirected = with(base) { when (newGoal) {
             WeightGoal.MAINTAIN -> copy(
                 goal = newGoal,
                 weeklyChangeKg = null,
@@ -618,8 +627,27 @@ data class UserProfile(
                     goalWeightKg = if (mismatched) null else goalWeightKg,
                 )
             }
-        }
+        } }
         return redirected.recalculatedFromFormulas()
+    }
+
+    /**
+     * Switch to a bulk / cut / lean-build plan (or back to the classic goal with null).
+     * The matching [WeightGoal] is set too so AI prompts, coach and charts keep the right
+     * direction; calories and macros are then recomputed from the formulas.
+     */
+    fun withTrainingMode(mode: TrainingMode?): UserProfile {
+        if (mode == null) return withGoal(goal)
+        val gw = goalWeightKg
+        val mismatched = gw != null && (
+            (mode.weightGoal == WeightGoal.LOSE && gw >= weightKg) ||
+                (mode.weightGoal == WeightGoal.GAIN && gw <= weightKg)
+            )
+        return copy(
+            trainingMode = mode,
+            goal = mode.weightGoal,
+            goalWeightKg = if (mismatched) null else goalWeightKg,
+        ).recalculatedFromFormulas()
     }
 
     /** Prompt fragment for Recalculate: locked fields are hard constraints. Empty if none. */

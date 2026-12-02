@@ -1,0 +1,31 @@
+# Chompass Fit — fork changelog
+
+Personal fork of [Chompass](https://codeberg.org/fitguy/chompass) (GPL-3.0-or-later).
+Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what the
+fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
+`release.yml` workflow builds the APK and attaches it to a GitHub Release.
+
+## [v0.1.0] - 2026-12-02
+
+### Added
+
+- **Training modes** (Settings → Goals → Training mode): Cut (≈20 % under
+  maintenance, 2.2 g/kg protein), Lean mass build (≈7 % over, 2.0 g/kg) and
+  Bulk (≈15 % over, 1.8 g/kg). Calories are a percentage of TDEE instead of a
+  kg/week pace; protein is still capped by lean mass. BMR uses Katch-McArdle
+  whenever a fresh body-fat or lean-mass reading exists.
+- **InBody PDF import** (Settings → Data → Import body metrics, pick the PDF):
+  reads weight, body-fat %, body-fat mass, skeletal muscle mass, fat-free mass,
+  total body water, BMR and visceral fat level. Text PDFs (LookinBody export)
+  are parsed on the phone; image-only PDFs are read by the selected AI model
+  (on-device Gemma works offline). Sets the body-fat method to 8-electrode BIA.
+- **Personal meal memory**: each photo/text analysis gets the user's most
+  similar confirmed meals (their note, ingredients, grams and saved kcal) as
+  calibration examples, so estimates converge on the user's real recipes and
+  portions the more they log and correct.
+- **Meal guidance card** on the meal review sheet: "eat ~N kcal less",
+  "room for ~N kcal more" or "fits your plan", based on the training mode,
+  the meal slot's share of the day, what is already logged and today's
+  activity burn from Health Connect; plus a protein top-up hint.
+- GitHub Actions: `ci.yml` (unit tests + debug build) and `release.yml`
+  (tag → APK on a GitHub Release), modelled on the Promises repo.

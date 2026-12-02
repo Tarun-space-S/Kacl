@@ -220,6 +220,8 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.haze)
     implementation(libs.coil.compose)
+    // InBody PDF import: text layer extraction (personal-fitness fork).
+    implementation(libs.pdfbox.android)
     // Gson is only used by the debug on-device LLM smoke test (src/debug).
     debugImplementation(libs.gson)
     implementation(libs.androidx.compose.material.icons.extended)

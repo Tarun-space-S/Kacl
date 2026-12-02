@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the personal-fitness fork features (training modes, InBody import,
+     meal guidance). English only: other locales fall back to these. -->
+<resources>
+    <!-- Training modes -->
+    <string name="settings_training_mode">Training mode</string>
+    <string name="training_mode_off">Off</string>
+    <string name="training_mode_off_subtitle">Use the weight goal and weekly pace above</string>
+    <string name="training_mode_cut">Cut</string>
+    <string name="training_mode_cut_subtitle">About 20% under maintenance, 2.2 g protein per kg. Lose fat, keep muscle.</string>
+    <string name="training_mode_lean_build">Lean mass build</string>
+    <string name="training_mode_lean_build_subtitle">About 7% over maintenance, 2.0 g protein per kg. Slow muscle gain, little fat.</string>
+    <string name="training_mode_bulk">Bulk</string>
+    <string name="training_mode_bulk_subtitle">About 15% over maintenance, 1.8 g protein per kg. Faster size and strength gain.</string>
+
+    <!-- Meal guidance on the review sheet -->
+    <string name="meal_guidance_reduce">Eat about %1$d kcal less of this</string>
+    <string name="meal_guidance_increase">Room for about %1$d kcal more</string>
+    <string name="meal_guidance_on_track">This meal fits your plan</string>
+    <string name="meal_guidance_plan">your plan</string>
+    <string name="meal_guidance_detail">For %1$s this meal should be about %2$d kcal. After it: %3$d kcal left today.</string>
+    <string name="meal_guidance_protein">Add about %1$d g protein to stay on target.</string>
+
+    <!-- InBody PDF import -->
+    <string name="import_inbody_summary">InBody: %1$.1f kg, %2$.1f%% body fat, %3$.1f kg skeletal muscle, BMR %4$d kcal. Open Goals and tap Recalculate to use it.</string>
+    <string name="import_inbody_unreadable">Couldn\'t read this InBody PDF. Try the PDF exported from LookinBody, or set an AI provider (on-device works) so a scanned report can be read.</string>
+</resources>
