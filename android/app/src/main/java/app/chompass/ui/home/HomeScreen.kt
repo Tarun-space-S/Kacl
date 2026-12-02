@@ -716,79 +716,8 @@ fun HomeScreen(
                             }
                         }
                 ) {
-                    // Decorative day-swipe affordance: the chevrons fade with the
-                    // hero drag handler's reachability (backward is always allowed;
-                    // forward stops at the diary's today limit). Decorative only —
-                    // TalkBack prev/next-day actions live on the hero region.
-                    Row(
-                        Modifier.padding(horizontal = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        DaySwipeChevron(backward = true, visible = true)
-                        Spacer(Modifier.width(2.dp))
-                        AnimatedContent(
-                            targetState = selectedDate,
-                            transitionSpec = {
-                                val dir = if (targetState > initialState) 1 else -1
-                                (fadeIn(animationSpec = AppMotion.spatialSpring()) +
-                                    slideInHorizontally(animationSpec = AppMotion.spatialSpring()) { dir * it / 8 })
-                                    .togetherWith(
-                                        fadeOut(animationSpec = AppMotion.spatialSpring()) +
-                                            slideOutHorizontally(animationSpec = AppMotion.spatialSpring()) { -dir * it / 8 },
-                                    )
-                            },
-                            label = "dayCaption",
-                            contentAlignment = Alignment.CenterStart,
-                        ) { date ->
-                            if (date == today) {
-                                Text(
-                                    stringResource(R.string.home_today),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            } else {
-                                val jumpCd = stringResource(R.string.home_jump_to_today)
-                                // Date plus a Today pill: the whole strip jumps back,
-                                // not just the date text.
-                                Row(
-                                    Modifier
-                                        .clickable { vm.setSelectedDate(LocalDate.now()) }
-                                        .semantics { contentDescription = jumpCd },
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        date.format(LocaleFormat.mediumDate()),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Surface(
-                                        shape = CapsuleShape,
-                                        color = MaterialTheme.colorScheme.primaryContainer,
-                                    ) {
-                                        Row(
-                                            Modifier.padding(start = 8.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            Text(
-                                                stringResource(R.string.home_today),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            )
-                                            Icon(
-                                                Icons.AutoMirrored.Outlined.Reply,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                                modifier = Modifier.size(14.dp),
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        Spacer(Modifier.width(2.dp))
-                        DaySwipeChevron(backward = false, visible = canSwipeForward)
-                    }
+                    // Kacl: the old "< Today >" caption row is gone; the week strip header
+                    // shows the month, a date picker and a Today button. Swiping still changes day.
                     val baseGoal = ui.gaugeBaseCalorieGoal
                     val activeCalories = ui.displayActiveCalories
                     val calorieMode = ui.effectiveCalorieMode
