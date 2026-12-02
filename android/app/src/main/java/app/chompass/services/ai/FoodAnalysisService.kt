@@ -1562,10 +1562,12 @@ class FoodAnalysisService(
         confirmedPortionGrams: Double? = null,
         /** One-off profile override (queue "Run with…"); null = active profile. */
         profileOverride: AiProfile? = null,
+        /** False for the accuracy check: memory would hand the model the saved answer. */
+        usePersonalMemory: Boolean = true,
         onProgress: (FoodAnalysisProgress) -> Unit = {},
     ): FoodAnalysis {
         val off = collectOffBarcodeContext(listOf(imageBytes), onProgress)
-        val memory = personalMemoryBlock(description)
+        val memory = if (usePersonalMemory) personalMemoryBlock(description) else null
         val analysis = try {
             analyzeEntryReply(
                 op = "analyzeFood",

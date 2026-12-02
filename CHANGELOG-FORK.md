@@ -5,6 +5,16 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.1.7] - 2026-12-03
+
+### Added
+
+- Settings → AI Provider → **Check accuracy on my meals**: re-runs up to 8 saved
+  photo meals through the active model (meal memory off, so it can't see the
+  saved answer) and reports the average error against the calories you saved
+  and how many land within ±20%. Run it per model to compare E2B, E4B or a
+  cloud key on your own food.
+
 ## [v0.1.6] - 2026-12-03
 
 ### Added

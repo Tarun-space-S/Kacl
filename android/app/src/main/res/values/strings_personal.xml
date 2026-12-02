@@ -21,6 +21,12 @@
     <string name="meal_guidance_detail">For %1$s this meal should be about %2$d kcal. After it: %3$d kcal left today.</string>
     <string name="meal_guidance_protein">Add about %1$d g protein to stay on target.</string>
 
+    <!-- Model accuracy check (Settings → AI) -->
+    <string name="accuracy_check_title">Check accuracy on my meals</string>
+    <string name="accuracy_check_subtitle">Re-run up to 8 saved photo meals with this model and compare with what you saved</string>
+    <string name="accuracy_check_no_meals">No saved photo meals yet. Log a few meals with a photo first.</string>
+    <string name="accuracy_check_footer">Compared with the calories you saved. Meal memory is off for this check so the model doesn\'t see your saved answer. Switch models and run it again to compare.</string>
+
     <!-- InBody PDF import -->
     <string name="import_inbody_summary">InBody: %1$.1f kg, %2$.1f%% body fat, %3$.1f kg skeletal muscle, BMR %4$d kcal. Open Goals and tap Recalculate to use it.</string>
     <string name="import_inbody_unreadable">Couldn\'t read this InBody PDF. Try the PDF exported from LookinBody, or set an AI provider (on-device works) so a scanned report can be read.</string>

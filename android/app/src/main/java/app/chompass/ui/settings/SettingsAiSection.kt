@@ -149,6 +149,10 @@ internal fun SettingsAiSection(
                         stringResource(R.string.on_device_model_leftover_footer, leftoverGb(leftoverBytes))
                     )
                 }
+                if (ui.aiFeaturesEnabled) {
+                    HorizontalDivider()
+                    AccuracyCheckRow(vm, ui.activeModel)
+                }
     }
     SectionCard(title = stringResource(R.string.settings_section_ai_connection)) {
                 val directoryMatch = ui.directoryEntry
