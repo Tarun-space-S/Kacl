@@ -5,6 +5,26 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.5] - 2026-12-03
+
+### Added
+
+- **Body scans on Progress**: a card with your latest InBody values (weight,
+  muscle, fat, body fat %, lean mass) and the change since the previous scan,
+  a chart of the chosen measure across scans in the selected range, the trend
+  in one line, and when the next scan is due. Tap it to open Body scans.
+- **Weekly scan reminder** option.
+
+### Changed
+
+- The Body chart on Progress plots your body scans when any fall in the selected
+  range, and your manual / Health Connect entries otherwise. Log buttons open
+  Body scans while scans are shown.
+- Sparse readings (weekly or monthly) are drawn as one joined line instead of
+  separate dots.
+- Progress opens on **All** by default every time; a range you pick lasts for
+  that visit.
+
 ## [v0.2.4] - 2026-12-03
 
 ### Added
