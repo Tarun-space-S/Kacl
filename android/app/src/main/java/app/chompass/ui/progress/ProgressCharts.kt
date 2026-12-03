@@ -861,9 +861,12 @@ internal fun OverlayChartCanvas(
                     // Smoothed trend is the line; when the series is too sparse
                     // for the moving average, fall back to the raw path so the
                     // series still reads.
-                    val segments = s.trendSegments.ifEmpty {
-                        if (s.points.size >= 2) listOf(s.points) else emptyList()
-                    }
+                    // Kacl: sparse data (weekly / monthly body scans) splits the trend
+                    // into single-point segments that render as lone dots; join the raw
+                    // readings into one line instead.
+                    val useTrend = s.trendSegments.isNotEmpty() && s.trendSegments.none { it.size < 2 }
+                    val segments = if (useTrend) s.trendSegments
+                        else if (s.points.size >= 2) listOf(s.points) else listOf(s.points).filter { it.isNotEmpty() }
                     for (segment in segments) {
                         val offsets = segment.map { offsetOf(s, it) }
                         drawPath(
@@ -880,7 +883,7 @@ internal fun OverlayChartCanvas(
                             )
                         }
                     }
-                    if (s.showsDots && tailAlpha > 0f) {
+                    if (useTrend && s.showsDots && tailAlpha > 0f) {
                         s.points.forEach { p ->
                             drawCircle(
                                 s.color.copy(alpha = 0.55f * tailAlpha),

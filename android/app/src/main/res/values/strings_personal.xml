@@ -44,6 +44,29 @@
     <string name="body_scan_reminder_blurb">How often you do an InBody scan. You get a notification on the day the next one is due.</string>
     <string name="body_scan_reminder_off">Off</string>
     <string name="body_scan_reminder_weeks">Every %1$d weeks</string>
+    <string name="body_scan_reminder_week">Every week</string>
+
+    <!-- Progress: body scan dashboard -->
+    <string name="progress_body_from_scans">From your body scans. Manual entries show when no scan falls in this range.</string>
+    <string name="progress_scan_range_too_few">%1$d scan(s) in this range. Pick a longer range to see the chart.</string>
+    <string name="progress_scan_add">Add scan</string>
+    <string name="progress_scan_empty">Add an InBody report (CSV, PDF or photo) to track muscle, fat and lean mass here. A weekly scan can replace manual weigh-ins.</string>
+    <string name="progress_scan_latest">Latest %1$s · %2$d days ago</string>
+    <string name="progress_scan_due">Next %1$s</string>
+    <string name="progress_scan_overdue">Scan due</string>
+    <string name="progress_scan_weight">Weight</string>
+    <string name="progress_scan_muscle">Muscle</string>
+    <string name="progress_scan_fat">Fat</string>
+    <string name="progress_scan_pbf">Body fat</string>
+    <string name="progress_scan_lean">Lean</string>
+    <string name="progress_scan_range_change">%1$s %2$s %3$s over %4$d scans</string>
+    <string name="progress_scan_trend_recomp">Recomposition: muscle up, fat down.</string>
+    <string name="progress_scan_trend_lean_gain">Lean gain: muscle up with little fat.</string>
+    <string name="progress_scan_trend_fat_gain_muscle">Fat rising faster than muscle. Trim the surplus a little.</string>
+    <string name="progress_scan_trend_cut_clean">Clean cut: fat down, muscle held.</string>
+    <string name="progress_scan_trend_cut_muscle_loss">Losing fat and muscle. Raise protein, slow the deficit.</string>
+    <string name="progress_scan_trend_fat_gain_muscle_loss">Muscle down, fat up. Check training, sleep and protein.</string>
+    <string name="progress_scan_trend_stable">Stable since the last scan.</string>
     <string name="body_scan_next_due">Next scan due: %1$s</string>
     <string name="body_scan_allow_notifications">Allow notifications</string>
     <string name="body_scan_allow_notifications_sub">Needed for the scan reminder. Kacl cannot notify you yet.</string>

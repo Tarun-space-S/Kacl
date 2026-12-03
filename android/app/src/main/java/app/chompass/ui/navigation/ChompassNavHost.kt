@@ -373,6 +373,9 @@ fun ChompassNavHost(
                         onOpenCustomize = {
                             nav.navigate(ChompassRoutes.CUSTOMIZE_PROGRESS) { launchSingleTop = true }
                         },
+                        onOpenBodyScans = {
+                            nav.navigate(ChompassRoutes.SETTINGS_BODY_SCANS) { launchSingleTop = true }
+                        },
                     )
                 }
                 composable(ChompassRoutes.COACH) {

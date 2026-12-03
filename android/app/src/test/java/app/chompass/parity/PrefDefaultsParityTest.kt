@@ -55,9 +55,9 @@ class PrefDefaultsParityTest {
         assertEquals(f.getInt("mealLunchStart"), MealSchedule.DEFAULT_LUNCH_START)
         assertEquals(f.getInt("mealDinnerStart"), MealSchedule.DEFAULT_DINNER_START)
         assertEquals(f.getInt("mealSnackStart"), MealSchedule.DEFAULT_SNACK_START)
-        assertEquals("1W", f.getString("progressDefaultRangeId"))
+        assertEquals("All", f.getString("progressDefaultRangeId"))
         assertEquals(
-            app.chompass.ui.progress.TimeRange.WEEK.storageId,
+            app.chompass.ui.progress.TimeRange.ALL_TIME.storageId,
             f.getString("progressDefaultRangeId"),
         )
         // Body-measurement plots are off by default (empty enabled-site set).

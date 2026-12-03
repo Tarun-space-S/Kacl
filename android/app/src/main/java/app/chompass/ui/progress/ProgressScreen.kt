@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -98,7 +99,11 @@ enum class TimeRange(@StringRes val labelRes: Int, val days: Int, val storageId:
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(container: AppContainer, onOpenCustomize: (() -> Unit)? = null) {
+fun ProgressScreen(
+    container: AppContainer,
+    onOpenCustomize: (() -> Unit)? = null,
+    onOpenBodyScans: (() -> Unit)? = null,
+) {
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.Factory(container))
     val ui by vm.ui.collectAsState()
     val activity by vm.activity.collectAsState()
@@ -120,6 +125,29 @@ fun ProgressScreen(container: AppContainer, onOpenCustomize: (() -> Unit)? = nul
     val allWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
     val allBodyFats by container.bodyFatRepository.entries.collectAsState(initial = emptyList())
     val allMeasurements by container.bodyMeasurementRepository.entries.collectAsState(initial = emptyList())
+    // Kacl: InBody scans dashboard.
+    val bodyScans by container.inBodyScans.scans.collectAsState()
+    val scanReminderDays by container.inBodyScans.reminderDays.collectAsState(initial = 28)
+    LaunchedEffect(Unit) { container.inBodyScans.load() }
+    val scanReport = remember(bodyScans, ui.profile) {
+        app.chompass.models.InBodyAnalysis.analyse(
+            bodyScans,
+            ui.profile?.gender ?: app.chompass.models.Gender.MALE,
+            ui.profile?.trainingMode,
+        )
+    }
+    // Kacl: when body scans fall in the selected range, the Body chart plots the scans
+    // (weight + body fat %); otherwise it uses the manual / Health Connect entries.
+    val scanBody = remember(bodyScans, ui.timeRange) {
+        val (from, to) = ui.timeRange.instantRange(java.time.ZoneId.systemDefault())
+        val r = app.chompass.export.InBodyCsvParser.toImportResult(bodyScans)
+            as? app.chompass.export.BodyMetricsImportResult.Success
+        val w = r?.weights.orEmpty().filter { it.date in from..to }.sortedBy { it.date }
+        val f = r?.bodyFats.orEmpty().filter { it.date in from..to }.sortedBy { it.date }
+        if (w.isEmpty() && f.isEmpty()) null else w to f
+    }
+    val bodyWeights = scanBody?.first ?: ui.filteredWeights
+    val bodyFatsShown = scanBody?.second ?: ui.filteredBodyFats
     var editingMeasurementSite by remember { mutableStateOf<BodyMeasurement.Site?>(null) }
     var showAllWeights by remember { mutableStateOf(false) }
     var showAllBodyFats by remember { mutableStateOf(false) }
@@ -191,16 +219,24 @@ fun ProgressScreen(container: AppContainer, onOpenCustomize: (() -> Unit)? = nul
 
             item {
                 CardSection {
+                  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (scanBody != null) {
+                        Text(
+                            stringResource(R.string.progress_body_from_scans),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     BodySection(
-                        weights = ui.filteredWeights,
-                        bodyFats = ui.filteredBodyFats,
+                        weights = bodyWeights,
+                        bodyFats = bodyFatsShown,
                         measurements = ui.filteredMeasurements,
                         sites = BodyMeasurement.Site.values().filter { it in ui.measurementSites },
                         selectedKeys = ui.selectedBodySeries,
                         onToggleSeries = vm::toggleBodySeries,
                         dataLoaded = ui.dataLoaded,
-                        weightStats = ui.weightStats,
-                        bodyFatStats = ui.bodyFatStats,
+                        weightStats = if (scanBody != null) bodyWeights.toWeightStats() else ui.weightStats,
+                        bodyFatStats = if (scanBody != null) bodyFatsShown.toBodyFatStats() else ui.bodyFatStats,
                         profileBodyFatFraction = ui.profile?.bodyFatPercentage,
                         goalWeightKg = ui.profile?.goalWeightKg,
                         goalBodyFatFraction = ui.profile?.goalBodyFatPercentage,
@@ -208,12 +244,27 @@ fun ProgressScreen(container: AppContainer, onOpenCustomize: (() -> Unit)? = nul
                         useMetricWeight = weightMetric,
                         useMetricLength = heightMetric,
                         bodyFatAvailable = bodyFatAvailable,
-                        onLogWeight = { showAddDialog = true },
-                        onLogBodyFat = { showAddBodyFatDialog = true },
+                        onLogWeight = { if (scanBody != null && onOpenBodyScans != null) onOpenBodyScans() else showAddDialog = true },
+                        onLogBodyFat = { if (scanBody != null && onOpenBodyScans != null) onOpenBodyScans() else showAddBodyFatDialog = true },
                         dayTypeByDay = ui.dayTypeByDay,
                         untrackedDays = ui.untrackedDays,
                         typeColorOf = typeColorOf,
                     )
+                  }
+                }
+            }
+
+            if (onOpenBodyScans != null && (bodyScans.isNotEmpty() || ui.profile != null)) {
+                item {
+                    CardSection {
+                        BodyScanSection(
+                            scans = bodyScans,
+                            report = scanReport,
+                            timeRange = ui.timeRange,
+                            reminderDays = scanReminderDays,
+                            onOpen = onOpenBodyScans,
+                        )
+                    }
                 }
             }
 

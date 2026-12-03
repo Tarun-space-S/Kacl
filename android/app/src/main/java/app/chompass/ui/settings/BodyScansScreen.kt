@@ -192,7 +192,7 @@ fun BodyScansScreen(container: AppContainer, onBack: () -> Unit) {
                         FilterChip(
                             selected = reminderDays == d,
                             onClick = { scope.launch { store.setReminderDays(d) } },
-                            label = { Text(if (d == 0) stringResource(R.string.body_scan_reminder_off) else stringResource(R.string.body_scan_reminder_weeks, d / 7)) },
+                            label = { Text(when (d) { 0 -> stringResource(R.string.body_scan_reminder_off); 7 -> stringResource(R.string.body_scan_reminder_week); else -> stringResource(R.string.body_scan_reminder_weeks, d / 7) }) },
                         )
                     }
                 }

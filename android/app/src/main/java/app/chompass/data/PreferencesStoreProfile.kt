@@ -195,9 +195,9 @@ internal suspend fun PreferencesStore.setWeekStartDayImpl(v: app.chompass.models
     }
 }
 
-/** Settings default for Progress time range. Factory default: `1W`. */
+/** Settings default for Progress time range. Factory default: `All` (Kacl). */
 internal val PreferencesStore.progressDefaultRangeIdImpl: Flow<String> get() =
-    dataStore.data.map { it[Keys.PROGRESS_DEFAULT_RANGE_ID] ?: "1W" }
+    dataStore.data.map { it[Keys.PROGRESS_DEFAULT_RANGE_ID] ?: "All" }
 internal suspend fun PreferencesStore.setProgressDefaultRangeIdImpl(v: String) {
     dataStore.edit { it[Keys.PROGRESS_DEFAULT_RANGE_ID] = v }
 }
