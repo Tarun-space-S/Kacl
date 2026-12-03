@@ -21,6 +21,37 @@
     <string name="meal_guidance_detail">For %1$s this meal should be about %2$d kcal. After it: %3$d kcal left today.</string>
     <string name="meal_guidance_protein">Add about %1$d g protein to stay on target.</string>
 
+    <!-- InBody body scans -->
+    <string name="body_scan_title">Body scans</string>
+    <string name="body_scan_hub_summary">InBody reports, analysis, scan reminders</string>
+    <string name="body_scan_add_section">Add a scan</string>
+    <string name="body_scan_add_blurb">Add the CSV export from the InBody app (imports every scan in it), the result sheet PDF, or a photo or screenshot of the sheet (read by your AI model). Weight, body fat and lean mass go into your history and calorie maths.</string>
+    <string name="body_scan_add">Add InBody report</string>
+    <string name="body_scan_add_formats">CSV, PDF or image</string>
+    <string name="body_scan_reading">Reading the report…</string>
+    <string name="body_scan_imported">Read %1$d scan(s), %2$d new. Weight, body fat and lean mass updated.</string>
+    <string name="body_scan_import_failed">Could not import: %1$s</string>
+    <string name="body_scan_unknown_file">This does not look like an InBody report.</string>
+    <string name="body_scan_image_unreadable">The AI model could not read this image. Try a sharper screenshot or the CSV export.</string>
+    <string name="body_scan_latest">Latest scan · %1$s</string>
+    <string name="body_scan_analysis">Analysis</string>
+    <string name="body_scan_apply">Update my calorie targets</string>
+    <string name="body_scan_apply_sub">Recalculate goals from the lean mass in this scan (Katch-McArdle BMR)</string>
+    <string name="body_scan_applied">Targets updated: %1$d kcal a day.</string>
+    <string name="body_scan_switch_mode">Switch to %1$s</string>
+    <string name="body_scan_history">History (%1$d scans)</string>
+    <string name="body_scan_reminder_section">Scan reminders</string>
+    <string name="body_scan_reminder_blurb">How often you do an InBody scan. You get a notification on the day the next one is due.</string>
+    <string name="body_scan_reminder_off">Off</string>
+    <string name="body_scan_reminder_weeks">Every %1$d weeks</string>
+    <string name="body_scan_next_due">Next scan due: %1$s</string>
+    <string name="body_scan_allow_notifications">Allow notifications</string>
+    <string name="body_scan_allow_notifications_sub">Needed for the scan reminder. Kacl cannot notify you yet.</string>
+    <string name="body_scan_channel">Body scan reminders</string>
+    <string name="body_scan_due_title">Time for your body scan</string>
+    <string name="body_scan_due_text">Your InBody scan is due. Add the report in Kacl to update your plan.</string>
+    <string name="body_scan_first_text">Add your first InBody report to personalise your plan.</string>
+
     <!-- Google Drive backup (Settings → Sync) -->
     <string name="drive_backup_section">Google Drive backup</string>
     <string name="drive_backup_blurb">Pick a folder in your Google Drive once and Kacl keeps one backup file there, updated on each backup. It uses the Google account on this phone; the Drive app uploads the file when you are online. Photos are not included. To restore, open this screen and use Import sync JSON with it.</string>

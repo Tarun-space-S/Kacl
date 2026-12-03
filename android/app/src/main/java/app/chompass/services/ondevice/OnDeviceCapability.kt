@@ -22,6 +22,13 @@ import com.google.ai.edge.litertlm.Backend
  * device pass is outstanding (docs/ON_DEVICE_LLM.md device coverage note).
  */
 object OnDeviceCapability {
+    /**
+     * Kacl: on 12 GB+ phones availMem badly under-counts what a load can get — most RAM sits in
+     * cached background apps the system reclaims on demand (a 16 GB Pixel showed ~3 GB
+     * "available" with ~11 GB reclaimable). There the system lowMemory flag is the only gate.
+     */
+    private const val LARGE_DEVICE_BYTES = 11L * 1024 * 1024 * 1024
+
     /** Usable-RAM floor ≈ "6 GB marketed" — coarse provider-level gate (E2B). */
     private const val MIN_RAM_BYTES = 4L * 1024 * 1024 * 1024
 
@@ -138,6 +145,7 @@ object OnDeviceCapability {
         val info = ActivityManager.MemoryInfo()
         am.getMemoryInfo(info)
         if (info.lowMemory) return false
+        if (info.totalMem >= LARGE_DEVICE_BYTES) return true
         return info.availMem >= (if (modelResident) 0L else entry.sizeBytes) + visionMemoryHeadroomBytes(info.totalMem, headroomPercentOverride)
     }
 
@@ -162,6 +170,7 @@ object OnDeviceCapability {
         val info = ActivityManager.MemoryInfo()
         am.getMemoryInfo(info)
         if (info.lowMemory) return false
+        if (info.totalMem >= LARGE_DEVICE_BYTES) return true
         return info.availMem >= (if (modelResident) 0L else entry.sizeBytes) + loadMemoryHeadroomBytes(info.totalMem, headroomPercentOverride)
     }
 }

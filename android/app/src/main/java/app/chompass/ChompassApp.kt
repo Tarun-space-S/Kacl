@@ -45,6 +45,7 @@ import app.chompass.services.WaterReminderPlanner
 import app.chompass.services.WidgetSnapshotWriter
 import app.chompass.services.ai.ChatService
 import app.chompass.services.ai.FoodAnalysisService
+import app.chompass.data.InBodyScanStore
 import app.chompass.services.ai.ProviderDirectory
 import app.chompass.services.grounding.FoodDatabaseSearch
 import app.chompass.services.grounding.GroundedFoodEntryService
@@ -118,6 +119,7 @@ class ChompassApp : Application() {
         }
         seedDebugGeminiKeyIfNeeded()
         container.notifications.createChannels()
+        app.chompass.services.BodyScanReminderWorker.schedule(this)
         LauncherShortcuts.publish(this)
         appScope.launch { container.prefs.migrateHomeDisplayLayoutIfNeeded() }
         appScope.launch { container.prefs.migrateCaffeineDailyLimitIfNeeded() }
@@ -319,6 +321,8 @@ class AppContainer(app: ChompassApp) {
     val packResolver: PackResolver by lazy(LazyThreadSafetyMode.NONE) { InstalledPackResolver(offlineIndexManager) }
 
     val onDeviceLlmGateway = OnDeviceLlmGateway(appContext, prefs)
+    /** Kacl: InBody scans (analysis + reminders). */
+    val inBodyScans = InBodyScanStore(appContext, prefs)
     val onDeviceModelDownloadManager = ModelDownloadManager(appContext)
     val foodAnalysis = FoodAnalysisService(
         prefs,
