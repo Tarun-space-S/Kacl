@@ -22,11 +22,11 @@ import org.robolectric.annotation.Config
 class CoachTabToggleTest {
     @Test
     fun bottomTabs_hidesCoach_byDefaultShowsAll() {
-        assertEquals(4, bottomTabs(true).size)
+        assertEquals(5, bottomTabs(true).size)
         assertTrue(bottomTabs(true).any { it.route == ChompassRoutes.COACH })
 
         val hidden = bottomTabs(false)
-        assertEquals(3, hidden.size)
+        assertEquals(4, hidden.size)
         assertFalse(hidden.any { it.route == ChompassRoutes.COACH })
         assertTrue(hidden.any { it.route == ChompassRoutes.HOME })
         assertTrue(hidden.any { it.route == ChompassRoutes.PROGRESS })

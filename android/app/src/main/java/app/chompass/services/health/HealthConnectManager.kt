@@ -337,6 +337,9 @@ class HealthConnectManager(private val context: Context) {
 
     suspend fun readDailyEnergy(date: LocalDate): DailyEnergyBurn? = reader.readDailyEnergy(date)
 
+    suspend fun readEnergyRange(days: Int, endInclusive: LocalDate): List<DailyEnergyBurn> =
+        reader.readEnergyRange(days, endInclusive)
+
     suspend fun readRecentEnergySummary(days: Int = 14): HealthEnergySummary? =
         reader.readRecentEnergySummary(days)
 

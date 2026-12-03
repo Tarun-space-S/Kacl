@@ -30,6 +30,10 @@ class AdaptiveGoalsService(
     private val foodRepository: FoodRepository,
     private val weightRepository: WeightRepository,
     private val strings: (Int, Array<out Any>) -> String,
+    /** Kacl: learned maintenance (measured burn × personal correction), when available. */
+    private val learnedTdee: suspend () -> Int? = { null },
+    /** Kacl: told the outcome of every weekly check, for the Activity tab. */
+    private val onWeeklyCheck: suspend (String) -> Unit = {},
 ) {
     private var refreshInFlight = false
 
@@ -51,6 +55,7 @@ class AdaptiveGoalsService(
             val hourly = health.readHourlyActiveBackfill(prefs.healthEnergyActiveByHour.first())
             prefs.setHealthEnergyActiveByHour(hourly)
         }
+        runCatching { learnedTdee() }.getOrNull()?.let { return it }
         return summary.totalAverageCalories ?: (profile.bmr.roundToInt() + summary.activeAverageCalories)
     }
 
@@ -90,7 +95,10 @@ class AdaptiveGoalsService(
             )
             Log.d("Chompass", "adaptive: changed=${result.changed} kcal=${result.updatedCalories} ${result.message}")
             prefs.setAdaptiveGoalsLastCheckDay(today.toString())
-            if (!result.changed || result.updatedCalories == null) return result
+            if (!result.changed || result.updatedCalories == null) {
+                runCatching { onWeeklyCheck(result.message) }
+                return result
+            }
 
             prefs.saveAdaptiveGoalPreviousTargetsIfNeeded(profile)
             profileRepository.save(result.profile)
@@ -124,6 +132,7 @@ class AdaptiveGoalsService(
                     source = RecalcSheetSource.ADAPTIVE,
                 )
             )
+            runCatching { onWeeklyCheck(message) }
             return result.copy(message = message)
         } finally {
             refreshInFlight = false

@@ -27,6 +27,7 @@ import app.chompass.models.CurrentMealCatalog
 import app.chompass.models.CurrentMealSchedule
 import app.chompass.models.UserProfile
 import app.chompass.services.AdaptiveGoalResult
+import app.chompass.services.ActivityLearningService
 import app.chompass.services.AdaptiveGoalsService
 import app.chompass.services.BarcodePhotoStore
 import app.chompass.services.FastingAutoPlanner
@@ -120,6 +121,7 @@ class ChompassApp : Application() {
         seedDebugGeminiKeyIfNeeded()
         container.notifications.createChannels()
         app.chompass.services.BodyScanReminderWorker.schedule(this)
+        app.chompass.services.ActivityLearningService.schedule(this)
         LauncherShortcuts.publish(this)
         appScope.launch { container.prefs.migrateHomeDisplayLayoutIfNeeded() }
         appScope.launch { container.prefs.migrateCaffeineDailyLimitIfNeeded() }
@@ -398,6 +400,15 @@ class AppContainer(app: ChompassApp) {
         bodyCompositionRepository = bodyCompositionRepository,
         waterRepository = waterRepository,
     )
+    /** Kacl: daily activity learner (Health Connect burn vs intake + weight trend). */
+    val activityLearning = ActivityLearningService(
+        context = appContext,
+        prefs = prefs,
+        health = health,
+        profiles = profileRepository,
+        foods = foodRepository,
+        weights = weightRepository,
+    )
     private val adaptiveGoals = AdaptiveGoalsService(
         prefs = prefs,
         health = health,
@@ -405,6 +416,8 @@ class AppContainer(app: ChompassApp) {
         foodRepository = foodRepository,
         weightRepository = weightRepository,
         strings = appContext::getString,
+        learnedTdee = { activityLearning.learnedTdee() },
+        onWeeklyCheck = { activityLearning.recordWeekly(it) },
     )
 
     /**

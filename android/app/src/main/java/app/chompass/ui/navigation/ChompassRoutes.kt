@@ -4,6 +4,8 @@ object ChompassRoutes {
     const val ONBOARDING = "onboarding"
     const val HOME = "home"
     const val PROGRESS = "progress"
+    /** Kacl: Activity tab (Health Connect burn, learning, weekly adjust). */
+    const val ACTIVITY = "activity"
     const val COACH = "coach"
     const val PLAN_WEEK = "plan-week"
     const val SETTINGS = "settings"
@@ -48,7 +50,7 @@ object ChompassRoutes {
     fun notificationsRoute(from: String) = "settings/notifications?from=$from"
     fun syncRoute(from: String) = "settings/sync?from=$from"
 
-    val bottomTabs = listOf(HOME, PROGRESS, COACH, SETTINGS)
+    val bottomTabs = listOf(HOME, PROGRESS, ACTIVITY, COACH, SETTINGS)
 
     /**
      * Destinations reachable via `chompass://go/<dest>` (notification taps, deep
@@ -63,6 +65,7 @@ object ChompassRoutes {
         SETTINGS_BODY_SCANS,
         HOME,
         PROGRESS,
+        ACTIVITY,
         COACH,
         SETTINGS,
         SETTINGS_PERSONAL,

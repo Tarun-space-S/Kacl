@@ -221,6 +221,12 @@ internal class HealthConnectReader(
         return out
     }
 
+    /** Kacl: per-day active + total kcal for the last [days] days ending [endInclusive]. */
+    suspend fun readEnergyRange(days: Int, endInclusive: LocalDate): List<DailyEnergyBurn> {
+        if (client() == null || !hasEnergyRead()) return emptyList()
+        return (days - 1 downTo 0).mapNotNull { readDailyEnergy(endInclusive.minusDays(it.toLong())) }
+    }
+
     /** Active + total kilocalories for a single calendar day (today or past). */
     suspend fun readDailyEnergy(date: LocalDate): DailyEnergyBurn? {
         val c = client() ?: return null

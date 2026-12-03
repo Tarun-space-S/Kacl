@@ -378,6 +378,14 @@ fun ChompassNavHost(
                         },
                     )
                 }
+                composable(ChompassRoutes.ACTIVITY) {
+                    app.chompass.ui.progress.ActivityScreen(
+                        container = container,
+                        onOpenHealthSettings = {
+                            nav.navigate(ChompassRoutes.SETTINGS_HEALTH) { launchSingleTop = true }
+                        },
+                    )
+                }
                 composable(ChompassRoutes.COACH) {
                     if (showCoachTab) {
                         CoachScreen(container = container)

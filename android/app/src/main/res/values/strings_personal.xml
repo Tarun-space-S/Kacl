@@ -75,6 +75,47 @@
     <string name="body_scan_due_text">Your InBody scan is due. Add the report in Kacl to update your plan.</string>
     <string name="body_scan_first_text">Add your first InBody report to personalise your plan.</string>
 
+    <!-- Activity tab -->
+    <string name="nav_activity">Activity</string>
+    <string name="acttab_title">Activity</string>
+    <string name="acttab_connect_title">Connect Health Connect</string>
+    <string name="acttab_connect_body">Kacl reads calories burned, steps and workouts from Health Connect. Link Google Fit (or your watch app) to Health Connect, then allow Kacl to read active and total calories.</string>
+    <string name="acttab_connect_button">Open Health settings</string>
+    <string name="acttab_today">Today</string>
+    <string name="acttab_kcal_burned_so_far">kcal burned so far</string>
+    <string name="acttab_active">Active</string>
+    <string name="acttab_resting">Resting</string>
+    <string name="acttab_steps">Steps</string>
+    <string name="acttab_exercise_min">Workout min</string>
+    <string name="acttab_eaten">Eaten</string>
+    <string name="acttab_source">From Health Connect (Google Fit, watch). Resting burn is included in the total.</string>
+    <string name="acttab_two_weeks">Last 14 days</string>
+    <string name="acttab_legend_burned">Burned</string>
+    <string name="acttab_legend_eaten">Eaten</string>
+    <string name="acttab_avg_burn">Avg burned</string>
+    <string name="acttab_avg_eaten">Avg eaten</string>
+    <string name="acttab_avg_balance">Eaten vs burned</string>
+    <string name="acttab_avg_steps">Avg steps</string>
+    <string name="acttab_learned_title">What Kacl has learned</string>
+    <string name="acttab_learned_measured">Tracker burn</string>
+    <string name="acttab_learned_measured_sub">Average daily burn from Health Connect over the last 14 days</string>
+    <string name="acttab_learned_uncorrected">Using tracker burn as is until there is enough food and weight data to check it</string>
+    <string name="acttab_learned_balance">Food + weight maintenance</string>
+    <string name="acttab_learned_balance_sub">What you ate minus how your weight moved, last 4 weeks (%1$d logged days)</string>
+    <string name="acttab_learned_balance_need">Needs %1$d fully logged days and weigh-ins or scans across 10+ days</string>
+    <string name="acttab_learned_maintenance">Your learned maintenance</string>
+    <string name="acttab_learned_reads_high">Your tracker reads about %1$d%% high, so Kacl corrects it</string>
+    <string name="acttab_learned_reads_low">Your tracker reads about %1$d%% low, so Kacl corrects it</string>
+    <string name="acttab_learned_accurate">Tracker burn matches your food and weight so far</string>
+    <string name="acttab_learned_footer">Updated every day from your data. %1$d learning days so far. Last update: %2$s</string>
+    <string name="acttab_weekly_title">Adjust my targets weekly</string>
+    <string name="acttab_weekly_sub">Once a week Kacl compares your weight trend and learned maintenance with your goal and moves your calorie target by up to 150 kcal.</string>
+    <string name="acttab_weekly_current">Current target: %1$d kcal a day</string>
+    <string name="acttab_weekly_dates">Last check %1$s · next %2$s</string>
+    <string name="acttab_weekly_never">First check runs the next time the app opens.</string>
+    <string name="acttab_weekly_check_now">Check now</string>
+    <string name="acttab_weekly_checking">Checking…</string>
+
     <!-- Google Drive backup (Settings → Sync) -->
     <string name="drive_backup_section">Google Drive backup</string>
     <string name="drive_backup_blurb">Pick a folder in your Google Drive once and Kacl keeps one backup file there, updated on each backup. It uses the Google account on this phone; the Drive app uploads the file when you are online. Photos are not included. To restore, open this screen and use Import sync JSON with it.</string>

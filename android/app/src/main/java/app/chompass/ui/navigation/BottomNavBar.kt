@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -33,6 +34,7 @@ data class BottomTab(val route: String, val icon: ImageVector, @get:StringRes va
 val BottomTabs = listOf(
     BottomTab(ChompassRoutes.HOME, Icons.Filled.Home, R.string.nav_home),
     BottomTab(ChompassRoutes.PROGRESS, Icons.Filled.BarChart, R.string.nav_progress),
+    BottomTab(ChompassRoutes.ACTIVITY, Icons.Filled.LocalFireDepartment, R.string.nav_activity),
     BottomTab(ChompassRoutes.COACH, Icons.Filled.Forum, R.string.nav_coach),
     BottomTab(ChompassRoutes.SETTINGS, Icons.Filled.Settings, R.string.nav_settings),
 )
