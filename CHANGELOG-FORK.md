@@ -5,6 +5,36 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.7] - 2026-12-04
+
+### Added
+
+- **Kacl's own burn estimate** on the Activity tab: resting calories from your
+  BMR, each workout's calories from your watch's heart rate (Keytel formula) or
+  the workout type, and walking from steps outside workouts. Each workout is
+  listed with its length and average heart rate; the tracker's own total is
+  shown for comparison. Needs the new Health Connect heart-rate permission
+  (Kacl asks once after updating).
+- **Pick any day** on the Activity tab with the same week calendar as Home, or
+  tap a bar in the chart. The 14-day chart ends on the selected day and now
+  includes today.
+- **Sync button** in the Activity tab's top-right corner, with the last sync
+  time.
+
+### Changed
+
+- Background Health Connect sync runs every hour (was every 6 hours) and also
+  refreshes the Activity history.
+- The daily learner and weekly target check use the new burn estimate.
+- README: Activity guide, how calories burned are calculated, new screenshots.
+
+### Fixed
+
+- "Burned so far" today counted resting calories up to midnight (e.g. 1,542
+  kcal at 2 am); it now counts only the hours so far.
+- NoiseFit workouts: football saved as "American football" is named Football,
+  and steps during workouts are no longer also counted as walking.
+
 ## [v0.2.6] - 2026-12-04
 
 ### Added
