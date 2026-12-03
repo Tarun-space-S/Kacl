@@ -77,7 +77,8 @@ Recipes**, scan a **Barcode**, or take a **Photo** of the plate and let the AI e
 Before you save, the review sheet shows the **eat more / eat less** card for your mode.
 
 <p>
-  <img src="docs/screenshots/kacl/home.png" width="220" alt="Home: calories and macros left today">
+  <img src="docs/screenshots/kacl/home.png" width="220" alt="Home: a logged day with calories and macros">
+  <img src="docs/screenshots/kacl/home-meals.png" width="220" alt="Home: meals grouped by lunch, dinner and snack">
   <img src="docs/screenshots/kacl/add-food.png" width="220" alt="Add food: search, photo, barcode, recents">
 </p>
 
