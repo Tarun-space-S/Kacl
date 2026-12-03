@@ -12,6 +12,13 @@ no ads, no analytics.
 [![Release](https://github.com/Tarun-space-S/Kacl/actions/workflows/release.yml/badge.svg)](https://github.com/Tarun-space-S/Kacl/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](LICENSE)
 
+<p align="center">
+  <img src="docs/screenshots/kacl/home.png" width="200" alt="Home: calories left and today's meals">
+  <img src="docs/screenshots/kacl/progress-body-scans.png" width="200" alt="Progress: body scan dashboard">
+  <img src="docs/screenshots/kacl/activity-today.png" width="200" alt="Activity: calories burned today and the last 14 days">
+  <img src="docs/screenshots/kacl/body-scans.png" width="200" alt="Body scans: latest InBody scan and analysis">
+</p>
+
 ## What Kacl adds
 
 | Feature | Where | What it does |
@@ -38,27 +45,106 @@ progress charts, water/caffeine/fasting trackers, diary export and optional WebD
 Updates install over the previous version as long as releases are signed with the same key
 (see [Releasing](#releasing)).
 
-## First-time setup
+## How to use Kacl
+
+The app has five tabs: **Home** (today's food), **Progress** (body and trends),
+**Activity** (calories burned and what Kacl has learned), **Coach** (chat about your plan)
+and **Settings**.
+
+### 1. First-time setup (about 5 minutes)
 
 1. **Profile**: finish onboarding (height, weight, age, activity level).
-2. **InBody**: Settings → Data → **Import body metrics** → pick your InBody PDF. Then open
-   Settings → Goals and tap **Recalculate** so the targets use your measured body fat
-   (BMR switches to Katch-McArdle: `370 + 21.6 × lean mass kg`).
-3. **Mode**: Settings → Goals → **Training mode** → Cut, Lean mass build or Bulk.
-4. **On-device AI** (the default on supported phones): Settings → AI & Speech → **On-Device (Private)** → download Gemma 4
-   (E2B ≈2.4 GB or E4B ≈3.4 GB, once). Needs an arm64 phone with 6 GB+ RAM. A cloud key
-   (e.g. a free Google AI Studio key) is more accurate if you're happy to use one.
-5. **Activity**: connect **Health Connect** (the replacement for the Google Fit APIs) so your
-   burned calories raise the daily budget. Sync Google Fit, Samsung Health, Fitbit etc. into
-   Health Connect from those apps.
+2. **Goal and mode**: Settings → Goals & Nutrition → set **Goal Weight**, then **Training mode**
+   → Cut, Lean mass build or Bulk.
+3. **On-device AI** (the default on supported phones): Settings → AI Provider →
+   **On-Device (Private)** → download Gemma 4 (E2B ≈2.4 GB or E4B ≈3.4 GB, once). Needs an
+   arm64 phone with 6 GB+ RAM. A cloud key (e.g. a free Google AI Studio key) is more accurate
+   if you're happy to use one.
+4. **Health Connect**: Settings → Health Data → connect and allow the permissions. Kacl reads
+   burned calories, steps and workouts from whatever syncs into Health Connect (Google Fit,
+   Samsung Health, Fitbit, your watch). Turn on syncing to Health Connect inside those apps.
+5. **First body scan** (optional, recommended): see [Body scans](#4-body-scans-weekly-or-whenever-you-scan).
 
-### Logging tips for better estimates
+<p>
+  <img src="docs/screenshots/kacl/settings.png" width="220" alt="Settings hub">
+  <img src="docs/screenshots/kacl/goals.png" width="220" alt="Goals & Nutrition: training mode, goal weight, adaptive goals">
+</p>
 
-- Always add a short note: ingredients, rough grams, cooking oil/ghee, e.g.
+### 2. Log food (every meal)
+
+Tap **+** on Home. Search or speak a food, pick from **Recents / Frequent / Favorites /
+Recipes**, scan a **Barcode**, or take a **Photo** of the plate and let the AI estimate it.
+Before you save, the review sheet shows the **eat more / eat less** card for your mode.
+
+<p>
+  <img src="docs/screenshots/kacl/home.png" width="220" alt="Home: calories and macros left today">
+  <img src="docs/screenshots/kacl/add-food.png" width="220" alt="Add food: search, photo, barcode, recents">
+</p>
+
+Tips for better estimates:
+
+- Add a short note with ingredients, rough grams and cooking oil/ghee, e.g.
   *"200 g basmati rice, 150 g chicken breast curry, 1 tsp ghee"*.
-- Fix the numbers on the review sheet before saving. That saved version is what the meal
+- Fix the numbers on the review sheet before saving. The saved version is what the meal
   memory learns from.
 - Put a spoon, fork or your hand in the photo for scale.
+- Log **every** meal of the day. Fully logged days are what the Activity learner uses to
+  check your tracker (see below).
+
+### 3. Check Activity (daily, nothing to do)
+
+The **Activity** tab shows calories burned so far today (active + resting), steps and workout
+minutes, and a 14-day **burned vs eaten** chart.
+
+Once a day Kacl also learns from your data. It compares the burn Health Connect reports with
+the maintenance your logged food and weight trend imply, and slowly learns how far your
+tracker reads high or low. **Your learned maintenance** is the number your targets use. It
+needs about 10 fully logged days and weigh-ins or scans spread over 10+ days before it starts
+correcting; until then it uses the tracker burn as is.
+
+Turn on **Adjust my targets weekly** and once a week Kacl moves your calorie target by up to
+150 kcal toward your goal. The card shows the current target, the last and next check, and
+what changed. **Check now** runs the check immediately.
+
+<p>
+  <img src="docs/screenshots/kacl/activity-today.png" width="220" alt="Activity: today and last 14 days">
+  <img src="docs/screenshots/kacl/activity-learned.png" width="220" alt="Activity: learned maintenance and weekly target adjustment">
+</p>
+
+### 4. Body scans (weekly, or whenever you scan)
+
+Settings → **Body scans** → **Add InBody report** and pick the CSV export from the InBody app
+(imports every scan in it), the result-sheet PDF, or a photo of the sheet. Kacl shows the
+latest scan, analyses muscle vs fat since the last and first scan, and suggests a training
+mode. From there you can **Update my calorie targets** or switch mode in one tap. Set **Scan
+reminders** (every week up to every 8 weeks) to get a notification when the next scan is due.
+
+<p>
+  <img src="docs/screenshots/kacl/body-scans.png" width="220" alt="Body scans: latest scan and analysis">
+  <img src="docs/screenshots/kacl/body-scans-reminders.png" width="220" alt="Body scans: history and reminders">
+</p>
+
+### 5. Review Progress (weekly)
+
+**Progress** opens on **All** time; use the chips to zoom to 1W–1Y. With scans, the **Body**
+chart and stats come from your scans, so you don't need to log weight by hand (manual
+weigh-ins are used when no scan falls in the range). The **Body scans** card shows the latest
+weight, muscle, fat, body fat % and lean mass with the change since the previous scan, a chart
+for the selected range, and whether a scan is due.
+
+<p>
+  <img src="docs/screenshots/kacl/progress-body.png" width="220" alt="Progress: body chart from scans">
+  <img src="docs/screenshots/kacl/progress-body-scans.png" width="220" alt="Progress: body scan dashboard">
+</p>
+
+### A typical week
+
+| When | What you do | What Kacl does |
+| --- | --- | --- |
+| Every meal | Log it on Home (photo, search or barcode) | Estimates calories, says eat more / less |
+| Every day | Nothing | Reads Health Connect burn and learns your maintenance |
+| Once a week | Do an InBody scan and add it (or weigh in) | Updates Progress, analyses muscle vs fat |
+| Once a week | Glance at Progress and Activity | Adjusts your calorie target by up to 150 kcal |
 
 ## How the numbers are calculated
 
