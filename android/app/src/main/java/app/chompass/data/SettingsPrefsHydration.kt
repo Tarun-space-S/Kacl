@@ -260,7 +260,7 @@ internal fun Preferences.toSettingsHydration(json: Json): SettingsPrefsHydration
             this[Keys.WEEK_START_DAY],
             this[Keys.WEEK_STARTS_MONDAY],
         ),
-        progressDefaultRangeId = this[Keys.PROGRESS_DEFAULT_RANGE_ID] ?: "1W",
+        progressDefaultRangeId = this[Keys.PROGRESS_DEFAULT_RANGE_ID] ?: "All",
         progressMeasurementSites = this[Keys.PROGRESS_MEASUREMENT_SITES] ?: emptySet(),
         progressNutrientAverages = this[Keys.PROGRESS_NUTRIENT_AVERAGES] ?: false,
         progressNutrientAveragesSelection =

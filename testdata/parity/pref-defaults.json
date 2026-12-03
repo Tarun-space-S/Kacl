@@ -36,7 +36,7 @@
   "mealLunchStart": 660,
   "mealDinnerStart": 900,
   "mealSnackStart": 1260,
-  "progressDefaultRangeId": "1W",
+  "progressDefaultRangeId": "All",
   "progressMeasurementSites": [],
   "progressNutrientAverages": false,
   "progressNutrientAveragesSelection": ["fiber", "sugar", "sodium"],

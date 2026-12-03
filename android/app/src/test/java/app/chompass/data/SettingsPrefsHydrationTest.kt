@@ -35,8 +35,8 @@ class SettingsPrefsHydrationTest {
         assertEquals(2_000, snap.waterDailyGoalMl)
         assertTrue(snap.coachTabEnabled)
         assertTrue(snap.aiFeaturesEnabled)
-        assertEquals("system", snap.appearanceMode)
-        assertEquals("1W", snap.progressDefaultRangeId)
+        assertEquals("oled", snap.appearanceMode)
+        assertEquals("All", snap.progressDefaultRangeId)
         assertEquals(emptySet<String>(), snap.progressMeasurementSites)
         assertFalse(snap.progressNutrientAverages)
         assertTrue(snap.progressShowGoalRule)
@@ -65,7 +65,7 @@ class SettingsPrefsHydrationTest {
     fun coldStartSnapshot_matchesFactoryDefaults() {
         val snap = emptyPreferences().toColdStartPrefs()
         assertFalse(snap.onboarded)
-        assertEquals("system", snap.appearanceMode)
+        assertEquals("oled", snap.appearanceMode)
         assertEquals("", snap.appLanguage)
         assertFalse(snap.fixedLauncherIcon)
     }

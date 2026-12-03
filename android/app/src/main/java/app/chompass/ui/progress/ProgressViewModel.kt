@@ -210,9 +210,10 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            val lastViewed = container.prefs.progressLastRangeId.first()
+            // Kacl: always open on the Settings default (All unless changed); a chip
+            // picked on the tab lasts for that visit only.
             val defaultId = container.prefs.progressDefaultRangeId.first()
-            timeRange.value = TimeRange.resolve(lastViewed, defaultId)
+            timeRange.value = TimeRange.resolve(null, defaultId)
         }
         viewModelScope.launch {
             if (container.prefs.healthConnectEnabled.first() &&
@@ -650,14 +651,14 @@ private fun ProgressSnapshot.toUiState(anchorDate: LocalDate = LocalDate.now()):
     )
 }
 
-private fun TimeRange.instantRange(zone: ZoneId, today: LocalDate = LocalDate.now()): Pair<Instant, Instant> {
+internal fun TimeRange.instantRange(zone: ZoneId, today: LocalDate = LocalDate.now()): Pair<Instant, Instant> {
     val (startDate, endDate) = dateRange(today)
     val start = startDate.atStartOfDay(zone).toInstant()
     val end = endDate.atTime(23, 59, 59).atZone(zone).toInstant()
     return start to end
 }
 
-private fun List<WeightEntry>.toWeightStats(): WeightSummaryStats {
+internal fun List<WeightEntry>.toWeightStats(): WeightSummaryStats {
     if (isEmpty()) return WeightSummaryStats()
     val first = first()
     val last = last()
@@ -668,7 +669,7 @@ private fun List<WeightEntry>.toWeightStats(): WeightSummaryStats {
     )
 }
 
-private fun List<BodyFatEntry>.toBodyFatStats(): BodyFatSummaryStats {
+internal fun List<BodyFatEntry>.toBodyFatStats(): BodyFatSummaryStats {
     if (isEmpty()) return BodyFatSummaryStats()
     val first = first()
     val last = last()

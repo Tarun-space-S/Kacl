@@ -265,7 +265,7 @@ data class SettingsUiState(
     val weekStartsOnMonday: Boolean = true,
     val weekStartDay: app.chompass.models.WeekStartDay = app.chompass.models.WeekStartDay.MONDAY,
     /** Settings default Progress range id (`1W`…`All`). */
-    val progressDefaultRangeId: String = "1W",
+    val progressDefaultRangeId: String = "All",
     /** Body-measurement sites with a Progress-tab trend plot; empty = plots off. */
     val progressMeasurementSites: Set<String> = emptySet(),
     /** Progress nutrient averages; default off. */

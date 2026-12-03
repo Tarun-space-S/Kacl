@@ -93,6 +93,6 @@ class InBodyScanStore(context: Context, private val prefs: PreferencesStore) {
     companion object {
         private val REMINDER_DAYS = intPreferencesKey("kaclScanReminderDays")
         private val LAST_REMINDER_DAY = stringPreferencesKey("kaclScanLastReminderDay")
-        val REMINDER_OPTIONS = listOf(0, 14, 28, 42, 56)
+        val REMINDER_OPTIONS = listOf(0, 7, 14, 28, 42, 56)
     }
 }
