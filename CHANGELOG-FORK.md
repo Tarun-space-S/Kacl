@@ -5,6 +5,26 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.4] - 2026-12-03
+
+### Added
+
+- **Body scans** (Settings → Body scans): add the InBody app's CSV export
+  (imports every scan in it), the result-sheet PDF, or a photo/screenshot of the
+  sheet (read by the on-device model). A sheet from the same day merges into the
+  CSV scan instead of duplicating it. Shows the latest metrics with changes, a
+  trend analysis (recomp, lean gain, fat gain, muscle loss...), left/right
+  balance, a suggested training mode, one-tap target recalculation
+  (Katch-McArdle from lean mass) and the scan history.
+- **Scan reminders**: choose every 2/4/6/8 weeks or off; a notification fires on
+  the day the next scan is due (checked twice a day and when the app opens).
+  The screen asks for notification permission if it is missing.
+
+### Changed
+
+- On-device model memory check: phones with 12 GB+ RAM only refuse to load the
+  model when Android reports low memory, instead of comparing free RAM.
+
 ## [v0.2.3] - 2026-12-03
 
 ### Added
