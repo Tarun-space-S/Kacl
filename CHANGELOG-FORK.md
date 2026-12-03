@@ -5,6 +5,23 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.6] - 2026-12-04
+
+### Added
+
+- **Activity tab** (bottom bar): today's calories burned from Health Connect /
+  Google Fit, active vs resting, steps, workout minutes and calories eaten, plus
+  a last-14-days burned vs eaten chart with averages.
+- **Daily learning**: each day Kacl compares tracker burn with the maintenance
+  implied by your logged food and weight trend, and learns a slow correction
+  factor (at most 25% either way). The tab shows your learned maintenance.
+- **Adjust my targets weekly** switch on the tab: turns on weekly Adaptive Goals
+  plus Energy Burn, and shows the last and next check with a Check now button.
+
+### Changed
+
+- Weekly Adaptive Goals uses the learned maintenance instead of raw tracker burn.
+
 ## [v0.2.5] - 2026-12-03
 
 ### Added
