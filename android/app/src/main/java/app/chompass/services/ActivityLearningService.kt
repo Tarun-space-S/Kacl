@@ -15,6 +15,11 @@ import app.chompass.data.WeightRepository
 import app.chompass.models.ActivityDay
 import app.chompass.models.ActivityLearning
 import app.chompass.models.ActivityLearningState
+import app.chompass.models.BurnEstimate
+import app.chompass.models.BurnEstimator
+import app.chompass.models.Gender
+import app.chompass.models.UserProfile
+import app.chompass.services.health.WorkoutDay
 import app.chompass.services.health.HealthConnectManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -76,6 +81,29 @@ class ActivityLearningService(
         file.writeText(json.encodeToString(Snapshot.serializer(), Snapshot(_state.value, _days.value)))
     }
 
+    /**
+     * Kacl's burn estimate for [date] (today counts only the hours so far), with the
+     * Health Connect inputs it came from. Null when steps and exercise can't be read.
+     */
+    suspend fun estimateFor(date: LocalDate, profile: UserProfile? = null): Pair<BurnEstimate, WorkoutDay>? {
+        val p = profile ?: profiles.current() ?: return null
+        val day = runCatching { health.readWorkoutDay(date) }.getOrNull() ?: return null
+        val zone = ZoneId.systemDefault()
+        val fraction = if (date == LocalDate.now(zone)) {
+            java.time.LocalTime.now(zone).toSecondOfDay() / 86400.0
+        } else 1.0
+        val estimate = BurnEstimator.estimate(
+            bmrPerDay = p.bmr,
+            dayFraction = fraction,
+            totalSteps = day.totalSteps,
+            workouts = day.workouts,
+            weightKg = p.weightKg,
+            age = p.age,
+            male = p.gender == Gender.MALE,
+        )
+        return estimate to day
+    }
+
     /** Learned maintenance for target maths, or null before there is enough burn data. */
     suspend fun learnedTdee(): Int? { load(); return _state.value.learnedTdee }
 
@@ -99,6 +127,8 @@ class ActivityLearningService(
             .mapValues { (_, list) -> list.sumOf { it.calories } }
 
         val window = (0 until WINDOW_DAYS).map { start.plusDays(it.toLong()) }
+        val profile = profiles.current()
+        val estimates = window.associateWith { d -> estimateFor(d, profile)?.first }
         val days = window.map { d ->
             val e = energy[d]
             val a = activity[d]
@@ -109,12 +139,13 @@ class ActivityLearningService(
                 steps = a?.steps ?: 0,
                 exerciseMinutes = a?.exerciseMinutes ?: 0,
                 intakeKcal = if (d.toString() in untracked) null else intakeByDay[d],
+                estimate = estimates[d],
             )
         }
         val weightPoints = weights.entries.first()
             .map { it.date.atZone(zone).toLocalDate() to it.weightKg }
             .filter { !it.first.isBefore(start) && !it.first.isAfter(today) }
-        val bmr = profiles.current()?.bmr ?: 1600.0
+        val bmr = profile?.bmr ?: 1600.0
         val next = ActivityLearning.learn(_state.value, days, weightPoints, bmr, today)
         Log.d("Kacl", "activity learn: measured=${next.measuredTdee} balance=${next.balanceTdee} factor=${next.factor} learned=${next.learnedTdee}")
 

@@ -15,7 +15,18 @@ data class ActivityDay(
     val exerciseMinutes: Int = 0,
     /** Logged food calories; null when the day was not (fully) logged. */
     val intakeKcal: Int? = null,
-)
+    /** Kacl's own estimate from workouts, heart rate and steps; null when not computed. */
+    val estimate: BurnEstimate? = null,
+) {
+    /**
+     * The day's burn: Kacl's estimate when there is one, else the tracker's total, else
+     * BMR + the tracker's active calories. Null when nothing was recorded.
+     */
+    fun burn(bmr: Double): Int? =
+        estimate?.total?.takeIf { it > 0 }
+            ?: totalKcal?.takeIf { it > 0 }
+            ?: activeKcal.takeIf { it > 0 }?.let { (bmr + it).roundToInt() }
+}
 
 /**
  * What Kacl has learned about the user's real energy use, refreshed once a day.
@@ -79,12 +90,8 @@ object ActivityLearning {
         bmr: Double,
         today: LocalDate,
     ): ActivityLearningState {
-        val burns = days.mapNotNull { d ->
-            d.totalKcal?.takeIf { it > 0 } ?: d.activeKcal.takeIf { it > 0 }?.let { (bmr + it).roundToInt() }
-        }
-        val recentBurns = days.takeLast(14).mapNotNull { d ->
-            d.totalKcal?.takeIf { it > 0 } ?: d.activeKcal.takeIf { it > 0 }?.let { (bmr + it).roundToInt() }
-        }
+        val burns = days.mapNotNull { it.burn(bmr) }
+        val recentBurns = days.takeLast(14).mapNotNull { it.burn(bmr) }
         val measured = recentBurns.takeIf { it.size >= 3 }?.average()?.roundToInt()
 
         val intakes = days.mapNotNull { it.intakeKcal?.takeIf { k -> k >= MIN_LOGGED_KCAL } }

@@ -15,7 +15,7 @@ no ads, no analytics.
 <p align="center">
   <img src="docs/screenshots/kacl/home.png" width="200" alt="Home: calories left and today's meals">
   <img src="docs/screenshots/kacl/progress-body-scans.png" width="200" alt="Progress: body scan dashboard">
-  <img src="docs/screenshots/kacl/activity-today.png" width="200" alt="Activity: calories burned today and the last 14 days">
+  <img src="docs/screenshots/kacl/activity-today.png" width="200" alt="Activity: a day's burn with workouts from heart rate">
   <img src="docs/screenshots/kacl/body-scans.png" width="200" alt="Body scans: latest InBody scan and analysis">
 </p>
 
@@ -27,7 +27,7 @@ no ads, no analytics.
 | **InBody PDF import** | Settings → Data → Import body metrics | Reads weight, body fat %, body-fat mass, skeletal muscle, fat-free mass, body water, BMR and visceral fat from your InBody report. Text PDFs are parsed directly; scanned/image PDFs are read by the AI model (on-device works). |
 | **Personal meal memory** | Automatic | Every meal you log (with your note, ingredients and corrected numbers) becomes an example. New photo/text estimates get your most similar past meals as calibration, so accuracy improves the more you log and correct. |
 | **Body scans** | Settings → Body scans | Add InBody CSV exports, result PDFs or photos of the sheet. Tracks every scan, analyses muscle vs fat trends and balance, suggests a training mode, recalculates targets, and reminds you when the next scan is due (weekly to every 8 weeks). Progress shows a scan dashboard and charts weight and body fat from your scans. |
-| **Activity** | Activity tab | Daily calories burned from Google Fit / Health Connect, burned vs eaten, a learned maintenance that corrects your tracker from your food and weight, and weekly target adjustment. |
+| **Activity** | Activity tab | Kacl's own calories-burned estimate: resting from your BMR, each workout from your watch's heart rate (or the workout type), and steps outside workouts. Pick any day from the calendar to see its burn, workouts and food; a 14-day burned vs eaten chart (tap a bar to open that day); a learned maintenance that corrects the estimate from your food and weight; weekly target adjustment. Syncs with Health Connect every hour, or tap the sync button. |
 | **Google Drive backup** | Settings → Data & Backup → Sync | Pick a Drive folder once; Kacl keeps `Kacl-backup.json` there and refreshes it daily. Restore with *Import sync JSON*. |
 | **Eat more / eat less card** | Meal review sheet, before you log | Compares the meal with its share of the day for your mode, what you've already eaten and today's activity burn from Health Connect: *"Eat about 250 kcal less"*, *"Room for about 200 kcal more"* or *"This meal fits your plan"*, plus a protein top-up hint. |
 
@@ -60,9 +60,11 @@ and **Settings**.
    **On-Device (Private)** → download Gemma 4 (E2B ≈2.4 GB or E4B ≈3.4 GB, once). Needs an
    arm64 phone with 6 GB+ RAM. A cloud key (e.g. a free Google AI Studio key) is more accurate
    if you're happy to use one.
-4. **Health Connect**: Settings → Health Data → connect and allow the permissions. Kacl reads
-   burned calories, steps and workouts from whatever syncs into Health Connect (Google Fit,
-   Samsung Health, Fitbit, your watch). Turn on syncing to Health Connect inside those apps.
+4. **Health Connect**: Settings → Health Data → connect and allow the permissions, including
+   **Heart rate** (used for workout calories). Kacl reads steps, workouts, heart rate and
+   calories from whatever writes to Health Connect (your watch app such as NoiseFit, Google
+   Fit, Samsung Health, Fitbit). Turn on Health Connect syncing inside those apps, and turn on
+   **Background sync** in Health Data so Kacl checks for new data every hour.
 5. **First body scan** (optional, recommended): see [Body scans](#4-body-scans-weekly-or-whenever-you-scan).
 
 <p>
@@ -94,21 +96,36 @@ Tips for better estimates:
 
 ### 3. Check Activity (daily, nothing to do)
 
-The **Activity** tab shows calories burned so far today (active + resting), steps and workout
-minutes, and a 14-day **burned vs eaten** chart.
+The **Activity** tab shows how many calories you burned, worked out by Kacl itself:
 
-Once a day Kacl also learns from your data. It compares the burn Health Connect reports with
-the maintenance your logged food and weight trend imply, and slowly learns how far your
-tracker reads high or low. **Your learned maintenance** is the number your targets use. It
-needs about 10 fully logged days and weigh-ins or scans spread over 10+ days before it starts
-correcting; until then it uses the tracker burn as is.
+- **Resting**: your BMR (from your latest scan), counting only the hours so far for today.
+- **Workouts**: each session from your watch, with its length and average heart rate.
+  Calories come from your heart rate (Keytel formula, using your age, weight and sex);
+  sessions without heart rate fall back to the workout type.
+- **Walking**: steps outside workouts.
+
+Watch apps often write a low total-calories number to Health Connect (NoiseFit, for example,
+leaves out workout calories), so Kacl shows that **tracker total** only for comparison.
+
+Use the **calendar** at the top (the same one as Home) to open any past day, or tap a bar in
+the **burned vs eaten** chart. The chart shows the 14 days up to the selected day, including
+today so far. Kacl syncs with Health Connect every hour in the background; tap the **sync**
+button in the top-right corner to fetch new data now (open your watch app first if a workout
+hasn't come through yet).
+
+Once a day Kacl also learns from your data. It compares the measured burn with the
+maintenance your logged food and weight trend imply, and slowly learns how far the measured
+burn reads high or low for you. **Your learned maintenance** is the number your targets use.
+It needs about 10 fully logged days and weigh-ins or scans spread over 10+ days before it
+starts correcting; until then it uses the measured burn as is.
 
 Turn on **Adjust my targets weekly** and once a week Kacl moves your calorie target by up to
 150 kcal toward your goal. The card shows the current target, the last and next check, and
 what changed. **Check now** runs the check immediately.
 
 <p>
-  <img src="docs/screenshots/kacl/activity-today.png" width="220" alt="Activity: today and last 14 days">
+  <img src="docs/screenshots/kacl/activity-today.png" width="220" alt="Activity: calendar and a day's burn with workouts from heart rate">
+  <img src="docs/screenshots/kacl/activity-chart.png" width="220" alt="Activity: 14 days of burned vs eaten up to the selected day">
   <img src="docs/screenshots/kacl/activity-learned.png" width="220" alt="Activity: learned maintenance and weekly target adjustment">
 </p>
 
@@ -143,14 +160,20 @@ for the selected range, and whether a scan is due.
 | When | What you do | What Kacl does |
 | --- | --- | --- |
 | Every meal | Log it on Home (photo, search or barcode) | Estimates calories, says eat more / less |
-| Every day | Nothing | Reads Health Connect burn and learns your maintenance |
+| Every hour | Nothing (or tap sync on Activity) | Reads workouts, heart rate and steps from Health Connect |
+| Every day | Nothing | Works out your burn and learns your maintenance |
 | Once a week | Do an InBody scan and add it (or weigh in) | Updates Progress, analyses muscle vs fat |
 | Once a week | Glance at Progress and Activity | Adjusts your calorie target by up to 150 kcal |
 
 ## How the numbers are calculated
 
 - **BMR**: Katch-McArdle with a fresh InBody / body-fat reading, otherwise Mifflin-St Jeor.
-- **TDEE**: BMR × activity factor (1.2–1.9).
+- **TDEE**: BMR × activity factor (1.2–1.9), or your learned maintenance once Activity has
+  enough data.
+- **Calories burned** (Activity): BMR for the elapsed part of the day + workout calories +
+  walking. Workout kcal/min from heart rate (Keytel 2005), e.g. for men
+  `(−55.0969 + 0.6309 × HR + 0.1988 × kg + 0.2017 × age) / 4.184`, minus resting calories for
+  the same minutes; without heart rate, MET × kg × hours. Walking ≈ 0.0005 kcal per step per kg.
 - **Daily target**: TDEE × (1 − 20 %) for Cut, × 1.07 for Lean mass build, × 1.15 for Bulk,
   clamped to a safe range (never below BMR or 1200 kcal).
 - **Meal shares** for the guidance card: breakfast 25 %, lunch 35 %, dinner 30 %, snack 10 %,
@@ -181,6 +204,8 @@ Kacl's own code lives in (under `android/app/src/main/java/app/chompass/`):
 | InBody import | `export/InBodyReportParser.kt`, `export/InBodyPdfReader.kt` |
 | Meal memory | `services/ai/PersonalMealMemory.kt` |
 | Meal guidance | `models/MealGuidance.kt`, `ui/home/MealGuidanceCard.kt` |
+| Body scans | `models/InBodyAnalysis.kt`, `ui/progress/ProgressBodyScanSection.kt`, `services/BodyScanReminderWorker.kt` |
+| Activity | `models/BurnEstimate.kt`, `models/ActivityLearning.kt`, `services/ActivityLearningService.kt`, `ui/progress/ActivityScreen.kt` |
 | Strings | `res/values/strings_personal.xml` (English only) |
 
 ### CI and releasing

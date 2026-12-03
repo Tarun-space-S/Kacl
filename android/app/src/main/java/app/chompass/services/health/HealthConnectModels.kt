@@ -61,6 +61,15 @@ data class DailyEnergyBurn(
 
 /** One day of aggregated Health Connect activity — steps plus exercise-session
  *  minutes. Daily totals only; individual records are never persisted. */
+/** Kacl: one day's steps and workout sessions for the burn estimate. */
+data class WorkoutDay(
+    val date: LocalDate,
+    val totalSteps: Long,
+    val workouts: List<app.chompass.models.WorkoutInput>,
+    /** Whether Kacl may read heart rate (otherwise workouts use the exercise type). */
+    val hasHeartRate: Boolean,
+)
+
 data class DailyActivity(
     val date: LocalDate,
     val steps: Long,

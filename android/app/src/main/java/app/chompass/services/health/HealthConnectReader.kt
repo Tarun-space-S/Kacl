@@ -7,6 +7,7 @@ import androidx.health.connect.client.records.BodyFatRecord
 import androidx.health.connect.client.records.BodyWaterMassRecord
 import androidx.health.connect.client.records.BoneMassRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HydrationRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord
 import androidx.health.connect.client.records.MealType as HCMealType
@@ -19,6 +20,7 @@ import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.AggregateGroupByDurationRequest
 import app.chompass.models.HourlyActiveHistory
+import app.chompass.models.WorkoutInput
 import java.time.Duration
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
@@ -35,6 +37,7 @@ internal class HealthConnectReader(
     private val sleepRead: String,
     private val restingHrRead: String,
     private val hydrationRead: String,
+    private val heartRateRead: String = "",
     private val hasEnergyRead: suspend () -> Boolean,
 ) {
     suspend fun readWeights(from: Instant, to: Instant): List<ExternalWeight> {
@@ -233,7 +236,10 @@ internal class HealthConnectReader(
         if (!hasEnergyRead()) return null
         val zone = ZoneId.systemDefault()
         val start = date.atStartOfDay(zone).toInstant()
-        val end = date.plusDays(1).atStartOfDay(zone).toInstant()
+        // Kacl: for today stop at now. Health Connect fills resting calories for the whole
+        // range it is asked about, so asking up to midnight counted hours not yet lived.
+        val end = minOf(date.plusDays(1).atStartOfDay(zone).toInstant(), Instant.now())
+        if (!end.isAfter(start)) return null
         val result = runCatching {
             c.aggregate(
                 AggregateRequest(
@@ -250,6 +256,62 @@ internal class HealthConnectReader(
         if (active + (total ?: 0.0) <= 0.0) return null
         return DailyEnergyBurn(date = date, active = active, total = total)
     }
+
+    /**
+     * Kacl: the inputs for [app.chompass.models.BurnEstimator] for one day: total steps and each
+     * workout session with its average heart rate and steps. Today stops at now. Null when
+     * neither steps nor exercise can be read.
+     */
+    suspend fun readWorkoutDay(date: LocalDate): WorkoutDay? {
+        val c = client() ?: return null
+        val g = granted()
+        if (stepsRead !in g && exerciseRead !in g) return null
+        val zone = ZoneId.systemDefault()
+        val start = date.atStartOfDay(zone).toInstant()
+        val end = minOf(date.plusDays(1).atStartOfDay(zone).toInstant(), Instant.now())
+        if (!end.isAfter(start)) return null
+
+        suspend fun stepsBetween(from: Instant, to: Instant): Long {
+            if (stepsRead !in g || !to.isAfter(from)) return 0
+            return runCatching {
+                c.aggregate(AggregateRequest(setOf(StepsRecord.COUNT_TOTAL), TimeRangeFilter.between(from, to)))
+            }.getOrNull()?.get(StepsRecord.COUNT_TOTAL) ?: 0
+        }
+
+        val sessions = if (exerciseRead in g) {
+            runCatching {
+                c.readRecords(ReadRecordsRequest(ExerciseSessionRecord::class, TimeRangeFilter.between(start, end))).records
+            }.getOrDefault(emptyList())
+        } else emptyList()
+        val hrSamples = if (heartRateRead in g && sessions.isNotEmpty()) {
+            runCatching {
+                c.readRecords(ReadRecordsRequest(HeartRateRecord::class, TimeRangeFilter.between(start, end))).records
+            }.getOrDefault(emptyList()).flatMap { it.samples }
+        } else emptyList()
+
+        val workouts = sessions.map { s ->
+            val from = maxOf(s.startTime, start)
+            val to = minOf(s.endTime, end)
+            val inSession = hrSamples.filter { !it.time.isBefore(from) && it.time.isBefore(to) }
+            WorkoutInput(
+                title = workoutTitle(s),
+                minutes = Duration.between(from, to).toMillis().coerceAtLeast(0) / 60000.0,
+                // A handful of samples is not enough to trust for a long session.
+                avgHr = inSession.takeIf { it.size >= 5 }?.map { it.beatsPerMinute }?.average(),
+                met = metFor(s.exerciseType),
+                steps = stepsBetween(from, to),
+                expectedSteps = ((WORKOUT_CADENCE[s.exerciseType] ?: 50) *
+                    Duration.between(from, to).toMinutes()).coerceAtLeast(0),
+            )
+        }
+        return WorkoutDay(date = date, totalSteps = stepsBetween(start, end), workouts = workouts,
+            hasHeartRate = heartRateRead in g)
+    }
+
+    private fun workoutTitle(s: ExerciseSessionRecord): String =
+        WORKOUT_NAMES[s.exerciseType] ?: "Workout"
+
+    private fun metFor(type: Int): Double = WORKOUT_METS[type] ?: 5.0
 
     /**
      * Active kcal for each clock hour of [date]. Index is the hour in
@@ -751,5 +813,64 @@ internal class HealthConnectReader(
     private companion object {
         /** Composition records landing within this gap belong to one scale session. */
         val COMPOSITION_CLUSTER_GAP: java.time.Duration = java.time.Duration.ofMinutes(10)
+
+        /** Kacl: METs (Compendium of Physical Activities) for workouts without heart rate. */
+        val WORKOUT_METS: Map<Int, Double> = mapOf(
+            ExerciseSessionRecord.EXERCISE_TYPE_SOCCER to 7.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AMERICAN to 7.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AUSTRALIAN to 7.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_RUNNING to 9.8,
+            ExerciseSessionRecord.EXERCISE_TYPE_WALKING to 3.5,
+            ExerciseSessionRecord.EXERCISE_TYPE_HIKING to 6.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_BIKING to 7.5,
+            ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL to 7.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING to 5.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING to 5.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING to 8.0,
+            ExerciseSessionRecord.EXERCISE_TYPE_YOGA to 2.5,
+            ExerciseSessionRecord.EXERCISE_TYPE_BADMINTON to 5.5,
+            ExerciseSessionRecord.EXERCISE_TYPE_CRICKET to 4.8,
+            ExerciseSessionRecord.EXERCISE_TYPE_BASKETBALL to 6.5,
+            ExerciseSessionRecord.EXERCISE_TYPE_TENNIS to 7.3,
+        )
+
+        /** Typical steps per minute, kept out of walking calories (default 50). */
+        val WORKOUT_CADENCE: Map<Int, Long> = mapOf(
+            ExerciseSessionRecord.EXERCISE_TYPE_SOCCER to 90L,
+            ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AMERICAN to 90L,
+            ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AUSTRALIAN to 90L,
+            ExerciseSessionRecord.EXERCISE_TYPE_RUNNING to 150L,
+            ExerciseSessionRecord.EXERCISE_TYPE_WALKING to 100L,
+            ExerciseSessionRecord.EXERCISE_TYPE_HIKING to 90L,
+            ExerciseSessionRecord.EXERCISE_TYPE_BIKING to 0L,
+            ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL to 0L,
+            ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING to 10L,
+            ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING to 10L,
+            ExerciseSessionRecord.EXERCISE_TYPE_YOGA to 5L,
+            ExerciseSessionRecord.EXERCISE_TYPE_BADMINTON to 60L,
+            ExerciseSessionRecord.EXERCISE_TYPE_BASKETBALL to 80L,
+            ExerciseSessionRecord.EXERCISE_TYPE_TENNIS to 60L,
+        )
+
+        val WORKOUT_NAMES: Map<Int, String> = mapOf(
+            ExerciseSessionRecord.EXERCISE_TYPE_OTHER_WORKOUT to "Workout",
+            ExerciseSessionRecord.EXERCISE_TYPE_SOCCER to "Football",
+            // NoiseFit saves football as American football.
+            ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AMERICAN to "Football",
+            ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AUSTRALIAN to "Football",
+            ExerciseSessionRecord.EXERCISE_TYPE_RUNNING to "Running",
+            ExerciseSessionRecord.EXERCISE_TYPE_WALKING to "Walking",
+            ExerciseSessionRecord.EXERCISE_TYPE_HIKING to "Hiking",
+            ExerciseSessionRecord.EXERCISE_TYPE_BIKING to "Cycling",
+            ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL to "Swimming",
+            ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING to "Strength training",
+            ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING to "Weightlifting",
+            ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING to "HIIT",
+            ExerciseSessionRecord.EXERCISE_TYPE_YOGA to "Yoga",
+            ExerciseSessionRecord.EXERCISE_TYPE_BADMINTON to "Badminton",
+            ExerciseSessionRecord.EXERCISE_TYPE_CRICKET to "Cricket",
+            ExerciseSessionRecord.EXERCISE_TYPE_BASKETBALL to "Basketball",
+            ExerciseSessionRecord.EXERCISE_TYPE_TENNIS to "Tennis",
+        )
     }
 }

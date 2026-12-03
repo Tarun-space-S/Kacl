@@ -63,6 +63,7 @@ class HealthConnectManager(private val context: Context) {
             sleepRead = sleepRead,
             restingHrRead = restingHrRead,
             hydrationRead = hydrationRead,
+            heartRateRead = heartRateRead,
             hasEnergyRead = { hasEnergyRead() },
         )
     }
@@ -111,6 +112,8 @@ class HealthConnectManager(private val context: Context) {
     private val restingHrRead = HealthPermission.getReadPermission(RestingHeartRateRecord::class)
     private val hydrationRead = HealthPermission.getReadPermission(HydrationRecord::class)
     private val hydrationWrite = HealthPermission.getWritePermission(HydrationRecord::class)
+    // Kacl: heart rate during workouts, for the burn estimate.
+    val heartRateRead = HealthPermission.getReadPermission(androidx.health.connect.client.records.HeartRateRecord::class)
     // Scale composition: read-only. The scale app owns these records, so we never
     // write them back (no write permission is requested at all).
     private val boneMassRead = HealthPermission.getReadPermission(BoneMassRecord::class)
@@ -121,7 +124,7 @@ class HealthConnectManager(private val context: Context) {
         weightRead, weightWrite, nutritionRead, nutritionWrite,
         bodyFatRead, bodyFatWrite, activeEnergyRead, totalEnergyRead,
         stepsRead, exerciseRead, heightWrite, sleepRead, restingHrRead, hydrationRead, hydrationWrite,
-        boneMassRead, bodyWaterMassRead, leanBodyMassRead
+        boneMassRead, bodyWaterMassRead, leanBodyMassRead, heartRateRead
     )
 
     /**
@@ -247,6 +250,7 @@ class HealthConnectManager(private val context: Context) {
     suspend fun hasWellnessRead(): Boolean =
         granted().let { sleepRead in it || restingHrRead in it || hydrationRead in it }
     suspend fun hasBackgroundRead(): Boolean = backgroundReadPermission in granted()
+    suspend fun hasHeartRateRead(): Boolean = heartRateRead in granted()
     suspend fun hasHistoryRead(): Boolean =
         HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY in granted()
 
@@ -340,6 +344,9 @@ class HealthConnectManager(private val context: Context) {
     suspend fun readEnergyRange(days: Int, endInclusive: LocalDate): List<DailyEnergyBurn> =
         reader.readEnergyRange(days, endInclusive)
 
+    /** Kacl: steps and workout sessions (with heart rate) for one day. */
+    suspend fun readWorkoutDay(date: LocalDate): WorkoutDay? = reader.readWorkoutDay(date)
+
     suspend fun readRecentEnergySummary(days: Int = 14): HealthEnergySummary? =
         reader.readRecentEnergySummary(days)
 
@@ -400,7 +407,8 @@ class HealthConnectManager(private val context: Context) {
          *  v8 = added HydrationRecord write permission (water sync).
          *  v9 = added BoneMass/BodyWaterMass/LeanBodyMass read calls. The manifest
          *  declarations were missing, so the system never offered those toggles and
-         *  the version stamp skipped the re-ask. v10 declares the reads and prompts. */
-        const val CURRENT_TYPES_VERSION = 10
+         *  the version stamp skipped the re-ask. v10 declares the reads and prompts.
+         *  v11 = Kacl: heart-rate read for workout calories. */
+        const val CURRENT_TYPES_VERSION = 11
     }
 }

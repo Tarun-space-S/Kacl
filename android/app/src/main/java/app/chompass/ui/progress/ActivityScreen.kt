@@ -1,5 +1,6 @@
 package app.chompass.ui.progress
 
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -31,6 +37,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -43,13 +51,17 @@ import app.chompass.AppContainer
 import app.chompass.R
 import app.chompass.models.ActivityDay
 import app.chompass.models.ActivityLearning
+import app.chompass.models.BurnEstimate
+import app.chompass.services.health.WorkoutDay
 import app.chompass.services.health.DailyActivity
 import app.chompass.services.health.DailyEnergyBurn
+import app.chompass.ui.components.WeekEnergyStrip
 import app.chompass.ui.components.contentMaxWidth
 import app.chompass.ui.navigation.BottomNavScrollPadding
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -75,30 +87,61 @@ fun ActivityScreen(container: AppContainer, onOpenHealthSettings: () -> Unit) {
     val adaptiveOn by container.prefs.adaptiveGoalsEnabled.collectAsState(initial = false)
     val energyOn by container.prefs.healthEnergyGoalsEnabled.collectAsState(initial = false)
     val lastCheck by container.prefs.adaptiveGoalsLastCheckDay.collectAsState(initial = null)
-    var todayEnergy by remember { mutableStateOf<DailyEnergyBurn?>(null) }
-    var todayActivity by remember { mutableStateOf<DailyActivity?>(null) }
+    val weekStartDay by container.prefs.weekStartDay.collectAsState(initial = app.chompass.models.WeekStartDay.MONDAY)
+    var selectedDate by remember { mutableStateOf(LocalDate.now()) }
+    // The selected day's numbers (Today card), and today's estimate for the chart's last bar.
+    var dayEnergy by remember { mutableStateOf<DailyEnergyBurn?>(null) }
+    var dayEstimate by remember { mutableStateOf<Pair<BurnEstimate, WorkoutDay>?>(null) }
+    var todayEstimate by remember { mutableStateOf<BurnEstimate?>(null) }
     var hasEnergyPermission by remember { mutableStateOf(true) }
     var busy by remember { mutableStateOf(false) }
     var checkMessage by remember { mutableStateOf<String?>(null) }
     val todayIntake by container.foodRepository.entries.collectAsState(initial = emptyList())
 
-    LaunchedEffect(hcEnabled) {
+    var syncing by remember { mutableStateOf(false) }
+    var syncedAt by remember { mutableStateOf<LocalTime?>(null) }
+    var syncFailed by remember { mutableStateOf(false) }
+
+    /** Reads today's burn and activity from Health Connect; [full] also runs the app-wide sync. */
+    suspend fun refresh(full: Boolean) {
         learner.load()
-        if (!hcEnabled) return@LaunchedEffect
+        if (!hcEnabled) return
         hasEnergyPermission = runCatching { container.health.hasEnergyRead() }.getOrDefault(false)
-        val today = LocalDate.now()
-        todayEnergy = runCatching { container.health.readDailyEnergy(today) }.getOrNull()
-        todayActivity = runCatching { container.health.readDailyActivity(1).lastOrNull() }.getOrNull()
-        runCatching { learner.learnIfNeeded() }
+        val ok = runCatching {
+            if (full) container.syncHealthConnectReads()
+            val today = LocalDate.now()
+            dayEnergy = container.health.readDailyEnergy(selectedDate)
+            dayEstimate = learner.estimateFor(selectedDate)
+            todayEstimate = if (selectedDate == today) dayEstimate?.first else learner.estimateFor(today)?.first
+            learner.learnIfNeeded(force = full)
+        }.isSuccess
+        syncFailed = !ok
+        if (ok) syncedAt = LocalTime.now()
+    }
+
+    LaunchedEffect(hcEnabled, selectedDate) { refresh(full = false) }
+    val heartRatePermission = rememberLauncherForActivityResult(container.health.permissionRequestContract()) {
+        scope.launch { refresh(full = true) }
     }
 
     val bmr = profile?.bmr ?: 0.0
-    fun burnOf(d: ActivityDay): Int? =
-        d.totalKcal?.takeIf { it > 0 } ?: d.activeKcal.takeIf { it > 0 }?.let { (bmr + it).roundToInt() }
+    fun burnOf(d: ActivityDay): Int? = d.burn(bmr)
     val today = LocalDate.now()
-    val eatenToday = todayIntake.filter {
-        it.timestamp.atZone(java.time.ZoneId.systemDefault()).toLocalDate() == today
-    }.sumOf { it.calories }
+    val zone = java.time.ZoneId.systemDefault()
+    val eatenByDay = todayIntake.groupBy { it.timestamp.atZone(zone).toLocalDate() }
+        .mapValues { (_, list) -> list.sumOf { it.calories } }
+    val eatenOnDay = eatenByDay[selectedDate] ?: 0
+    // Stored complete days plus today so far, so the chart reaches today.
+    val allDays = remember(days, todayEstimate, eatenByDay[today]) {
+        val todayRow = ActivityDay(
+            date = today.toString(),
+            steps = 0,
+            intakeKcal = eatenByDay[today],
+            estimate = todayEstimate,
+        )
+        days.filter { it.date != today.toString() } + todayRow
+    }
+    val selectDay: (LocalDate) -> Unit = { if (!it.isAfter(today)) selectedDate = it }
 
     Scaffold(containerColor = Color.Transparent) { padding ->
         LazyColumn(
@@ -107,10 +150,57 @@ fun ActivityScreen(container: AppContainer, onOpenHealthSettings: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
-                Text(
-                    stringResource(R.string.acttab_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.acttab_title),
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        val status = when {
+                            syncing -> stringResource(R.string.acttab_syncing)
+                            syncFailed -> stringResource(R.string.acttab_sync_failed)
+                            syncedAt != null -> stringResource(
+                                R.string.acttab_synced_at,
+                                syncedAt!!.format(DateTimeFormatter.ofPattern("h:mm a", Locale.getDefault())),
+                            )
+                            else -> null
+                        }
+                        if (status != null && hcEnabled) {
+                            Text(
+                                status,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (syncFailed && !syncing) MaterialTheme.colorScheme.error
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    if (hcEnabled) {
+                        IconButton(
+                            onClick = {
+                                scope.launch {
+                                    syncing = true
+                                    try { refresh(full = true) } finally { syncing = false }
+                                }
+                            },
+                            enabled = !syncing,
+                        ) {
+                            if (syncing) {
+                                CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                            } else {
+                                Icon(Icons.Outlined.Sync, contentDescription = stringResource(R.string.acttab_sync))
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
+                WeekEnergyStrip(
+                    selectedDate = selectedDate,
+                    onSelect = selectDay,
+                    weekStartDay = weekStartDay,
+                    modifier = Modifier.padding(horizontal = 0.dp),
                 )
             }
 
@@ -134,58 +224,105 @@ fun ActivityScreen(container: AppContainer, onOpenHealthSettings: () -> Unit) {
             item {
                 CardSection {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(stringResource(R.string.acttab_today), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        val total = todayEnergy?.total?.roundToInt()
-                        val active = todayEnergy?.active?.roundToInt() ?: 0
+                        val isToday = selectedDate == today
+                        Text(
+                            if (isToday) stringResource(R.string.acttab_today)
+                            else selectedDate.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        val trackerTotal = dayEnergy?.total?.roundToInt()
+                        val active = dayEnergy?.active?.roundToInt() ?: 0
+                        val est = dayEstimate?.first
+                        val shown = est?.total ?: trackerTotal ?: if (active > 0) (bmr.roundToInt() + active) else null
                         Row(verticalAlignment = Alignment.Bottom) {
                             Text(
-                                (total ?: if (active > 0) (bmr.roundToInt() + active) else null)?.let { "%,d".format(it) } ?: "—",
+                                shown?.let { "%,d".format(it) } ?: "—",
                                 fontSize = 40.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BURN,
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                stringResource(R.string.acttab_kcal_burned_so_far),
+                                stringResource(if (isToday) R.string.acttab_kcal_burned_so_far else R.string.acttab_kcal_burned),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(bottom = 8.dp),
                             )
                         }
                         StatBadgeRow(
                             listOf(
-                                stringResource(R.string.acttab_active) to "%,d".format(active),
-                                stringResource(R.string.acttab_resting) to (total?.let { "%,d".format((it - active).coerceAtLeast(0)) } ?: "—"),
-                                stringResource(R.string.acttab_steps) to (todayActivity?.steps?.let { "%,d".format(it) } ?: "—"),
-                                stringResource(R.string.acttab_exercise_min) to (todayActivity?.exerciseMinutes?.toString() ?: "—"),
-                                stringResource(R.string.acttab_eaten) to "%,d".format(eatenToday),
+                                stringResource(R.string.acttab_workouts) to (est?.workouts?.let { "%,d".format(it) } ?: "—"),
+                                stringResource(R.string.acttab_resting) to (est?.resting?.let { "%,d".format(it) } ?: "—"),
+                                stringResource(R.string.acttab_walking) to (est?.walking?.let { "%,d".format(it) } ?: "—"),
+                                stringResource(R.string.acttab_steps) to (dayEstimate?.second?.totalSteps?.let { "%,d".format(it) } ?: "—"),
+                                stringResource(R.string.acttab_eaten) to "%,d".format(eatenOnDay),
                             ),
                         )
+                        est?.workoutDetails?.forEach { w ->
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(w.title, fontWeight = FontWeight.Medium)
+                                    Text(
+                                        if (w.fromHeartRate && w.avgHr != null) stringResource(R.string.acttab_workout_line_hr, w.minutes, w.avgHr)
+                                        else stringResource(R.string.acttab_workout_line_met, w.minutes),
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Text("%,d kcal".format(w.kcal), fontWeight = FontWeight.SemiBold, color = BURN)
+                            }
+                        }
+                        val workoutDay = dayEstimate?.second
+                        if (workoutDay != null && !workoutDay.hasHeartRate) {
+                            Text(
+                                stringResource(R.string.acttab_hr_needed),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            OutlinedButton(onClick = {
+                                runCatching { heartRatePermission.launch(setOf(container.health.heartRateRead)) }
+                            }) { Text(stringResource(R.string.acttab_hr_allow)) }
+                        }
                         Text(
                             stringResource(R.string.acttab_source),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        trackerTotal?.let {
+                            Text(
+                                stringResource(R.string.acttab_tracker_total, "%,d".format(it)),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }
 
             // Last 14 complete days: burned vs eaten
-            val recent = days.takeLast(14)
+            // 14 days ending on the selected day; today's bar is the day so far.
+            val recent = allDays.filter { it.date <= selectedDate.toString() }.takeLast(14)
             if (recent.any { burnOf(it) != null }) {
                 item {
                     CardSection {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(stringResource(R.string.acttab_two_weeks), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            BurnVsEatenChart(recent, ::burnOf)
+                            Text(
+                                if (selectedDate == today) stringResource(R.string.acttab_two_weeks)
+                                else stringResource(R.string.acttab_two_weeks_to, selectedDate.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            BurnVsEatenChart(recent, ::burnOf, selected = selectedDate.toString(), onSelect = { selectDay(LocalDate.parse(it)) })
                             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                                 LegendDot(BURN, stringResource(R.string.acttab_legend_burned))
                                 LegendDot(EATEN, stringResource(R.string.acttab_legend_eaten))
                             }
-                            val burns = recent.mapNotNull(::burnOf)
-                            val eaten = recent.mapNotNull { it.intakeKcal?.takeIf { k -> k >= ActivityLearning.MIN_LOGGED_KCAL } }
+                            val complete = recent.filter { it.date != today.toString() }
+                            val burns = complete.mapNotNull(::burnOf)
+                            val eaten = complete.mapNotNull { it.intakeKcal?.takeIf { k -> k >= ActivityLearning.MIN_LOGGED_KCAL } }
                             val avgBurn = burns.takeIf { it.isNotEmpty() }?.average()?.roundToInt()
                             val avgEaten = eaten.takeIf { it.isNotEmpty() }?.average()?.roundToInt()
-                            val steps = recent.map { it.steps }.filter { it > 0 }.takeIf { it.isNotEmpty() }?.average()?.roundToInt()
+                            val steps = complete.map { it.steps }.filter { it > 0 }.takeIf { it.isNotEmpty() }?.average()?.roundToInt()
                             StatBadgeRow(
                                 listOf(
                                     stringResource(R.string.acttab_avg_burn) to (avgBurn?.let { "%,d".format(it) } ?: "—"),
@@ -308,22 +445,38 @@ private fun LegendDot(color: Color, label: String) {
 }
 
 @Composable
-private fun BurnVsEatenChart(days: List<ActivityDay>, burnOf: (ActivityDay) -> Int?) {
+private fun BurnVsEatenChart(
+    days: List<ActivityDay>,
+    burnOf: (ActivityDay) -> Int?,
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val selectedColor = MaterialTheme.colorScheme.onSurface
     val maxV = (days.mapNotNull(burnOf) + days.mapNotNull { it.intakeKcal }).maxOrNull()?.coerceAtLeast(1) ?: 1
     Column {
-        Canvas(Modifier.fillMaxWidth().height(140.dp)) {
+        Canvas(
+            Modifier.fillMaxWidth().height(140.dp).pointerInput(days) {
+                detectTapGestures { pos ->
+                    if (days.isEmpty()) return@detectTapGestures
+                    val i = (pos.x / (size.width.toFloat() / days.size)).toInt().coerceIn(0, days.size - 1)
+                    onSelect(days[i].date)
+                }
+            },
+        ) {
             val n = days.size
             val slot = size.width / n
             val barW = slot * 0.36f
             fun h(v: Int) = size.height * v / (maxV * 1.08f)
             days.forEachIndexed { i, d ->
                 val x = slot * i + slot / 2f
+                // The selected day stands out; the rest are dimmed.
+                val alpha = if (d.date == selected) 1f else 0.45f
                 burnOf(d)?.let { b ->
-                    drawRoundRect(BURN, Offset(x - barW - 1f, size.height - h(b)), Size(barW, h(b)), CornerRadius(6f, 6f))
+                    drawRoundRect(BURN.copy(alpha = alpha), Offset(x - barW - 1f, size.height - h(b)), Size(barW, h(b)), CornerRadius(6f, 6f))
                 }
                 d.intakeKcal?.takeIf { it > 0 }?.let { e ->
-                    drawRoundRect(EATEN, Offset(x + 1f, size.height - h(e)), Size(barW, h(e)), CornerRadius(6f, 6f))
+                    drawRoundRect(EATEN.copy(alpha = alpha), Offset(x + 1f, size.height - h(e)), Size(barW, h(e)), CornerRadius(6f, 6f))
                 }
             }
         }
@@ -333,7 +486,8 @@ private fun BurnVsEatenChart(days: List<ActivityDay>, burnOf: (ActivityDay) -> I
                 Text(
                     date.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
                     fontSize = 10.sp,
-                    color = labelColor,
+                    fontWeight = if (d.date == selected) FontWeight.Bold else FontWeight.Normal,
+                    color = if (d.date == selected) selectedColor else labelColor,
                     modifier = Modifier.weight(1f),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 )
