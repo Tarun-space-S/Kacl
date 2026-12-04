@@ -112,6 +112,28 @@ data class ServingUnitOption(
             return listOf(grams) + nonGram
         }
 
+        /** Kacl: how far quantity x grams-per-unit may miss the portion weight. */
+        const val PORTION_TOLERANCE = 0.25
+
+        /**
+         * Kacl: keeps the unit options consistent with the portion the macros
+         * describe. Models sometimes give one item's unit for a whole meal (a
+         * 750 g plate as "2 roti x 70 g"); any amount change then rescales the
+         * meal to 140 g. Options whose quantity x grams-per-unit misses
+         * [totalGrams] by more than 25% are dropped, and when no non-gram
+         * option is left a whole-portion "serving" option replaces them.
+         */
+        fun fitToPortion(options: List<ServingUnitOption>, totalGrams: Double?): List<ServingUnitOption> {
+            if (totalGrams == null || totalGrams <= 0 || options.isEmpty()) return options
+            val fitting = options.filter { o ->
+                val q = o.quantity
+                o.isGramUnit || q == null || q <= 0 || o.gramsPerUnit <= 0 ||
+                    kotlin.math.abs(q * o.gramsPerUnit - totalGrams) <= totalGrams * PORTION_TOLERANCE
+            }
+            if (fitting.any { it.isValid && !it.isGramUnit }) return fitting
+            return listOf(ServingUnitOption(unit = "serving", gramsPerUnit = totalGrams, quantity = 1.0))
+        }
+
         fun optionMatching(id: String, options: List<ServingUnitOption>): ServingUnitOption =
             pickerOptions(options).firstOrNull { it.id == id } ?: grams
 

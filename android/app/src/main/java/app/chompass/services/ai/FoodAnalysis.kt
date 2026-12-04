@@ -174,7 +174,31 @@ data class FoodAnalysis(
      * records and every non-barcode path; display-only.
      */
     val productMetadata: app.chompass.models.FoodProductMetadata? = null,
-)
+) {
+    /**
+     * Kacl: the same unit fit as at parse time, for results stored before it
+     * (recovered queue results): drops a selected unit that covers only part
+     * of the portion, so the review sheet keeps the meal total.
+     */
+    fun withPortionFit(): FoodAnalysis {
+        val total = servingSizeGrams?.takeIf { it > 0 } ?: return this
+        val selectedId = selectedServingUnit?.trim()?.lowercase(java.util.Locale.US) ?: return this
+        val current = servingUnitOptions.firstOrNull { it.isValid && !it.isGramUnit && it.id == selectedId } ?: return this
+        val quantity = selectedServingQuantity?.takeIf { it > 0 } ?: current.quantity?.takeIf { it > 0 } ?: return this
+        val miss = kotlin.math.abs(quantity * current.gramsPerUnit - total)
+        if (miss <= total * ServingUnitOption.PORTION_TOLERANCE) return this
+        val fitted = ServingUnitOption.fitToPortion(
+            servingUnitOptions.map { if (it.id == selectedId) it.copy(quantity = quantity) else it },
+            total,
+        )
+        val selected = fitted.firstOrNull { it.isValid && !it.isGramUnit }
+        return copy(
+            servingUnitOptions = fitted,
+            selectedServingUnit = selected?.unit,
+            selectedServingQuantity = selected?.quantityFor(total),
+        )
+    }
+}
 
 /**
  * Straight 1:1 mapping to a persistable [app.chompass.models.FoodEntry]
@@ -511,7 +535,7 @@ internal object FoodJsonParser {
             InputSanitizer.MAX_NAME_LENGTH,
         ) ?: throw AiError.InvalidResponse
         val servingSizeGrams = InputSanitizer.servingGrams(optDouble(json, "serving_size_grams")) ?: 100.0
-        val unitOptions = parseServingUnitOptions(json, servingSizeGrams)
+        val unitOptions = ServingUnitOption.fitToPortion(parseServingUnitOptions(json, servingSizeGrams), servingSizeGrams)
         val selectedOption = unitOptions.firstOrNull()
         fun optDouble(key: String): Double? =
             InputSanitizer.micro(optDouble(json, key))

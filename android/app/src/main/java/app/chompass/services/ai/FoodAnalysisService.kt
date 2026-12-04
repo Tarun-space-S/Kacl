@@ -95,6 +95,22 @@ private const val ENTRY_JSON_SCHEMA = "$ENTRY_JSON_SCHEMA_MEAL}"
 private const val ENTRY_JSON_SCHEMA_LEAN =
     """{"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"emoji":"<single specific food emoji>","unit_options":[]}"""
 
+/**
+ * Kacl: on-device schema with short dish rows, so a plate of several dishes is
+ * one meal entry with each dish as an ingredient (macros only, to stay under
+ * the on-device output cap).
+ */
+private const val ENTRY_JSON_SCHEMA_LEAN_DISHES =
+    """{"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"emoji":"<single specific food emoji>","unit_options":[],"constituents":[{"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0}]}"""
+
+private const val ENTRY_DISHES_RULE =
+    "All photos and the description are ONE meal; the top-level fields are the whole meal's total. " +
+        "If it has more than one dish or item (for example curry, rice, roti, salad), list each in " +
+        "constituents with its own calories, protein, carbs, fat and serving_size_grams; they must add " +
+        "up to the meal total. Use [] for a single dish. For a meal of several dishes, unit_options is " +
+        """[{"unit":"serving","quantity":1,"grams_per_unit":<serving_size_grams>}]; """ +
+        "never use one item's unit (roti, piece, cup) for the whole meal."
+
 private const val ENTRY_JSON_SCHEMA_WITH_CONSTITUENT_MACROS =
     """$ENTRY_JSON_SCHEMA_MEAL,"constituents":[$CONSTITUENT_ROW_MACROS]}"""
 
@@ -148,7 +164,7 @@ internal const val ENTRY_SPLIT_BATCH_ITEMS = 4
 internal const val ENTRY_SPLIT_MAX_BATCHES = 4
 
 /** Constituents JSON requested for one dispatch leg (provider + model on the wire). */
-internal enum class EntryConstituentPromptKind { NONE, MACROS, MICROS, LEAN }
+internal enum class EntryConstituentPromptKind { NONE, MACROS, MICROS, LEAN, LEAN_DISHES }
 
 /**
  * Small-cloud-model detection (goal-recalc SAFE tier + macros-only
@@ -173,7 +189,9 @@ internal fun entryConstituentPromptKind(
     provider: AIProvider,
     model: String,
 ): EntryConstituentPromptKind {
-    if (provider == AIProvider.ON_DEVICE) return EntryConstituentPromptKind.LEAN
+    if (provider == AIProvider.ON_DEVICE) {
+        return if (constituentsEnabled) EntryConstituentPromptKind.LEAN_DISHES else EntryConstituentPromptKind.LEAN
+    }
     if (!constituentsEnabled) return EntryConstituentPromptKind.NONE
     return if (isSmallCloudModel(model)) EntryConstituentPromptKind.MACROS
     else EntryConstituentPromptKind.MICROS
@@ -184,6 +202,7 @@ internal fun entryJsonSchemaFor(kind: EntryConstituentPromptKind): String = when
     EntryConstituentPromptKind.MACROS -> ENTRY_JSON_SCHEMA_WITH_CONSTITUENT_MACROS
     EntryConstituentPromptKind.MICROS -> ENTRY_JSON_SCHEMA_WITH_CONSTITUENTS
     EntryConstituentPromptKind.LEAN -> ENTRY_JSON_SCHEMA_LEAN
+    EntryConstituentPromptKind.LEAN_DISHES -> ENTRY_JSON_SCHEMA_LEAN_DISHES
 }
 
 internal fun entryConstituentsRuleFor(kind: EntryConstituentPromptKind): String = when (kind) {
@@ -191,11 +210,13 @@ internal fun entryConstituentsRuleFor(kind: EntryConstituentPromptKind): String 
     EntryConstituentPromptKind.MACROS -> ENTRY_CONSTITUENTS_RULE
     EntryConstituentPromptKind.MICROS -> "$ENTRY_CONSTITUENTS_RULE $ENTRY_CONSTITUENTS_MICROS_RULE"
     EntryConstituentPromptKind.LEAN -> ""
+    EntryConstituentPromptKind.LEAN_DISHES -> ENTRY_DISHES_RULE
 }
 
 /** #68: the lean schema has no micro fields, so no mg/mcg units sentence. */
 internal fun entryNutrientUnitsFor(kind: EntryConstituentPromptKind): String =
-    if (kind == EntryConstituentPromptKind.LEAN) ENTRY_NUTRIENT_UNITS_LEAN else ENTRY_NUTRIENT_UNITS
+    if (kind == EntryConstituentPromptKind.LEAN || kind == EntryConstituentPromptKind.LEAN_DISHES) ENTRY_NUTRIENT_UNITS_LEAN
+    else ENTRY_NUTRIENT_UNITS
 
 /**
  * Missing-field keys for the fill prompt, in stable display order. Micro
@@ -1069,12 +1090,8 @@ class FoodAnalysisService(
         return store.mealConstituentsEnabled.first()
     }
 
-    /** Parse-time gate: drop rows when the toggle is off or the selected provider is on-device. */
-    private suspend fun mealConstituentsRequested(): Boolean {
-        if (!mealConstituentsToggleOn()) return false
-        val store = prefs ?: return true
-        return store.selectedAIProvider.first() != AIProvider.ON_DEVICE
-    }
+    /** Parse-time gate: drop rows when the toggle is off (on-device now asks for dish rows too). */
+    private suspend fun mealConstituentsRequested(): Boolean = mealConstituentsToggleOn()
 
     private suspend fun entryKind(provider: AIProvider, model: String): EntryConstituentPromptKind =
         entryConstituentPromptKind(mealConstituentsToggleOn(), provider, model)
@@ -1086,6 +1103,9 @@ class FoodAnalysisService(
 
         /** MICROS-constituents attempt failed: retry with the macros-only schema. */
         MACROS_DOWNSHIFT,
+
+        /** Kacl: on-device dish-rows attempt failed: retry with the plain lean schema. */
+        LEAN_DOWNSHIFT,
     }
 
     /**
@@ -1117,6 +1137,8 @@ class FoodAnalysisService(
         // unparseable text retries once at the smaller macros-only schema.
         val microsAttempt = op in ENTRY_CONSTITUENT_OPS && attempt.kind == EntryConstituentPromptKind.MICROS
         if (downshiftAvailable && microsAttempt) return EntryRecovery.MACROS_DOWNSHIFT
+        val dishesAttempt = op in ENTRY_CONSTITUENT_OPS && attempt.kind == EntryConstituentPromptKind.LEAN_DISHES
+        if (downshiftAvailable && dishesAttempt) return EntryRecovery.LEAN_DOWNSHIFT
         return null
     }
 
@@ -1156,6 +1178,11 @@ class FoodAnalysisService(
                 EntryRecovery.MACROS_DOWNSHIFT -> {
                     downshiftAvailable = false
                     kindOverride = EntryConstituentPromptKind.MACROS
+                    nonStreaming = false
+                }
+                EntryRecovery.LEAN_DOWNSHIFT -> {
+                    downshiftAvailable = false
+                    kindOverride = EntryConstituentPromptKind.LEAN
                     nonStreaming = false
                 }
             }

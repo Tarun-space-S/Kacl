@@ -70,12 +70,14 @@ class EntryConstituentSchemaGateTest {
     }
 
     @Test
-    fun onDevice_omitsConstituentsSchema() = runBlocking {
+    fun onDevice_asksForLeanDishRows() = runBlocking {
         prefs.setSelectedAIProvider(AIProvider.ON_DEVICE)
         prefs.setSelectedAIModel(AIProvider.ON_DEVICE.defaultModel)
         prefs.setMealConstituentsEnabled(true)
         val prompt = captureAnalyzePrompt()
-        assertFalse(prompt.contains("\"constituents\""))
+        // Kacl: one meal, each dish as a short macros-only row.
+        assertTrue(prompt.contains("\"constituents\":[{\"name\":\"...\",\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0,\"serving_size_grams\":0.0}]"))
+        assertTrue(prompt.contains("ONE meal"))
         assertFalse(prompt.contains("Each constituent micronutrient MUST sum"))
         // #68: lean entry schema — no micro fields, no mg/mcg units sentence.
         assertFalse(prompt.contains("\"sodium\""))
@@ -117,11 +119,12 @@ class EntryConstituentSchemaGateTest {
             EntryConstituentPromptKind.MACROS,
             entryConstituentPromptKind(true, AIProvider.GEMINI, "gemini-3.5-flash-lite"),
         )
+        // Kacl: on-device asks for short dish rows when the toggle is on.
         assertEquals(
-            EntryConstituentPromptKind.LEAN,
+            EntryConstituentPromptKind.LEAN_DISHES,
             entryConstituentPromptKind(true, AIProvider.ON_DEVICE, AIProvider.ON_DEVICE.defaultModel),
         )
-        // On-device is lean regardless of the constituents toggle (#68).
+        // On-device stays lean with the toggle off (#68).
         assertEquals(
             EntryConstituentPromptKind.LEAN,
             entryConstituentPromptKind(false, AIProvider.ON_DEVICE, AIProvider.ON_DEVICE.defaultModel),

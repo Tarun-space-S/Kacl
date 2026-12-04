@@ -237,9 +237,11 @@ fun FoodResultSheet(
     inferringUnits: Boolean = false,
 ) {
     val placeholderName = stringResource(R.string.entry_analysis_placeholder_name)
-    val effectiveAnalysis = analysis
-        ?: partial?.toPreviewAnalysis()
-        ?: EmptyFoodAnalysisPlaceholder
+    val effectiveAnalysis = (
+        analysis
+            ?: partial?.toPreviewAnalysis()
+            ?: EmptyFoodAnalysisPlaceholder
+        ).withPortionFit()
     val bitmap = rememberDecodedBitmap(imageBytes)
     // Codeberg #14: hoisted so the bottom-edge sheet-drag blocker can read it.
     val listState = rememberLazyListState()
