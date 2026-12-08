@@ -139,6 +139,28 @@ class OnDeviceLlmClient(
         }
     }
 
+    /** Kacl: all photos of one meal, then the prompt, in one message (GPU vision). */
+    override suspend fun generateWithImages(
+        userPrompt: String,
+        images: List<ByteArray>,
+        systemPrompt: String,
+    ): String = withContext(Dispatchers.Default) {
+        require(enableVision) { "Vision not enabled — construct OnDeviceLlmClient with enableVision=true" }
+        require(images.isNotEmpty()) { "At least one image required" }
+        val active = engine ?: error("Engine not initialized — call ensureLoaded() first")
+        Log.i(
+            ON_DEVICE_LLM_TAG,
+            "op=ondevice_llm phase=visionSend backend=$backendName visionBackend=gpu " +
+                "images=${images.size} imageBytes=${images.sumOf { it.size }} promptChars=${userPrompt.length}"
+        )
+        val parts: List<Content> = images.map { Content.ImageBytes(it) } + Content.Text(userPrompt)
+        active.createConversation(
+            entryConversationConfig(systemPrompt),
+        ).use { conversation ->
+            conversation.sendMessage(Contents.of(*parts.toTypedArray())).plainText()
+        }
+    }
+
     /**
      * Multiple image+text turns in one conversation — validates 2nd-image stability on GPU vision.
      */

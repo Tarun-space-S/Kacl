@@ -118,8 +118,13 @@ object OnDeviceCapability {
      * in that case — vision stays GPU since CPU vision crashes on the 2nd
      * image turn (upstream LiteRT-LM issue #2056).
      */
+    /** Kacl: 11 GB+ RAM — room for E4B fully on GPU and several photos per call. */
+    fun isLargeDevice(context: Context): Boolean = totalMem(context) >= LARGE_DEVICE_BYTES
+
     fun preferredBackend(context: Context, entry: OnDeviceModelEntry, vision: Boolean): Backend =
-        if (vision && entry.modelId == ModelCatalog.E4B.modelId) {
+        // Kacl: phones with 11 GB+ RAM (e.g. Pixel 10 Pro, 16 GB) have room for
+        // E4B on GPU+GPU; CPU text decoding made a photo take 60-80 s there.
+        if (vision && entry.modelId == ModelCatalog.E4B.modelId && totalMem(context) < LARGE_DEVICE_BYTES) {
             Backend.CPU(numOfThreads = 4)
         } else {
             Backend.GPU()

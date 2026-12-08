@@ -2532,6 +2532,8 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Warm the zero-query list for whichever tab the user last used. */
     fun prefetchAddFoodSavedRows() {
+        // Kacl: start loading the on-device model while the user picks or takes a photo.
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) { container.onDeviceLlmGateway.preload() }
         viewModelScope.launch {
             val persisted = runCatching { container.prefs.lastSavedMealsSegment.first() }.getOrNull()
             val tab = runCatching { SavedTab.valueOf(persisted.orEmpty()) }.getOrDefault(SavedTab.RECENTS)

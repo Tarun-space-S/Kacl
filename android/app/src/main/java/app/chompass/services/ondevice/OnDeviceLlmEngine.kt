@@ -19,4 +19,11 @@ interface OnDeviceLlmEngine : Closeable {
 
     /** Single-shot image+text prompt/response (Tier B); requires [visionEnabled]. */
     suspend fun generateWithImage(userPrompt: String, imageBytes: ByteArray, systemPrompt: String = ""): String
+
+    /**
+     * Kacl: several photos of one meal in a single message. Engines without
+     * multi-image support fall back to the first photo.
+     */
+    suspend fun generateWithImages(userPrompt: String, images: List<ByteArray>, systemPrompt: String = ""): String =
+        generateWithImage(userPrompt, images.first(), systemPrompt)
 }

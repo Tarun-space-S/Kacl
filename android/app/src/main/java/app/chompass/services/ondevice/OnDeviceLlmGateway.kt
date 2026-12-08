@@ -72,8 +72,67 @@ class OnDeviceLlmGateway(
         if (!OnDeviceCapability.hasEnoughAvailableMemoryForVision(context, entry, headroomPercentOverride = headroomOverride, modelResident = resident)) {
             throw AiError.OnDeviceLowMemory
         }
-        val loaded = ensureEngine(vision = true, modelId = modelId)
-        return loaded.generateWithImage(userPrompt, imageBytes, systemPrompt)
+        val loaded = app.chompass.services.PerfLog.measure("ondevice", "engineReady") {
+            ensureEngine(vision = true, modelId = modelId)
+        }
+        return app.chompass.services.PerfLog.measure(
+            "ondevice", "generateWithImage", "imageBytes=${imageBytes.size} promptChars=${userPrompt.length}",
+        ) {
+            loaded.generateWithImage(userPrompt, imageBytes, systemPrompt)
+        }.also { reply ->
+            app.chompass.services.PerfLog.event("op=ondevice phase=reply chars=${reply.length}")
+        }
+    }
+
+    /**
+     * Kacl: every photo of a meal in one call. Large-RAM phones (11 GB+, which
+     * run vision fully on GPU) get up to [MAX_PHOTOS]; others keep the first
+     * photo only, as before.
+     */
+    suspend fun generateWithImages(
+        userPrompt: String,
+        images: List<ByteArray>,
+        systemPrompt: String = "",
+        modelId: String? = null,
+    ): String {
+        val photos = if (OnDeviceCapability.isLargeDevice(context)) images.take(MAX_PHOTOS) else images.take(1)
+        if (photos.size <= 1) return generateWithImage(userPrompt, photos.first(), systemPrompt, modelId)
+        val entry = selectedEntry(modelId)
+        val headroomOverride = prefs.onDeviceHeadroomPercent.first().takeIf { it > 0 }
+        val resident = isResident(entry, vision = true)
+        if (!OnDeviceCapability.hasEnoughAvailableMemoryForVision(context, entry, headroomPercentOverride = headroomOverride, modelResident = resident)) {
+            throw AiError.OnDeviceLowMemory
+        }
+        val loaded = app.chompass.services.PerfLog.measure("ondevice", "engineReady") {
+            ensureEngine(vision = true, modelId = modelId)
+        }
+        return app.chompass.services.PerfLog.measure(
+            "ondevice", "generateWithImages", "images=${photos.size} promptChars=${userPrompt.length}",
+        ) {
+            loaded.generateWithImages(userPrompt, photos, systemPrompt)
+        }.also { reply ->
+            app.chompass.services.PerfLog.event("op=ondevice phase=reply chars=${reply.length}")
+        }
+    }
+
+    /**
+     * Kacl: loads the vision engine ahead of a photo analysis (called when the
+     * add-food sheet opens) so the 30-90 s cold load overlaps with taking the
+     * photo. A no-op unless on-device is the selected provider and the model is
+     * downloaded and fits in memory; never throws.
+     */
+    suspend fun preload() {
+        runCatching {
+            if (prefs.selectedAIProvider.first() != app.chompass.models.AIProvider.ON_DEVICE) return
+            val entry = selectedEntry()
+            if (isResident(entry, vision = true)) return
+            if (!ModelDownloadManager(context).isDownloaded(entry)) return
+            val headroomOverride = prefs.onDeviceHeadroomPercent.first().takeIf { it > 0 }
+            if (!OnDeviceCapability.hasEnoughAvailableMemoryForVision(context, entry, headroomPercentOverride = headroomOverride, modelResident = false)) return
+            app.chompass.services.PerfLog.measure("ondevice", "preload") { ensureEngine(vision = true) }
+        }.onFailure {
+            Log.w(ON_DEVICE_LLM_TAG, "op=ondevice_llm phase=preload_failed err=${it.message}")
+        }
     }
 
     /** True when [entry] is already loaded (with vision when [vision]), so its RSS is already "used". */
@@ -180,11 +239,17 @@ class OnDeviceLlmGateway(
     }
 
     private companion object {
+        /** Kacl: most photos sent in one on-device analysis. */
+        const val MAX_PHOTOS = 3
+
         fun createEngine(modelPath: String, cacheDir: String, backend: Backend, vision: Boolean): OnDeviceLlmEngine =
             OnDeviceLlmClient(
                 modelPath = modelPath,
                 cacheDir = cacheDir,
                 backend = backend,
+                // Kacl: multi-token prediction (speculative decoding) on GPU
+                // speeds up generation; the client doubles the output cap for it.
+                enableMtp = backend is Backend.GPU,
                 enableVision = vision,
             )
     }
