@@ -5,6 +5,28 @@ Upstream changes are tracked in `docs/CHANGELOG.md`; this file lists only what t
 fork adds. Releases: bump `VERSION`, commit, then push a matching `v*` tag — the
 `release.yml` workflow builds the APK and attaches it to a GitHub Release.
 
+## [v0.2.8] - 2026-12-09
+
+### Changed
+
+- **Faster on-device photo analysis**: on phones with 11 GB+ RAM (e.g. Pixel 10
+  Pro) Gemma E4B now runs photos fully on the GPU with multi-token prediction,
+  instead of the CPU. One photo went from 60-80 s to about 25 s.
+- The on-device model starts loading when you open the add-food sheet, so it is
+  ready by the time you've taken the photo.
+- On-device analysis uses **all your photos** of a meal (up to 3) on 11 GB+
+  phones; it used only the first. Two photos take about 27 s.
+- A photo of several dishes is treated as **one meal with each dish as an
+  ingredient** (on-device too; it returned no ingredients before).
+
+### Fixed
+
+- Multi-dish meals no longer shrink when you tap the review sheet: the AI
+  sometimes used one item's unit for the whole plate ("2 rotis" for a 750 g
+  thali), so any change rescaled the meal to the rotis. A unit that doesn't
+  cover the meal's weight is replaced by "1 serving", including for results
+  analysed before this update.
+
 ## [v0.2.7] - 2026-12-04
 
 ### Added
